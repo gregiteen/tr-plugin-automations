@@ -1,0 +1,120 @@
+{
+  "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
+  "id": "user-automations",
+  "name": "Clockwork",
+  "version": "1.0.0",
+  "description": "Shows installed scheduled plugin tasks and node availability across the Total Recall mesh.",
+  "author": "Total Recall",
+  "license": "MIT",
+  "use_cases": [
+    "automation",
+    "monitoring"
+  ],
+  "cli": {
+    "command": "user-automations",
+    "handler": "./cli.mjs",
+    "subcommands": [
+      {
+        "name": "list",
+        "description": "List user-installed scheduled tasks on all known mesh nodes"
+      }
+    ]
+  },
+  "ui": {
+    "design_tokens": "ui/DESIGN.md",
+    "elements": [
+      {
+        "id": "automations",
+        "kind": "panel",
+        "tag": "tr-user-automations",
+        "module": "ui/automations.js",
+        "description": "Live per-node user automation schedule inventory",
+        "events": [],
+        "tokens": [
+          "color-text",
+          "color-text-secondary",
+          "color-surface",
+          "color-border",
+          "color-success",
+          "color-error",
+          "spacing-md",
+          "radius-md"
+        ],
+        "optional_tokens": []
+      },
+      {
+        "id": "card",
+        "kind": "card",
+        "tag": "tr-user-automations-card",
+        "module": "ui/card.js",
+        "description": "User Automations Card Face"
+      }
+    ]
+  },
+  "card_face": {
+    "skin": "pocket-arcade",
+    "theme": "vibrant",
+    "headline": "Scheduled Task Flows & Pipelines",
+    "primary_color": "#eab308",
+    "secondary_color": "#713f12",
+    "accent_color": "#facc15",
+    "touch_layout": "comfortable",
+    "interactive": true,
+    "quick_actions": [
+      {
+        "subcommand": "list",
+        "label": "LIST",
+        "icon": "⚙️"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "KBPS",
+        "value": "320"
+      },
+      {
+        "label": "VER",
+        "value": "v1.0.0"
+      },
+      {
+        "label": "CH",
+        "value": "STEREO"
+      },
+      {
+        "label": "STATUS",
+        "value": "ONLINE"
+      }
+    ]
+  },
+  "auth": {
+    "plugin": "auth",
+    "methods": [
+      "passkey",
+      "google-oauth2"
+    ],
+    "session_verification": true
+  },
+  "deploy": {
+    "targets": [
+      "ssss-app",
+      "nextjs",
+      "react",
+      "flask"
+    ],
+    "required_ssss_version": ">=0.9.3",
+    "access_grants": [
+      "auth:session:verify",
+      "ssss:vault:read",
+      "ssss:vault:write",
+      "ssss:events:append"
+    ]
+  },
+  "branding": {
+    "name": "Clockwork",
+    "wordmark": "[CLOCK//WORK]",
+    "color": "#ca8a04",
+    "background": "#1c1917",
+    "accent": "#f8fafc",
+    "badge": "Scheduler"
+  }
+}

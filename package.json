@@ -1,0 +1,15 @@
+{
+  "name": "tr-plugin-user-automations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shows installed scheduled plugin tasks and node availability across the Total Recall mesh.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "total-recall-brain": "^3.35.0",
+    "vitest": "^4.1.10"
+  },
+  "license": "MIT"
+}
