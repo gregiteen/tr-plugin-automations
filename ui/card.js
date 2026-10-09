@@ -1,4 +1,4 @@
-// Clockwork — Bespoke Integration Console
+// Chronos Engine — Bespoke Integration Console
 // Real functional Web Component connected via host.run to underlying CLI
 
 export class UserAutomationsCard extends HTMLElement {
@@ -12,9 +12,8 @@ export class UserAutomationsCard extends HTMLElement {
 
   connectedCallback() {
     this.render();
-    // Execute primary subcommand on load to populate real status
     if (this.host && typeof this.host.run === 'function') {
-      this.execute('list', ["--json"]);
+      this.execute('list', []);
     }
   }
 
@@ -26,27 +25,14 @@ export class UserAutomationsCard extends HTMLElement {
     }
 
     this.busyCmd = subcommand;
-    this.status = 'EXECUTING';
+    this.status = 'BUSY';
     this.render();
 
     try {
       const res = await this.host.run(subcommand, args);
       this.lastData = res;
-      this.status = 'SUCCESS';
-
-      const formatter = (res) => {
-      if (Array.isArray(res)) {
-        return 'SCHEDULED TASKS: ' + res.length + ' cron triggers active';
-      }
-      return typeof res === 'string' ? res : JSON.stringify(res, null, 2);
-    };
-      let formatted = '';
-      try {
-        formatted = formatter(res);
-      } catch {
-        formatted = typeof res === 'string' ? res : JSON.stringify(res, null, 2);
-      }
-      this.output = formatted;
+      this.status = 'ONLINE';
+      this.output = typeof res === 'string' ? res : JSON.stringify(res, null, 2);
     } catch (err) {
       this.status = 'ERROR';
       this.output = err.message || 'Operation failed';
@@ -58,294 +44,40 @@ export class UserAutomationsCard extends HTMLElement {
 
   render() {
     const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
-
-    root.innerHTML = `
-      <style>
-        :host {
-          display: block;
-          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "JetBrains Mono", monospace;
-          color: #f1f5f9;
-          background: radial-gradient(circle at 80% 20%, #291b04 0%, #090601 85%);
-          border: 1px solid #ca8a04;
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 4px 24px rgba(202, 138, 4, 0.25);
-          position: relative;
-        }
-
-        .header-bar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 10px 14px;
-          background: rgba(0, 0, 0, 0.45);
-          border-bottom: 1px solid #ca8a0433;
-        }
-
-        .brand-group {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-
-        .brand-badge {
-          font-family: 'JetBrains Mono', monospace;
-          font-weight: 800;
-          font-size: 13px;
-          letter-spacing: 0.1em;
-          color: #ca8a04;
-          text-shadow: 0 0 10px rgba(202, 138, 4, 0.25);
-        }
-
-        .badge-pill {
-          font-size: 9px;
-          font-weight: 700;
-          padding: 2px 8px;
-          border-radius: 4px;
-          background: #ca8a0418;
-          color: #ca8a04;
-          border: 1px solid #ca8a0444;
-          letter-spacing: 0.05em;
-        }
-
-        .status-pill {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 10px;
-          font-weight: 700;
-          font-family: 'JetBrains Mono', monospace;
-          padding: 3px 10px;
-          border-radius: 12px;
-          background: rgba(0, 0, 0, 0.6);
-          border: 1px solid #ca8a0444;
-          color: #e2e8f0;
-        }
-
-        .pulse-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: #ca8a04;
-          box-shadow: 0 0 8px #ca8a04;
-        }
-
-        .main-deck {
-          padding: 12px 14px;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .cockpit-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 8px 12px;
-          border-radius: 6px;
-          background: rgba(0, 0, 0, 0.35);
-          border: 1px solid rgba(255, 255, 255, 0.07);
-          font-size: 11px;
-        }
-
-        .ctrl-label {
-          color: #94a3b8;
-          font-weight: 600;
-          font-size: 10px;
-          letter-spacing: 0.05em;
-        }
-
-        .ctrl-val {
-          color: #f8fafc;
-          font-weight: 700;
-          font-family: 'JetBrains Mono', monospace;
-        }
-
-        .ctrl-meta {
-          font-size: 9px;
-          color: #f59e0b;
-          font-weight: 700;
-          padding: 2px 6px;
-          border-radius: 3px;
-          background: #f59e0b20;
-          border: 1px solid #f59e0b40;
-        }
-
-        .cockpit-input-wrap {
-          display: flex;
-          gap: 8px;
-        }
-
-        .card-input {
-          flex: 1;
-          background: rgba(0, 0, 0, 0.4);
-          border: 1px solid #ca8a0440;
-          border-radius: 6px;
-          padding: 6px 10px;
-          color: #f8fafc;
-          font-size: 11px;
-          font-family: 'JetBrains Mono', monospace;
-          outline: none;
-        }
-
-        .card-input:focus {
-          border-color: #ca8a04;
-          box-shadow: 0 0 8px rgba(202, 138, 4, 0.25);
-        }
-
-        .motion-wrap {
-          display: flex;
-          justify-content: center;
-          padding: 4px 0;
-        }
-
-        .motion-graphic {
-          width: 100%;
-          max-height: 40px;
-        }
-
-        .actions-tray {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-        }
-
-        .card-btn {
-          background: rgba(0, 0, 0, 0.5);
-          border: 1px solid #ca8a0455;
-          border-radius: 5px;
-          color: #ca8a04;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 10px;
-          font-weight: 700;
-          padding: 5px 10px;
-          cursor: pointer;
-          transition: all 0.15s ease;
-          display: inline-flex;
-          align-items: center;
-          gap: 5px;
-        }
-
-        .card-btn:hover {
-          background: #ca8a04;
-          color: #020617;
-          box-shadow: 0 0 10px rgba(202, 138, 4, 0.25);
-        }
-
-        .card-btn:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-
-        .terminal-tray {
-          background: rgba(2, 6, 23, 0.85);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 6px;
-          padding: 8px 10px;
-          max-height: 120px;
-          overflow-y: auto;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 10px;
-          line-height: 1.4;
-          color: #cbd5e1;
-          white-space: pre-wrap;
-          word-break: break-all;
-        }
-
-        .terminal-header {
-          display: flex;
-          justify-content: space-between;
-          font-size: 9px;
-          font-weight: 700;
-          color: #64748b;
-          margin-bottom: 4px;
-          letter-spacing: 0.05em;
-        }
-
-        @keyframes pulse {
-          0%, 100% { opacity: 0.4; }
-          50% { opacity: 1; }
-        }
-
-        .pulse-node {
-          animation: pulse 1.8s infinite ease-in-out;
-        }
-      </style>
-
-      <div class="header-bar">
-        <div class="brand-group">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2">
-      <circle cx="12" cy="12" r="10"/>
-      <polyline points="12 6 12 12 16 14"/>
-    </svg>
-          <div>
-            <div class="brand-badge">[CLOCK//WORK]</div>
-          </div>
-          <span class="badge-pill">Automation Daemon</span>
+    const styles = "\n      :host {\n        display: block;\n        font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"JetBrains Mono\", monospace;\n        color: #f8fafc;\n        background: #1a0f05;\n        border: 2px solid #eab308;\n        border-radius: 12px;\n        overflow: hidden;\n        box-shadow: 0 8px 30px rgba(234, 179, 8, 0.25);\n      }\n      .chron-top {\n        display: flex;\n        justify-content: space-between;\n        align-items: center;\n        padding: 10px 14px;\n        background: #291807;\n        border-bottom: 2px solid #eab308;\n      }\n      .chron-brand {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n      }\n      .chron-brand h3 {\n        margin: 0;\n        font-size: 13px;\n        font-weight: 900;\n        color: #eab308;\n        font-family: 'JetBrains Mono', monospace;\n      }\n      .gears-deck {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        padding: 12px 14px;\n        background: #1a0f05;\n      }\n      .gear-box {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n      }\n      .gear-icon {\n        animation: spinGear 8s linear infinite;\n      }\n      @keyframes spinGear {\n        from { transform: rotate(0deg); }\n        to { transform: rotate(360deg); }\n      }\n      .task-count {\n        font-size: 11px;\n        font-weight: 800;\n        color: #fde047;\n        font-family: 'JetBrains Mono', monospace;\n      }\n      .chron-actions {\n        display: flex;\n        gap: 6px;\n        padding: 8px 14px;\n        background: #291807;\n        border-top: 1px solid rgba(234, 179, 8, 0.3);\n      }\n      .btn-chron {\n        flex: 1;\n        background: #eab30822;\n        border: 1px solid #eab30866;\n        border-radius: 4px;\n        color: #fde047;\n        font-size: 9px;\n        font-weight: 800;\n        padding: 6px 8px;\n        cursor: pointer;\n        font-family: 'JetBrains Mono', monospace;\n      }\n      .btn-chron:hover {\n        background: #eab308;\n        color: #1a0f05;\n      }\n      .chron-stream {\n        padding: 8px 14px;\n        background: #0d0702;\n        font-family: 'JetBrains Mono', monospace;\n        font-size: 10px;\n        color: #fef08a;\n        max-height: 80px;\n        overflow-y: auto;\n        white-space: pre-wrap;\n      }\n    ";
+    const body = ((self) => `
+      <div class="chron-top">
+        <div class="chron-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <h3>[CHRONOS//CRON]</h3>
         </div>
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          <span>${this.busyCmd ? 'BUSY: ' + this.busyCmd.toUpperCase() : this.status}</span>
-        </div>
+        <span style="font-size: 9px; color: #d97706; font-weight: 800;">HOROLOGY</span>
       </div>
-
-      <div class="main-deck">
-        <div class="cockpit-row">
-      <span class="ctrl-label">CHRONO WORKER:</span>
-      <span class="ctrl-val">Background Task Scheduler</span>
-      <span class="ctrl-meta">TICKING</span>
-    </div>
-
-        <div class="motion-wrap">
-          <svg class="motion-graphic" viewBox="0 0 120 40">
-      <circle cx="25" cy="20" r="14" fill="none" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="6 3"/>
-      <circle cx="25" cy="20" r="4" fill="#f59e0b"/>
-      <line x1="25" y1="20" x2="33" y2="15" stroke="#f59e0b" stroke-width="2"/>
-      <line x1="45" y1="20" x2="110" y2="20" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 2"/>
-    </svg>
+      <div class="gears-deck">
+        <div class="gear-box">
+          <svg class="gear-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="task-count">PRECISION GEARWORK</span>
         </div>
-
-        <div class="actions-tray">
-          
-            <button class="card-btn" data-subcommand="list" ${this.busyCmd ? 'disabled' : ''}>
-              TASKS
-            </button>
-          
-        </div>
-
-        <div class="terminal-tray">
-          <div class="terminal-header">
-            <span>LIVE TELEMETRY OUTPUT</span>
-            <span>${this.busyCmd ? 'STREAMING...' : 'SYNCED'}</span>
-          </div>
-          <div>${this.output || 'Awaiting command trigger...'}</div>
-        </div>
+        <span style="font-size: 10px; color: #d97706; font-family: 'JetBrains Mono', monospace; font-weight: 800;">CRON ENGINE ACTIVE</span>
       </div>
-    `;
+      <div class="chron-actions">
+        <button class="btn-chron" data-cmd="list">SCHEDULED INVENTORY</button>
+      </div>
+      <div class="chron-stream">${self.output || 'Horological task automator running.'}</div>
+    `)(this);
+    root.innerHTML = '<style>' + styles + '</style>' + body;
 
-    // Wire action buttons
-    const btns = root.querySelectorAll('.card-btn');
-    btns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const sub = btn.getAttribute('data-subcommand');
-        if (sub) {
-          // If there is an input field for this subcommand, pass its value
-          const input = root.querySelector(`input[data-target-subcommand="${sub}"]`);
-          const args = input && input.value.trim() ? [input.value.trim(), '--json'] : ['--json'];
-          this.execute(sub, args);
-        }
+    
+      root.querySelector('.btn-chron').addEventListener('click', () => {
+        this.execute('list', []);
       });
-    });
-
-    const actionBtn = root.querySelector('.card-action-btn');
-    if (actionBtn) {
-      actionBtn.addEventListener('click', () => {
-        const action = actionBtn.getAttribute('data-action');
-        const input = root.querySelector(`input[data-target-subcommand="${action}"]`);
-        const args = input && input.value.trim() ? [input.value.trim(), '--json'] : ['--json'];
-        this.execute(action, args);
-      });
-    }
+    
   }
 }
 

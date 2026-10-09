@@ -110,11 +110,11 @@
     ]
   },
   "branding": {
-    "name": "Clockwork",
-    "wordmark": "[CLOCK//WORK]",
-    "color": "#ca8a04",
-    "background": "#1c1917",
-    "accent": "#f8fafc",
+    "name": "Chronos Engine",
+    "wordmark": "[CHRONOS//CRON]",
+    "color": "#eab308",
+    "background": "#1a0f05",
+    "accent": "#d97706",
     "badge": "Scheduler"
   }
 }
