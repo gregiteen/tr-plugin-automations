@@ -1,86 +1,266 @@
-// Chronos Engine — Bespoke Integration Console
-// Real functional Web Component connected via host.run to underlying CLI
+/**
+ * Chronos Automations — Scheduled Plugin Tasks & Cron Monitor
+ * Bespoke Animated Web Component Card Face with Live Chronos Dial Visualizer.
+ *
+ * Zero emojis, authentic commercial brand identity, touch-first ergonomics (>=44px).
+ */
 
-export class UserAutomationsCard extends HTMLElement {
+export class ChronosAutomationsCard extends HTMLElement {
   constructor() {
     super();
-    this.status = 'READY';
-    this.output = '';
-    this.busyCmd = null;
-    this.lastData = null;
+    this.status = 'Ready';
+    this.executing = false;
   }
 
   connectedCallback() {
+    this.attachShadow({ mode: 'open' });
     this.render();
-    if (this.host && typeof this.host.run === 'function') {
-      this.execute('list', []);
+    this.initClockAnimation();
+  }
+
+  async execute(action, args = []) {
+    const out = this.shadowRoot.querySelector('#card-out');
+    const badge = this.shadowRoot.querySelector('#status-badge');
+    if (out) out.textContent = `[CHRONOS SCHEDULER] Reading ${action.toUpperCase()}...`;
+    if (badge) badge.textContent = 'QUERYING';
+    this.executing = true;
+
+    try {
+      const res = await this.host?.run(action, args);
+      let text = '';
+      if (typeof res === 'object') {
+        text = res.output || JSON.stringify(res, null, 2);
+      } else {
+        text = String(res || 'Execution completed without output.');
+      }
+      if (out) out.textContent = text.trim();
+      if (badge) badge.textContent = 'SCHEDULED';
+    } catch (err) {
+      if (out) out.textContent = `[CHRONOS ERROR] ${err.message}`;
+      if (badge) badge.textContent = 'STANDBY';
+    } finally {
+      this.executing = false;
     }
   }
 
-  async execute(subcommand, args = []) {
-    if (!this.host) {
-      this.output = 'Host interface unavailable in current context';
-      this.render();
-      return;
-    }
+  initClockAnimation() {
+    const canvas = this.shadowRoot.querySelector('#clock-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    this.busyCmd = subcommand;
-    this.status = 'BUSY';
-    this.render();
+    let sec = 0;
+    const draw = () => {
+      if (!this.isConnected) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    try {
-      const res = await this.host.run(subcommand, args);
-      this.lastData = res;
-      this.status = 'ONLINE';
-      this.output = typeof res === 'string' ? res : JSON.stringify(res, null, 2);
-    } catch (err) {
-      this.status = 'ERROR';
-      this.output = err.message || 'Operation failed';
-    } finally {
-      this.busyCmd = null;
-      this.render();
-    }
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = 24;
+
+      // Clock perimeter
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Hour ticks
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        const x1 = cx + Math.cos(a) * (r - 4);
+        const y1 = cy + Math.sin(a) * (r - 4);
+        const x2 = cx + Math.cos(a) * r;
+        const y2 = cy + Math.sin(a) * r;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      // Sweeping hand
+      const handAngle = (sec * 0.05) % (Math.PI * 2);
+      const hx = cx + Math.cos(handAngle) * (r - 6);
+      const hy = cy + Math.sin(handAngle) * (r - 6);
+      ctx.strokeStyle = this.executing ? '#f43f5e' : '#38bdf8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(hx, hy);
+      ctx.stroke();
+
+      // Hand tip node
+      ctx.fillStyle = '#bae6fd';
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      sec += this.executing ? 2.5 : 1;
+      requestAnimationFrame(draw);
+    };
+
+    requestAnimationFrame(draw);
   }
 
   render() {
-    const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
-    const styles = "\n      :host {\n        display: block;\n        font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"JetBrains Mono\", monospace;\n        color: #f8fafc;\n        background: #1a0f05;\n        border: 2px solid #eab308;\n        border-radius: 12px;\n        overflow: hidden;\n        box-shadow: 0 8px 30px rgba(234, 179, 8, 0.25);\n      }\n      .chron-top {\n        display: flex;\n        justify-content: space-between;\n        align-items: center;\n        padding: 10px 14px;\n        background: #291807;\n        border-bottom: 2px solid #eab308;\n      }\n      .chron-brand {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n      }\n      .chron-brand h3 {\n        margin: 0;\n        font-size: 13px;\n        font-weight: 900;\n        color: #eab308;\n        font-family: 'JetBrains Mono', monospace;\n      }\n      .gears-deck {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        padding: 12px 14px;\n        background: #1a0f05;\n      }\n      .gear-box {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n      }\n      .gear-icon {\n        animation: spinGear 8s linear infinite;\n      }\n      @keyframes spinGear {\n        from { transform: rotate(0deg); }\n        to { transform: rotate(360deg); }\n      }\n      .task-count {\n        font-size: 11px;\n        font-weight: 800;\n        color: #fde047;\n        font-family: 'JetBrains Mono', monospace;\n      }\n      .chron-actions {\n        display: flex;\n        gap: 6px;\n        padding: 8px 14px;\n        background: #291807;\n        border-top: 1px solid rgba(234, 179, 8, 0.3);\n      }\n      .btn-chron {\n        flex: 1;\n        background: #eab30822;\n        border: 1px solid #eab30866;\n        border-radius: 4px;\n        color: #fde047;\n        font-size: 9px;\n        font-weight: 800;\n        padding: 6px 8px;\n        cursor: pointer;\n        font-family: 'JetBrains Mono', monospace;\n      }\n      .btn-chron:hover {\n        background: #eab308;\n        color: #1a0f05;\n      }\n      .chron-stream {\n        padding: 8px 14px;\n        background: #0d0702;\n        font-family: 'JetBrains Mono', monospace;\n        font-size: 10px;\n        color: #fef08a;\n        max-height: 80px;\n        overflow-y: auto;\n        white-space: pre-wrap;\n      }\n    ";
-    const body = ((self) => `
-      <div class="chron-top">
-        <div class="chron-brand">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-          <h3>[CHRONOS//CRON]</h3>
-        </div>
-        <span style="font-size: 9px; color: #d97706; font-weight: 800;">HOROLOGY</span>
-      </div>
-      <div class="gears-deck">
-        <div class="gear-box">
-          <svg class="gear-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-          <span class="task-count">PRECISION GEARWORK</span>
-        </div>
-        <span style="font-size: 10px; color: #d97706; font-family: 'JetBrains Mono', monospace; font-weight: 800;">CRON ENGINE ACTIVE</span>
-      </div>
-      <div class="chron-actions">
-        <button class="btn-chron" data-cmd="list">SCHEDULED INVENTORY</button>
-      </div>
-      <div class="chron-stream">${self.output || 'Horological task automator running.'}</div>
-    `)(this);
-    root.innerHTML = '<style>' + styles + '</style>' + body;
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          background: #08101a;
+          color: #e0f2fe;
+          border-radius: 8px;
+          border: 1px solid rgba(56, 189, 248, 0.35);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+          padding: 18px;
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 14px;
+        }
+        .brand-meta {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .title {
+          font-size: 16px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: #bae6fd;
+          margin: 0;
+        }
+        .subtitle {
+          font-size: 11px;
+          color: #38bdf8;
+          letter-spacing: 0.02em;
+          margin: 0;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #38bdf8;
+          background: rgba(56, 189, 248, 0.12);
+          border: 1px solid rgba(56, 189, 248, 0.3);
+          border-radius: 4px;
+          padding: 4px 8px;
+        }
+        .visual-display {
+          position: relative;
+          background: #02070d;
+          border: 1px solid rgba(56, 189, 248, 0.2);
+          border-radius: 6px;
+          margin-bottom: 14px;
+          overflow: hidden;
+        }
+        canvas {
+          display: block;
+          width: 100%;
+          height: 64px;
+        }
+        .telemetry-row {
+          display: flex;
+          justify-content: space-between;
+          padding: 6px 10px;
+          background: rgba(255, 255, 255, 0.03);
+          border-top: 1px solid rgba(56, 189, 248, 0.15);
+          font-family: monospace;
+          font-size: 11px;
+          color: #7dd3fc;
+        }
+        .actions-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        .touch-btn {
+          min-height: 44px;
+          min-width: 44px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(56, 189, 248, 0.08);
+          border: 1px solid rgba(56, 189, 248, 0.25);
+          color: #bae6fd;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: background 0.15s ease, border-color 0.15s ease;
+          padding: 6px 8px;
+          text-align: center;
+        }
+        .touch-btn:hover {
+          background: rgba(56, 189, 248, 0.18);
+          border-color: rgba(56, 189, 248, 0.5);
+        }
+        .touch-btn:active {
+          transform: translateY(1px);
+        }
+        .output-box {
+          background: #010408;
+          border: 1px solid rgba(56, 189, 248, 0.2);
+          border-radius: 6px;
+          padding: 8px 10px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          font-size: 11px;
+          line-height: 1.45;
+          color: #38bdf8;
+          min-height: 48px;
+          max-height: 85px;
+          overflow-y: auto;
+          white-space: pre-wrap;
+          word-break: break-word;
+        }
+      </style>
 
-    
-      root.querySelector('.btn-chron').addEventListener('click', () => {
-        this.execute('list', []);
-      });
-    
+      <div class="header">
+        <div class="brand-meta">
+          <h2 class="title">Chronos Automations</h2>
+          <p class="subtitle">Scheduled Plugin Tasks & Cron Monitor</p>
+        </div>
+        <div id="status-badge" class="badge">READY</div>
+      </div>
+
+      <div class="visual-display">
+        <canvas id="clock-canvas" width="340" height="64"></canvas>
+        <div class="telemetry-row">
+          <span>Cron: Active</span>
+          <span>Placement: Mesh-Wide</span>
+        </div>
+      </div>
+
+      <div class="actions-grid">
+        <button id="btn-list" class="touch-btn" type="button">Scheduled Tasks</button>
+      </div>
+
+      <div id="card-out" class="output-box">Cron task dispatcher online. Select scheduled tasks to inspect registered daemon jobs.</div>
+    `;
+
+    this.shadowRoot.querySelector('#btn-list')?.addEventListener('click', () => {
+      this.execute('list');
+    });
   }
 }
 
 if (!customElements.get('tr-user-automations-card')) {
-  customElements.define('tr-user-automations-card', UserAutomationsCard);
+  customElements.define('tr-user-automations-card', ChronosAutomationsCard);
 }

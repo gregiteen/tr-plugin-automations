@@ -1,9 +1,9 @@
 {
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
   "id": "user-automations",
-  "name": "Clockwork",
+  "name": "Scheduled Tasks",
   "version": "1.0.0",
-  "description": "Shows installed scheduled plugin tasks and node availability across the Total Recall mesh.",
+  "description": "Shows installed scheduled plugin tasks and node availability across the mesh.",
   "author": "Total Recall",
   "license": "MIT",
   "use_cases": [
@@ -16,7 +16,8 @@
     "subcommands": [
       {
         "name": "list",
-        "description": "List user-installed scheduled tasks on all known mesh nodes"
+        "description": "List user-installed scheduled tasks on all known mesh nodes",
+        "effect": "read"
       }
     ]
   },
@@ -47,7 +48,7 @@
         "kind": "card",
         "tag": "tr-user-automations-card",
         "module": "ui/card.js",
-        "description": "User Automations Card Face"
+        "description": "Chronos Card Face"
       }
     ]
   },
@@ -63,26 +64,7 @@
     "quick_actions": [
       {
         "subcommand": "list",
-        "label": "LIST",
-        "icon": "⚙️"
-      }
-    ],
-    "metrics": [
-      {
-        "label": "KBPS",
-        "value": "320"
-      },
-      {
-        "label": "VER",
-        "value": "v1.0.0"
-      },
-      {
-        "label": "CH",
-        "value": "STEREO"
-      },
-      {
-        "label": "STATUS",
-        "value": "ONLINE"
+        "label": "LIST"
       }
     ]
   },
@@ -110,11 +92,13 @@
     ]
   },
   "branding": {
-    "name": "Chronos Engine",
-    "wordmark": "[CHRONOS//CRON]",
-    "color": "#eab308",
-    "background": "#1a0f05",
-    "accent": "#d97706",
-    "badge": "Scheduler"
+    "name": "Scheduled Tasks",
+    "color": "#ca8a04",
+    "badge": "Automation Deck",
+    "font": "space-grotesk"
+  },
+  "status": {
+    "command": "list",
+    "refresh_seconds": 300
   }
 }
