@@ -1,7 +1,6 @@
 {
   "name": "tr-plugin-user-automations",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "Shows installed scheduled plugin tasks and node availability across the Total Recall mesh.",
   "scripts": {
@@ -12,5 +11,16 @@
     "total-recall-brain": "3.39.1",
     "vitest": "^4.1.10"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "files": [
+    "cli.mjs",
+    "plugin.json",
+    "README.md",
+    "LICENSE",
+    "inventory.mjs",
+    "ui/"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

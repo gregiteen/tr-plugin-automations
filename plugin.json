@@ -100,5 +100,9 @@
   "status": {
     "command": "list",
     "refresh_seconds": 300
+  },
+  "distribution": {
+    "tier": "official",
+    "license": "open"
   }
 }
