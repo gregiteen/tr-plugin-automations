@@ -1,6 +1,6 @@
 {
   "name": "tr-plugin-user-automations",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "description": "Shows installed scheduled plugin tasks and node availability across the Total Recall mesh.",
   "scripts": {
