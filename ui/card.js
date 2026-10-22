@@ -441,5 +441,5 @@ if (!customElements.get('tr-user-automations-card')) {
   customElements.define('tr-user-automations-card', ChronosAutomationsCard);
 }
 if (!customElements.get('user-automations-card')) {
-  customElements.define('user-automations-card', ChronosAutomationsCard);
+  customElements.define('user-automations-card', class extends ChronosAutomationsCard {});
 }
