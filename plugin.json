@@ -53,10 +53,10 @@
     ]
   },
   "card_face": {
-    "skin": "pocket-arcade",
-    "theme": "vibrant",
-    "headline": "Scheduled Task Flows & Pipelines",
-    "primary_color": "#eab308",
+    "skin": "standard",
+    "theme": "precision-chronometer",
+    "headline": "Scheduled Task Flows & Mesh Cron Monitor",
+    "primary_color": "#ca8a04",
     "secondary_color": "#713f12",
     "accent_color": "#facc15",
     "touch_layout": "comfortable",
@@ -64,7 +64,7 @@
     "quick_actions": [
       {
         "subcommand": "list",
-        "label": "LIST"
+        "label": "LIST TASKS"
       }
     ]
   },

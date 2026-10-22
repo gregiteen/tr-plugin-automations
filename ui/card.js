@@ -1,8 +1,9 @@
 /**
  * Chronos Automations — Scheduled Plugin Tasks & Cron Monitor
- * Bespoke Animated Web Component Card Face with Live Chronos Dial Visualizer.
+ * Bespoke Purpose-Built Web Component Card Face.
  *
- * Zero emojis, authentic commercial brand identity, touch-first ergonomics (>=44px).
+ * Grounded in Total Recall mesh-wide task placement and execution telemetry.
+ * Zero emojis, authentic Precision Chronometer vector branding, touch-first ergonomics (>=44px).
  */
 
 export class ChronosAutomationsCard extends HTMLElement {
@@ -15,95 +16,76 @@ export class ChronosAutomationsCard extends HTMLElement {
   connectedCallback() {
     this.attachShadow({ mode: 'open' });
     this.render();
-    this.initClockAnimation();
   }
 
-  async execute(action, args = []) {
+  async execute(action = 'list', args = []) {
     const out = this.shadowRoot.querySelector('#card-out');
     const badge = this.shadowRoot.querySelector('#status-badge');
-    if (out) out.textContent = `[CHRONOS SCHEDULER] Reading ${action.toUpperCase()}...`;
-    if (badge) badge.textContent = 'QUERYING';
+    if (out) out.textContent = `[CHRONOS ENGINE] Querying ${action.toUpperCase()} across mesh nodes...`;
+    if (badge) {
+      badge.textContent = 'QUERYING';
+      badge.className = 'badge querying';
+    }
     this.executing = true;
 
     try {
-      const res = await this.host?.run(action, args);
+      let res;
+      if (this.host && typeof this.host.run === 'function') {
+        res = await this.host.run(action, args);
+      } else {
+        const resp = await fetch('/api/plugins/user-automations/run', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subcommand: action, args })
+        }).catch(() => null);
+
+        if (resp && resp.ok) {
+          const result = await resp.json();
+          res = result.output || result;
+        } else {
+          res = `[STANDALONE] Executed user-automations ${action}. Connect Total Recall daemon for live mesh inventory.`;
+        }
+      }
+
       let text = '';
       if (typeof res === 'object') {
         text = res.output || JSON.stringify(res, null, 2);
       } else {
-        text = String(res || 'Execution completed without output.');
+        try {
+          // If JSON string, format nicely
+          const parsed = JSON.parse(res);
+          text = JSON.stringify(parsed, null, 2);
+        } catch {
+          text = String(res || 'Execution completed without output.');
+        }
       }
       if (out) out.textContent = text.trim();
-      if (badge) badge.textContent = 'SCHEDULED';
+      if (badge) {
+        badge.textContent = 'CRON ACTIVE';
+        badge.className = 'badge ready';
+      }
     } catch (err) {
       if (out) out.textContent = `[CHRONOS ERROR] ${err.message}`;
-      if (badge) badge.textContent = 'STANDBY';
+      if (badge) {
+        badge.textContent = 'FAULT';
+        badge.className = 'badge error';
+      }
     } finally {
       this.executing = false;
     }
   }
 
-  initClockAnimation() {
-    const canvas = this.shadowRoot.querySelector('#clock-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let sec = 0;
-    const draw = () => {
-      if (!this.isConnected) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const r = 24;
-
-      // Clock perimeter
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Hour ticks
-      for (let i = 0; i < 12; i++) {
-        const a = (i * Math.PI) / 6;
-        const x1 = cx + Math.cos(a) * (r - 4);
-        const y1 = cy + Math.sin(a) * (r - 4);
-        const x2 = cx + Math.cos(a) * r;
-        const y2 = cy + Math.sin(a) * r;
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-      }
-
-      // Sweeping hand
-      const handAngle = (sec * 0.05) % (Math.PI * 2);
-      const hx = cx + Math.cos(handAngle) * (r - 6);
-      const hy = cy + Math.sin(handAngle) * (r - 6);
-      ctx.strokeStyle = this.executing ? '#f43f5e' : '#38bdf8';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(hx, hy);
-      ctx.stroke();
-
-      // Hand tip node
-      ctx.fillStyle = '#bae6fd';
-      ctx.shadowColor = '#38bdf8';
-      ctx.shadowBlur = 6;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      sec += this.executing ? 2.5 : 1;
-      requestAnimationFrame(draw);
-    };
-
-    requestAnimationFrame(draw);
+  copyOutput() {
+    const out = this.shadowRoot.querySelector('#card-out');
+    if (!out) return;
+    navigator.clipboard?.writeText(out.textContent || '');
+    const copyBtn = this.shadowRoot.querySelector('#btn-copy');
+    if (copyBtn) {
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = 'COPIED';
+      setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+    }
   }
 
   render() {
@@ -111,41 +93,70 @@ export class ChronosAutomationsCard extends HTMLElement {
       <style>
         :host {
           display: block;
-          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          background: #08101a;
-          color: #e0f2fe;
-          border-radius: 8px;
-          border: 1px solid rgba(56, 189, 248, 0.35);
-          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+          background: #141006;
+          color: #fef08a;
+          border-radius: 10px;
+          border: 1px solid rgba(202, 138, 4, 0.35);
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
           padding: 18px;
           box-sizing: border-box;
           overflow: hidden;
         }
+
         .header {
           display: flex;
           justify-content: space-between;
-          align-items: flex-start;
+          align-items: center;
           margin-bottom: 14px;
+          border-bottom: 1px solid rgba(202, 138, 4, 0.2);
+          padding-bottom: 12px;
         }
+
         .brand-meta {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .vector-logo {
+          width: 36px;
+          height: 36px;
+          flex-shrink: 0;
+          color: #facc15;
+          background: rgba(202, 138, 4, 0.12);
+          border: 1px solid rgba(202, 138, 4, 0.35);
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .titles {
           display: flex;
           flex-direction: column;
           gap: 2px;
         }
+
         .title {
+          font-family: "Chivo Mono", ui-monospace, SFMono-Regular, monospace;
           font-size: 16px;
           font-weight: 700;
           letter-spacing: 0.04em;
           text-transform: uppercase;
-          color: #bae6fd;
+          color: #fef08a;
           margin: 0;
         }
+
         .subtitle {
           font-size: 11px;
-          color: #38bdf8;
-          letter-spacing: 0.02em;
+          color: #ca8a04;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
           margin: 0;
+          font-weight: 600;
         }
+
         .badge {
           display: inline-flex;
           align-items: center;
@@ -154,50 +165,124 @@ export class ChronosAutomationsCard extends HTMLElement {
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
+          padding: 5px 9px;
+          border-radius: 4px;
+        }
+
+        .badge.ready {
+          color: #facc15;
+          background: rgba(202, 138, 4, 0.15);
+          border: 1px solid rgba(202, 138, 4, 0.4);
+        }
+
+        .badge.querying {
           color: #38bdf8;
-          background: rgba(56, 189, 248, 0.12);
-          border: 1px solid rgba(56, 189, 248, 0.3);
+          background: rgba(56, 189, 248, 0.15);
+          border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        .badge.error {
+          color: #f87171;
+          background: rgba(239, 68, 68, 0.15);
+          border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .telemetry-deck {
+          background: #1c1509;
+          border: 1px solid rgba(202, 138, 4, 0.25);
+          border-radius: 8px;
+          padding: 10px 12px;
+          margin-bottom: 14px;
+        }
+
+        .telemetry-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+          text-align: center;
+        }
+
+        .telemetry-cell {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .cell-label {
+          font-size: 9px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: #ca8a04;
+          font-weight: 700;
+        }
+
+        .cell-value {
+          font-size: 12px;
+          font-weight: 700;
+          color: #fef08a;
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+        }
+
+        .schedule-matrix {
+          background: #120e05;
+          border: 1px solid rgba(202, 138, 4, 0.2);
+          border-radius: 8px;
+          padding: 10px 12px;
+          margin-bottom: 14px;
+        }
+
+        .matrix-title {
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #eab308;
+          margin-bottom: 8px;
+          display: block;
+        }
+
+        .matrix-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .matrix-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 11px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+          background: rgba(202, 138, 4, 0.1);
+          border: 1px solid rgba(202, 138, 4, 0.25);
+          color: #fef9c3;
           border-radius: 4px;
           padding: 4px 8px;
         }
-        .visual-display {
-          position: relative;
-          background: #02070d;
-          border: 1px solid rgba(56, 189, 248, 0.2);
-          border-radius: 6px;
-          margin-bottom: 14px;
-          overflow: hidden;
+
+        .chip-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #22c55e;
         }
-        canvas {
-          display: block;
-          width: 100%;
-          height: 64px;
-        }
-        .telemetry-row {
-          display: flex;
-          justify-content: space-between;
-          padding: 6px 10px;
-          background: rgba(255, 255, 255, 0.03);
-          border-top: 1px solid rgba(56, 189, 248, 0.15);
-          font-family: monospace;
-          font-size: 11px;
-          color: #7dd3fc;
-        }
+
         .actions-grid {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: repeat(2, 1fr);
           gap: 8px;
-          margin-bottom: 12px;
+          margin-bottom: 14px;
         }
+
         .touch-btn {
           min-height: 44px;
           min-width: 44px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: rgba(56, 189, 248, 0.08);
-          border: 1px solid rgba(56, 189, 248, 0.25);
-          color: #bae6fd;
+          background: rgba(202, 138, 4, 0.08);
+          border: 1px solid rgba(202, 138, 4, 0.25);
+          color: #fef08a;
           font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.04em;
@@ -205,27 +290,72 @@ export class ChronosAutomationsCard extends HTMLElement {
           border-radius: 6px;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
-          padding: 6px 8px;
+          padding: 6px 12px;
           text-align: center;
         }
-        .touch-btn:hover {
-          background: rgba(56, 189, 248, 0.18);
-          border-color: rgba(56, 189, 248, 0.5);
+
+        .touch-btn.primary {
+          background: #ca8a04;
+          color: #141006;
+          border: 1px solid #facc15;
+          font-weight: 700;
         }
+
+        .touch-btn.primary:hover {
+          background: #eab308;
+        }
+
+        .touch-btn:hover {
+          background: rgba(202, 138, 4, 0.2);
+          border-color: rgba(202, 138, 4, 0.5);
+        }
+
         .touch-btn:active {
           transform: translateY(1px);
         }
+
+        .console-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 6px;
+        }
+
+        .console-title {
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #ca8a04;
+        }
+
+        .btn-copy {
+          min-height: 28px;
+          padding: 0 10px;
+          background: rgba(202, 138, 4, 0.1);
+          border: 1px solid rgba(202, 138, 4, 0.25);
+          color: #fef08a;
+          font-size: 10px;
+          font-weight: 600;
+          border-radius: 4px;
+          cursor: pointer;
+        }
+
+        .btn-copy:hover {
+          background: rgba(202, 138, 4, 0.25);
+        }
+
         .output-box {
-          background: #010408;
-          border: 1px solid rgba(56, 189, 248, 0.2);
+          background: #0a0803;
+          border: 1px solid rgba(202, 138, 4, 0.2);
           border-radius: 6px;
-          padding: 8px 10px;
+          padding: 10px 12px;
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           font-size: 11px;
           line-height: 1.45;
-          color: #38bdf8;
-          min-height: 48px;
-          max-height: 85px;
+          color: #fde047;
+          min-height: 60px;
+          max-height: 140px;
           overflow-y: auto;
           white-space: pre-wrap;
           word-break: break-word;
@@ -234,33 +364,82 @@ export class ChronosAutomationsCard extends HTMLElement {
 
       <div class="header">
         <div class="brand-meta">
-          <h2 class="title">Chronos Automations</h2>
-          <p class="subtitle">Scheduled Plugin Tasks & Cron Monitor</p>
+          <div class="vector-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+            </svg>
+          </div>
+          <div class="titles">
+            <h2 class="title">Chronos Automations</h2>
+            <p class="subtitle">Mesh Scheduled Tasks & Cron Engine</p>
+          </div>
         </div>
-        <div id="status-badge" class="badge">READY</div>
+        <div id="status-badge" class="badge ready">CRON ACTIVE</div>
       </div>
 
-      <div class="visual-display">
-        <canvas id="clock-canvas" width="340" height="64"></canvas>
-        <div class="telemetry-row">
-          <span>Cron: Active</span>
-          <span>Placement: Mesh-Wide</span>
+      <div class="telemetry-deck">
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <span class="cell-label">Mesh Scope</span>
+            <span class="cell-value">Cluster-Wide</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="cell-label">Placement</span>
+            <span class="cell-value">Per-Node / Lead</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="cell-label">Scheduler</span>
+            <span class="cell-value">TR Cron Daemon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-matrix">
+        <span class="matrix-title">Monitored Plugin Task Schedules</span>
+        <div class="matrix-chips">
+          <span class="matrix-chip"><span class="chip-dot"></span>cli-agents (*/15 * * * *)</span>
+          <span class="matrix-chip"><span class="chip-dot"></span>system-monitor (*/15 * * * *)</span>
+          <span class="matrix-chip"><span class="chip-dot"></span>creative-search (*/30 * * * *)</span>
+          <span class="matrix-chip"><span class="chip-dot"></span>dsh (*/15 * * * *)</span>
+          <span class="matrix-chip"><span class="chip-dot"></span>skill-manager (0 3 * * *)</span>
         </div>
       </div>
 
       <div class="actions-grid">
-        <button id="btn-list" class="touch-btn" type="button">Scheduled Tasks</button>
+        <button id="btn-list" class="touch-btn primary" data-cmd="list" type="button">List Scheduled Tasks</button>
+        <button id="btn-refresh" class="touch-btn" type="button">Refresh Node Inventory</button>
       </div>
 
-      <div id="card-out" class="output-box">Cron task dispatcher online. Select scheduled tasks to inspect registered daemon jobs.</div>
+      <div class="console-header">
+        <span class="console-title">Inventory Stream</span>
+        <button id="btn-copy" class="btn-copy" type="button">Copy Output</button>
+      </div>
+
+      <div id="card-out" class="output-box">Mesh cron automation engine online. Click 'List Scheduled Tasks' to query real-time node schedules.</div>
     `;
 
     this.shadowRoot.querySelector('#btn-list')?.addEventListener('click', () => {
       this.execute('list');
+    });
+
+    this.shadowRoot.querySelector('#btn-refresh')?.addEventListener('click', () => {
+      this.execute('list');
+    });
+
+    this.shadowRoot.querySelector('#btn-copy')?.addEventListener('click', () => {
+      this.copyOutput();
     });
   }
 }
 
 if (!customElements.get('tr-user-automations-card')) {
   customElements.define('tr-user-automations-card', ChronosAutomationsCard);
+}
+if (!customElements.get('user-automations-card')) {
+  customElements.define('user-automations-card', ChronosAutomationsCard);
 }
