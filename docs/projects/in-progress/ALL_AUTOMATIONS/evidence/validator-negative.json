@@ -1,0 +1,12 @@
+[
+  {
+    "case": "missing-manifest",
+    "exit": 1,
+    "fail": 1
+  },
+  {
+    "case": "malformed-manifest",
+    "exit": 1,
+    "fail": 1
+  }
+]

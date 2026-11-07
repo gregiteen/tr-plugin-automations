@@ -1,0 +1,66 @@
+
+> tr-plugin-user-automations@1.0.3 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/gregoryiteen/github/tr-plugin-user-automations
+
+✔ in-progress task blocks archival even with declarations (64.213542ms)
+✔ checked boxes without readiness evidence remain active (64.7275ms)
+✔ candidate classification requires final Action Log and all documents (118.345625ms)
+✔ move does not archive unfinished work even with YES input (66.228958ms)
+✖ local hook fails missing audit instead of echoing success (6.538041ms)
+✔ next task includes in-progress work (61.305916ms)
+✔ required missing template is a failure and scope stays local (57.415333ms)
+ ❯ .agent/skills/project-management/evals/project-management.test.mjs (0 test)
+✔ in-progress task blocks archival even with declarations (66.085833ms)
+✔ checked boxes without readiness evidence remain active (62.068708ms)
+✔ candidate classification requires final Action Log and all documents (116.436ms)
+✔ move does not archive unfinished work even with YES input (64.8865ms)
+✖ local hook fails missing audit instead of echoing success (6.656834ms)
+✔ next task includes in-progress work (63.925792ms)
+✔ required missing template is a failure and scope stays local (59.346583ms)
+ ❯ .claude/skills/project-management/evals/project-management.test.mjs (0 test)
+✔ in-progress task blocks archival even with declarations (69.38925ms)
+✔ checked boxes without readiness evidence remain active (59.708458ms)
+✔ candidate classification requires final Action Log and all documents (116.517833ms)
+✔ move does not archive unfinished work even with YES input (70.19675ms)
+✖ local hook fails missing audit instead of echoing success (6.007875ms)
+✔ next task includes in-progress work (57.676375ms)
+✔ required missing template is a failure and scope stays local (62.845875ms)
+ ❯ .agents/skills/project-management/evals/project-management.test.mjs (0 test)
+✔ in-progress task blocks archival even with declarations (58.594166ms)
+✔ checked boxes without readiness evidence remain active (64.89775ms)
+✔ candidate classification requires final Action Log and all documents (127.057208ms)
+✔ move does not archive unfinished work even with YES input (57.953958ms)
+✖ local hook fails missing audit instead of echoing success (6.684125ms)
+✔ next task includes in-progress work (63.123875ms)
+✔ required missing template is a failure and scope stays local (60.78875ms)
+ ❯ .hermes/skills/project-management/evals/project-management.test.mjs (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  .agent/skills/project-management/evals/project-management.test.mjs [ .agent/skills/project-management/evals/project-management.test.mjs ]
+Error: No test suite found in file /Users/gregoryiteen/github/tr-plugin-user-automations/.agent/skills/project-management/evals/project-management.test.mjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  .agents/skills/project-management/evals/project-management.test.mjs [ .agents/skills/project-management/evals/project-management.test.mjs ]
+Error: No test suite found in file /Users/gregoryiteen/github/tr-plugin-user-automations/.agents/skills/project-management/evals/project-management.test.mjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  .claude/skills/project-management/evals/project-management.test.mjs [ .claude/skills/project-management/evals/project-management.test.mjs ]
+Error: No test suite found in file /Users/gregoryiteen/github/tr-plugin-user-automations/.claude/skills/project-management/evals/project-management.test.mjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  .hermes/skills/project-management/evals/project-management.test.mjs [ .hermes/skills/project-management/evals/project-management.test.mjs ]
+Error: No test suite found in file /Users/gregoryiteen/github/tr-plugin-user-automations/.hermes/skills/project-management/evals/project-management.test.mjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed | 2 passed (6)
+      Tests  3 passed (3)
+   Start at  21:34:47
+   Duration  785ms (transform 53ms, setup 0ms, import 387ms, tests 58ms, environment 584ms)
+
+
+EXIT_CODE=1

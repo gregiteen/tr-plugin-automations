@@ -1,0 +1,5 @@
+# Source contracts reviewed 2026-10-29
+- Apple: https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html and https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html — calendar/interval and event-driven launchd jobs, user/system configuration paths.
+- systemd: https://www.freedesktop.org/software/systemd/man/latest/systemctl.html — list-timers includes loaded timers; list-unit-files is required for installed inactive timers. Both inventories are needed.
+- Node: https://nodejs.org/api/child_process.html — bounded argument-array execFile, no shell.
+- Local contracts: config.getActiveBrains selects global/project; task-envelope.listTasks/cancelTask own queue; research-queue.listQueue owns research; vfs-documents.listVfsDocuments owns generic documents; ssss-operation-service.listVfsEvents owns outcomes; command-surface statically parses commands without code execution.

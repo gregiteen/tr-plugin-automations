@@ -1,0 +1,111 @@
+{
+  "plugin": "user-automations",
+  "root": "/Users/gregoryiteen/github/tr-plugin-user-automations",
+  "pass": 17,
+  "fail": 0,
+  "warn": 0,
+  "results": [
+    {
+      "section": "manifest",
+      "level": "PASS",
+      "check": "plugin.json parses",
+      "detail": "user-automations v1.0.3"
+    },
+    {
+      "section": "manifest",
+      "level": "PASS",
+      "check": "contract",
+      "detail": "no errors, no warnings"
+    },
+    {
+      "section": "manifest",
+      "level": "PASS",
+      "check": "no template",
+      "detail": "no card_layout"
+    },
+    {
+      "section": "manifest",
+      "level": "PASS",
+      "check": "card declared",
+      "detail": "<tr-user-automations-card> → ui/card.js"
+    },
+    {
+      "section": "manifest",
+      "level": "PASS",
+      "check": "card module resolves",
+      "detail": "ui/card.js"
+    },
+    {
+      "section": "manifest",
+      "level": "PASS",
+      "check": "status binds",
+      "detail": "status"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "never collects a credential",
+      "detail": "no password input"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "never transmits a credential",
+      "detail": "no credential event"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "no seeded values",
+      "detail": "no literal reading found"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "no reassuring default",
+      "detail": "none found"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "no invented identifiers",
+      "detail": "no Math.random"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "reads through the host",
+      "detail": "host.run is used"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "failures are states",
+      "detail": "a catch exists"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "timers cleared",
+      "detail": "no leaked interval"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "tokens only",
+      "detail": "colour is declared as tokens"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "touch targets",
+      "detail": "controls reach 44px"
+    },
+    {
+      "section": "card",
+      "level": "PASS",
+      "check": "reduced motion",
+      "detail": "respected"
+    }
+  ]
+}

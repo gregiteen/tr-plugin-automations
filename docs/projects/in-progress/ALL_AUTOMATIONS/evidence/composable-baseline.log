@@ -1,0 +1,67 @@
+
+> tr-plugin-composable-cli@0.2.2 test
+> node --test test/*.test.mjs
+
+✔ composable-cli card face defines element and contains zero template artifacts (1.594875ms)
+Error: Intentional failure
+✔ safeCommandName validates kebab-case command identifiers (1.592375ms)
+✔ builtinCommandNames prevents shadowing core verbs (2.071833ms)
+✔ commandCreate writes executable wrapper with annotations (0.967958ms)
+✔ commandRead retrieves existing command file content (0.84ms)
+✔ commandUpdate modifies code and preserves metadata tags (0.863292ms)
+✔ commandList enumerates commands across scopes (1.343167ms)
+✔ commandRemove unlinks the command file (0.756833ms)
+✔ generatePluginCommand creates wrapper from plugin manifest (1.3835ms)
+✔ contract wrapCommandExecution handles standard CLI contracts (1.508667ms)
+✔ hasRiskGate identifies gated risk classes (0.554292ms)
+✔ validateRisk accepts valid classes and rejects invalid (0.367917ms)
+✔ parseRiskArgs extracts --yes from args (0.47775ms)
+✔ writeRegistry and readRegistry round-trip (76.755208ms)
+✔ snapshotForHistory saves a version and listHistory returns it (73.520459ms)
+✔ detectShadow refuses built-in names (0.482417ms)
+✔ detectShadow with throwOnBuiltin=false returns level:builtin (0.417583ms)
+✔ shadowWarning returns warning for shadowed commands (0.492584ms)
+✔ isV2Command detects v2 files (0.652042ms)
+✔ isV2Command returns false for v1 or missing files (0.677667ms)
+ Created command: example -> /private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-compile-cLfAem/.agent/commands/example.mjs (project)
+// Auto-generated custom CLI command: example
+// @risk write
+export async function run(argv = []) {
+  const args = Array.isArray(argv) ? argv.slice(3) : [];
+  return 1;
+}
+export default async function (args = []) {
+  return 1;
+}
+
+ Updated command: example
+ Removed command: example
+Error: Custom command 'missing' does not exist in /private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-compile-cLfAem/.agent/commands.
+ Created command: changed -> /private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-compile-cLfAem/.agent/commands/changed.mjs (project)
+Error: Command changed but automatic compilation failed: broken compiler; run total-recall compile
+ Created command: native-example -> /private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-native-5hKqMn/.agent/commands/native-example.mjs (project)
+{"timestamp":"2026-10-30T03:41:23.732Z","level":"info","subsystem":"Starting filesystem watcher for vault cache","message":{"vaultDir":"/private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-native-5hKqMn/.agent/skills/total-recall/memory-vault"}}
+{"timestamp":"2026-10-30T03:41:23.749Z","level":"info","subsystem":"surface","message":"Semantic embeddings explicitly disabled; local indexes updated.","derivedDir":"/private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-native-5hKqMn/.agent/skills/total-recall/memory-derived"}
+ Updated command: native-example
+{"timestamp":"2026-10-30T03:41:23.854Z","level":"info","subsystem":"surface","message":"Semantic embeddings explicitly disabled; local indexes updated.","derivedDir":"/private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-native-5hKqMn/.agent/skills/total-recall/memory-derived"}
+ Removed command: native-example
+{"timestamp":"2026-10-30T03:41:23.933Z","level":"info","subsystem":"surface","message":"Semantic embeddings explicitly disabled; local indexes updated.","derivedDir":"/private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/composed-native-5hKqMn/.agent/skills/total-recall/memory-derived"}
+✔ mutations compile project or shared scopes and propagate compiler failure (1.942042ms)
+✔ real create/update/remove compile after writes; reads and failed writes do not (304.068042ms)
+✔ native host compilation refreshes composed library and connected surfaces after real mutations (330.374458ms)
+✔ untyped custom commands cannot execute through subprocess compatibility (1.381833ms)
+✔ library combines current plugin metadata and composed commands without running either (3.147167ms)
+✔ missing verified host context fails explicitly (0.24175ms)
+✔ library is declared as a read operation with explicit optional plugin filter (0.198208ms)
+✔ engine implements the canonical Operation Contract (spec §6) (20.823667ms)
+✔ this vault exports, validates, and round-trips as a sale bundle (spec §16/§17) (9.10875ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 735.615416
+
+EXIT_CODE=0

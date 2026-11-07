@@ -1,0 +1,51 @@
+# ALL_AUTOMATIONS — Product Requirements
+
+> **Project Prefix**: `ALL_AUTOMATIONS`
+> **Kanban State**: 🏗️ In Progress
+> **Author**: Codex
+> **Date**: 2026-10-29
+> **Based on audit**: ALL_AUTOMATIONS_AUDIT.md (Complete, 8a32e2ee7834e918c1c2e75204f913b23946ac15)
+
+---
+
+## Problem and outcome
+The current plugin presents installed plugin schedules as user automations, omits other sources, and displays invented health. Greg needs one truthful automation workspace across the mesh, while Composable CLI remains the owner of reusable command definitions and execution.
+
+## Requirements and acceptance
+| Requirement | Audit basis | Acceptance |
+|---|---|---|
+| R1 Complete source coverage | A-001, A-008 | Inventory plugin tasks, daemon maintenance/watchers, queue/research, workflow/trigger bindings, OS and configured platform sources through owner adapters; return source coverage for every node. Unsupported, disabled and failed sources are visible. |
+| R2 Truthful operational state | A-002, A-008 | No fixed tasks or fabricated success. Keep declaration, enabled state, runner availability, last handled slot and observed execution outcome distinct. Unknown is explicit. |
+| R3 CLI and authorization parity | A-003, A-009 | Working help, structured list/filter/detail/status contracts, invalid-input failures and owner-delegated supported controls. Every UI action maps to an authorized CLI operation; read access does not grant mutation. |
+| R4 Reliable baseline | A-004 | Real plugin suite passes with intended discovery; injected hook evaluation failure is diagnosed/fixed in its owning source and verified independently. |
+| R5 Ready SSSS dependency | A-005 | Owner preflight passes with current supported skill resolution and receipt; propagation tracker owns shared work. |
+| R6 Functional bespoke interface | A-006, A-007 | Consistent Automations identity; real inventory, source/node coverage, details/history and supported action navigation; reconnect and clipboard failures work; keyboard/focus, 44px controls, reduced motion and responsive 360/768/1280 inspection pass. |
+| R7 Preserve existing work | A-010 | Transfer every unfinished legacy task and evidence, then archive superseded docs with successor pointer; no duplicate active tracker. |
+| R8 Safe data and execution | A-001, A-008, A-009 | Bounded owner adapters, secret-free summaries, strict node/source IDs, source scopes, no arbitrary shell control, SSSS operations/events for plugin-owned persistent mutations. |
+
+## User journeys
+Greg opens Automations and sees real source coverage per node before interpreting counts. He filters by node, source, trigger or state, opens an automation’s origin and latest observed outcome, and uses only controls the source actually supports. Failed discovery identifies the affected source without erasing successful results. CLI supplies the same facts and actions. Reusable composed commands stay discoverable through Composable CLI; an explicit binding identifies an automated invocation.
+
+## Scope and boundaries
+The audit source matrix is the minimum coverage contract. A source adapter must declare discovery, available controls and evidence freshness. OS/external provider adapters require official contract research and authenticated checks before enabling; absence remains visible. Delegate execution and scheduling to source owners and the existing daemon. Preserve namespace compatibility where practical. This project does not authorize publication, purchase or service deployment. No new scheduler, fake state, hardcoded personal host or vault copy is permitted.
+
+## Completion and dependencies
+SSSS_SKILL_PROPAGATION supplies R5 and shared hook work coordination. Complete all findings and acceptance, preserve prior work, and verify full owner tests plus authenticated runtime/visual behavior before product completion. Documentation completion is a planning milestone only. No release criterion is satisfied by a manifest declaration or a successful unauthenticated request.
+
+## First-principles directive
+Greg clarified on 2026-10-29: do not retain old code without demonstrated value. Design from the required outcome and current contracts; existing implementation is evidence, not intended architecture. Before implementation, record retain/replace/remove decisions with verified value and tests. Replace inferior implementations instead of preserving legacy behavior. Preserve canonical data, authorization and useful external contracts independently of implementation reuse.
+
+## Discovered acceptance blocker A-011
+Actual dashboard Google login rejects localhost callback with redirect_uri_mismatch. Diagnose auth-owned callback configuration and repair source/config error before live visual acceptance. Preserve OAuth security and registered-client ownership; no bypass or fabricated session.
+
+## Validator defect A-012
+Card-only/secrets/scaffold selection requires manifest loading independent of manifest-check selection. Retain useful check battery, repair prerequisite loading and fail invalid/missing manifest. Verify nonzero actual checks and rejection of missing/invalid manifests; no0/0/0 success. Owner script and shipped scaffold must agree.
+
+## R9 — Host verification contract (A-013)
+Plugin page acceptance must exercise current owner-card isolation, explicit context-menu/drawer command selection, catalog install and use-case filtering. Opening discovery or command UI must not execute a plugin command. Assertions should verify user-visible outcomes and network request bodies rather than require retired layout labels.
+
+## R10 — CLI, owner controls and execution evidence (A-014–A-016)
+
+- The installed CLI distinguishes a visible declaration, runner availability, the latest source-owned execution, and unsupported or incomplete coverage. Read each configured source and peer through its own contract.
+- An eligible local cancellation records the exact outcome from the task owner. Pending cancellation and interruption of a running task are separate promises. Confirm the owner semantics before exposing either action beyond its verified scope.
+- The portable capability runs with explicit adapters in a fresh application. Daily catalog freshness (Launch Plan R11.4) requires an actual daemon run and refreshed artifact. The card and its visual acceptance depend on proven CLI results.

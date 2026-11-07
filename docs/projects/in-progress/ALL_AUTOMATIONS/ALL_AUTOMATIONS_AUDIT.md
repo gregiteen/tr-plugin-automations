@@ -1,0 +1,97 @@
+# ALL_AUTOMATIONS — Audit
+
+> **Project Prefix**: `ALL_AUTOMATIONS`
+> **Kanban State**: 🏗️ In Progress
+> **Author**: Codex
+> **Date**: 2026-10-29
+> **Audit Status**: Complete
+> **Audited commit**: 8a32e2ee7834e918c1c2e75204f913b23946ac15
+
+---
+
+## 1. Scope and method
+Audit completed 2026-10-30 UTC for Greg’s request: improve the automation plugin across its function, keep Composable CLI separate, and represent all automations rather than plugin cron declarations alone. Owner: `/Users/gregoryiteen/github/tr-plugin-user-automations`, HEAD `1538c69088a33cee2a6cdd0795e52fa6eee1fe40`. Host: Total Recall at the header commit. Both have existing uncommitted work; results describe those worktrees, not clean commits. Whole-file review covered owner CLI, inventory, manifest, package, README, design, card, panel and both tests. Targeted host review covered plugin metadata/run routes, daemon scheduling, task envelopes, cron and package maintenance. External platform execution and OS service health are not certified by this audit; absent adapters are explicit coverage requirements, not presumed integrations.
+
+## 2. Inventory
+Owner authored runtime: `cli.mjs` (10 lines), `inventory.mjs` (59), `ui/card.js` (445), `ui/automations.js` (81). Tests: `inventory.spec.mjs` (40), `ui/automations.spec.mjs` (28). Design is 18 lines. Tracked files also include manifest, package/lock, license, README and generated agent surfaces. `git ls-files` shows no tracked secret store, database, node_modules or private vault. npm `files` ships runtime, README, license and UI; tests are not explicitly shipped. The README’s claim that vendoring includes tests must be verified for the actual git-versus-package route. Existing `USER_AUTOMATIONS_CARD` documents are untracked and contain unfinished obligations; their old audit’s completion claim lacks baseline evidence. Core hosts generic contracts; domain code belongs to the plugin owner.
+
+## 3. Runtime surface
+`cli.mjs:4` accepts only `user-automations list`; all output is JSON. `--help` currently throws. It requires `TR_PACKAGE_ROOT`; inventory reads `TR_SERVER_PORT` or `PORT` for peer fallback ports and uses cwd for installed plugin resolution. `inventory.mjs` imports host plugin-store, mesh, mesh-auth, plugin-peers and throttled-fetch. It reads local plugin task declarations and authenticated `/api/mesh/plugins/installed` peer metadata with a five-second request bound. Offline, unsupported, unconfigured, error and unreachable states exist. It provides no automation mutation operations.
+
+Verified host source families:
+| Family | Existing owner/source | Current plugin coverage |
+|---|---|---|
+| Plugin cron tasks and placement | `src/core/plugin-tasks.mjs` | Declarations and handled slot only |
+| Durable queue work, cancellation and outcomes | `src/core/task-envelope.mjs`, task CLI, scheduler | Absent |
+| Research queue work | `src/core/research-queue.mjs`, research CLI | Absent |
+| Boot, interval and task-count daemon maintenance | `src/core/daemon-loop.mjs`, automatic-brain-updates, cli-maintenance | Absent |
+| Vault/source/session/Obsidian change automation | daemon-loop, crons, watcher owners | Absent |
+| Composed commands/group workflows | Separate Composable CLI and group owners | Absent; reusable definitions are not automatically enabled jobs |
+| SSSS workflow/standalone trigger declarations | SSSS `docs/ssss-spec.md:489,537` | Absent; schema support does not prove a runner |
+| OS and external agent-platform automations | Owner-specific adapters required | Explicitly excluded by current panel/README |
+
+“All automations” requires extensible owner adapters and per-source coverage, including disabled, unsupported and failed discovery. No single empty source establishes an empty node. OS/provider discovery and control capabilities must be verified before enabling an adapter; sources with no available contract remain visible as unsupported. Do not create a competing scheduler.
+
+## 4. Data and state
+The plugin currently persists no product state. It composes plugin metadata and mesh results. Plugin scheduler handled slots originate in plugin records; execution outcomes are separate `plugin.task_run` events (`plugin-tasks.mjs`). Queue envelopes live in the selected brain’s scheduler queue, with their own owner. Project brains remain separate. Display inventory should retain source, node, stable identity, trigger, enabled state, placement and observed outcome independently. Commands, intents and hostnames can be private; do not expose secret values, environment contents or arbitrary queued payloads in summaries. Any future plugin-owned configuration/history requires validated SSSS operations/events, not raw files.
+
+## 5. Integrations
+Only host module contracts, browser fetch and authenticated mesh peer metadata are implemented. `getMeshSyncAuthorization` supplies shared auth; inventory suppresses its exception to not-configured. The plugin has no direct third-party scheduler or credential store. Official Node child-process docs confirm argument-array execution without shell by default and explicit timeout behavior; official Vitest include/exclude docs confirm configurable test discovery. Reviewed 2026-10-30: https://nodejs.org/api/child_process.html and https://main.vitest.dev/config/include and https://main.vitest.dev/config/exclude . These guide adapter safety and baseline repair, not proof of provider integration.
+
+## 6. Security and privacy
+Host `/api/plugins/:id/run` requires authentication and `config:write` (`src/server/routes/plugins.mjs:312`); read-only inventory currently inherits that generic write gate. Preserve authorization; review read-effect parity without weakening mutation access. Peer requests use host-generated mesh URLs and auth rather than arbitrary user URLs. Current panel uses textContent for untrusted names/intents. Card output uses textContent, but silently converts failed fetch into claimed execution. New adapters must constrain node/source identities, bound output/time, omit secrets and enforce source owner scopes on every control. No audit claim is made that all repository history or all credentials were scanned; no credential values were requested.
+
+## 7. Standing-rule conflicts
+Card fixed schedules, initial CRON ACTIVE and fake standalone success violate real-data requirements. Narrow inventory violates requested all-automation scope. Clockwork design, Chronos card and Scheduled Tasks manifest disagree. Missing preflight skill blocks owner work. Product domain code must stay in the standalone plugin. Source and mutation parity, mesh coverage, bespoke UI, reduced motion and SSSS state rules govern implementation.
+
+## 8. Quality baseline
+Mac mini baseline before scoped source edits: owner `npm test` exited 1; two owner files passed all three assertions, four injected skill-eval files failed Vitest collection. The embedded node:test output additionally reports a failing local-hook assertion; this is retained as a separate dependency-skill evaluation defect, not dismissed by narrowing plugin discovery. Durable evidence: [baseline](evidence/baseline.log). Existing Composable CLI dirty-worktree baseline passed 29 tests after restoring declared dependencies with `npm install --ignore-scripts --no-save --package-lock=false`; [log](evidence/composable-baseline.log). No lock write was requested. Plugin has no declared lint/type gate. Coverage gaps include card lifecycle, CLI help/error, malformed peer/auth/error responses, stale refresh races and all additional sources. Live visual acceptance remains implementation work. No source implementation changes occurred during this audit.
+
+## 9. Debt and dead code
+Tests hardcode a sibling Total Recall root. Card duplicates host fallback behavior, fake schedule chips and misleading online text. `connectedCallback` unconditionally attaches shadow root, so reconnection may fail. Copy action claims success without awaiting clipboard write. Existing card tracker’s unfinished work: complete token specification/binding; multi-screen navigation; 44px controls; reduced motion/high contrast; transition tests; full tests/validators; live inspection at 360/768/1280 widths; eradication of simulated state. Carry all into this tracker before adding a successor pointer and moving the superseded folder to archived; do not mark those tasks complete by consolidation.
+
+## 10. Deploy and operations
+Installed plugin resolves to its owner checkout; editing it may affect local runtime. npm package ships selected runtime files; install/vendor use generic plugin manager. This documentation task authorizes no push, release or service deployment. Implementation requires preservation of dirty work, package validation, install/update inventory refresh, and rollback to a recorded owner snapshot without overwriting private brain state. Do not copy dev node_modules into shared installs. Peer version mismatch must produce unsupported/partial coverage rather than a successful empty inventory. Mesh reachability of CLI is distinct from an available peer HTTP service.
+
+## 11. Content and product fit
+Use Automations as functional identity, with one chosen bespoke brand expressed consistently in manifest, design, card, panel and README. Present real automation sources, trigger types, node coverage and outcomes. Retain Composable CLI as a separate definition/execution owner. A manual composed command becomes an automation only through an explicit trigger/workflow binding; inventory may label reusable definitions separately. Default UI must distinguish not checked, partial, unavailable, disabled, scheduled, running and observed failure.
+
+## 12. Findings register
+| ID | Severity | Finding | Evidence | Impact | Recommendation | Disposition |
+|---|---|---|---|---|---|---|
+| A-001 | P1-high | Plugin-only inventory excludes other automation families | inventory.mjs; source matrix §3 | Requested coverage absent | Owner adapter coverage matrix and unified inventory | fix in this project |
+| A-002 | P1-high | Card fabricates health, schedules and fallback success | ui/card.js | Operational deception | Real state and fail-explicit rendering | fix in this project |
+| A-003 | P1-high | CLI help fails | cli.mjs:4; help exit 1 | Discovery broken | Full CLI contracts and error tests | fix in this project |
+| A-004 | P1-high | Baseline fails and injected skill eval contains hook failure | evidence/baseline.log | Verification unreliable | Correct discovery and diagnose hook eval in its owner | fix in this project |
+| A-005 | P1-high | Plugin owner missing required SSSS skill | preflight missing-skill result | Blocks implementation readiness | SSSS propagation project dependency | fix in this project |
+| A-006 | P2-medium | Inconsistent brand and unfinished card/accessibility work | DESIGN.md, manifest, card, legacy tracker | Product inconsistency | Consolidated bespoke design and verified responsive UI | fix in this project |
+| A-007 | P2-medium | Reconnect and clipboard lifecycle unsafe | card connectedCallback/copyOutput | UI failures and false feedback | Lifecycle-safe binding and observed clipboard outcome | fix in this project |
+| A-008 | P1-high | Metadata cannot prove scheduler execution/outcome | plugin-tasks.mjs; inventory mapping | Incorrect health inference | Source-specific evidence and explicit coverage/status | fix in this project |
+| A-009 | P2-medium | Inventory UI requires generic config:write route | plugins.mjs:312 | Read users lack parity | Verify safe read-effect host contract | fix in this project |
+| A-010 | P2-medium | Existing active tracker overlaps and audit overclaims completeness | USER_AUTOMATIONS_CARD docs | Work loss or duplicate tracking | Transfer all tasks/evidence then archive as superseded | fix in this project |
+
+| A-011 | P1-high | Google dashboard login rejects localhost callback with redirect_uri_mismatch | Actual Google sign-in at localhost:3000/plugins, 2026-10-29 local | Blocks authenticated live visual acceptance | Diagnose auth-owned configured callback and repair verified source/config defect | fix in this project |
+
+| A-012 | P1-high | Card-only validator silently runs no checks | record.mjs manifest loaded only for --manifest; UI agent reproduced0/0/0 | False acceptance evidence | Load prerequisite manifest for selected checks, fail invalid/missing manifest and test actual scoped checks | fix in this project |
+
+## 13. Impact on the requested change
+A-001/A-008 define source coverage and prevent a rename-only solution. A-002/A-003/A-004/A-005 are first implementation blockers. A-006/A-007/A-009 shape interface and auth acceptance. A-010 requires reconciliation without erasing history. No finding is deferred. “Complete” here means investigation/planning baseline complete; product readiness remains unverified until all tracker acceptance passes.
+
+## 14. Decisions
+Greg resolved separate plugin identities and all-automations scope. No owner answer is required for documentation. Default: source adapters delegate to existing execution owners; unavailable capabilities remain visible, never simulated. Preserve namespace compatibility while renaming the display identity to Automations. The source matrix is the minimum required coverage, not a claim that external providers are integrated. Future adapters require official provider docs and authenticated runtime verification before implementation.
+
+## Audit completion
+All fourteen sections reviewed; baseline failures and limits recorded, every finding assigned to this project or its named dependency. Completed before creating the PRD. Evidence contains no claimed production readiness.
+
+## Verification finding A-013 — PluginsPage stale test contracts
+The full core suite and focused `npm test -- frontend/src/pages/PluginsPage.spec.tsx` reproduce three failures out of six tests. Evidence `/tmp/automation-ui-plugins-page-baseline.log`: tests expect removed “Settings & usage”/“Commands”/“Try” controls and the old “Bundled” tab. Current source renders owner card code directly, offers context-menu “Run CLI” and drawer “Run CLI”/“Run”, and calls its collection “Plugin Catalog”. This is test contract drift against current useful generic plugin access, not justification for restoring inferior wrappers. Severity P1-high, disposition fix in this project: exercise actual accessible context-menu/drawer/catalog journeys, verify no mutation on discovery, and assert correct source install/filter behavior. Preserve the pre-existing dirty PluginsPage.tsx source.
+
+## CLI and adapter reassessment (2026-11-05)
+
+An isolated Mac mini source snapshot at `1538c69` plus existing working-tree changes matched CLI and manifest SHA-256 prefixes `012adecd` and `7b0e9db7`. After correcting the audit runner's assumption that this repo uses a `test/` directory, `npm test -- --no-cache` passed 33 tests in four suites. Fixtures prove help, selectors, partial/legacy/malformed peers, cancellation delegation, and UI states. Actual authenticated inventory, scheduled dispatch, cancellation and packaging remain open. The [systemd timer contract](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html) was reviewed on 2026-11-05 for the OS collector.
+
+- **A-014 (P1):** `adapters.mjs:181–195` treats both pending and in-progress tasks as cancellable and turns the owner result into a generic success. The current public scope is pending local durable tasks. Confirm whether the owner can prevent a claim or interrupt a running job and report only the transition actually proven. Verify stale selection, denied remote controls and racing claims.
+- **A-015 (P1):** `cli.mjs:49–66` requires Total Recall's package root and delegates to runtime adapters, whereas `capability/index.mjs` accepts injected adapters. Keep standalone acceptance scoped to the capability, prove the shipped brick from a clean app, and verify host operations separately. `adapters.mjs:171` expressly lacks an authenticated agent-platform adapter.
+- **A-016 (P1):** Launch Plan R11.4 calls for a refreshed catalog. The Meta Harness manifest contains its daily schedule; inventory has no evidence that the daemon fired it or the output refreshed. Require a source-owned run receipt and freshness check with skipped/error states. Reuse the existing daemon and dispatch owners, consistent with R15.7 and R18.
+
+`record.mjs . --manifest --scaffold --json` had 13 passes, 0 failures and 0 warnings, including the capability import. Offline pack dry run listed 13 files including the declared capability and host CLI. The `ui/` include also ships a UI spec. Verify the intended runtime payload separately from source fixtures and vendoring.

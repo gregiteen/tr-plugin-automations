@@ -1,0 +1,74 @@
+# ALL_AUTOMATIONS — Architecture
+
+> **Project Prefix**: `ALL_AUTOMATIONS`
+> **Kanban State**: 🏗️ In Progress
+> **Author**: Codex
+> **Date**: 2026-10-29
+> **Based on audit**: ALL_AUTOMATIONS_AUDIT.md (Complete, 8a32e2ee7834e918c1c2e75204f913b23946ac15)
+
+---
+
+## Derivation and ownership
+Derived from completed audit A-001–A-010 and PRD R1–R8. Implementation belongs in `tr-plugin-user-automations`; Total Recall supplies generic plugin loading, auth, mesh, task and telemetry contracts. Composable CLI retains command definitions/execution. Source owners retain scheduling and mutations. SSSS_SKILL_PROPAGATION owns shared skill readiness and registry repair.
+
+## Inventory architecture
+A plugin-owned collector calls an adapter registry. Each adapter declares source ID, version/capability, discovery method, supported controls and required authority. Collectors return independent source results per node, then normalize records without collapsing errors into empty arrays. Adapter errors are bounded and cannot erase another source’s results. Enumerate known nodes through mesh, include local self exactly once, and retain offline/unsupported nodes.
+
+Proposed normalized record: stable source-owned ID, node ID, source kind, display name, origin reference, trigger kind/config summary, enabled state, placement, runner availability, observed run state/time/outcome, supported actions, checked time and evidence origin. Separate reusable definitions from active trigger bindings. Do not include secret values, arbitrary payloads or complete environment blocks. Coverage record: node, source, status (`ok`, `disabled`, `unsupported`, `offline`, `unauthorized`, `error`), checked time and safe diagnostic. Overall completeness derives from required coverage, never task count.
+
+## Source contracts
+| Adapter | Read owner | Mutation/runner owner |
+|---|---|---|
+| Plugin schedules/history | plugin-store and plugin task telemetry | plugin scheduler/owner CLI |
+| Durable tasks/research | task-envelope/research owner | task/research owner CLI and daemon |
+| Maintenance/watchers | owner configuration/status contracts | existing daemon and watcher owners |
+| Workflow/trigger bindings | validated SSSS reader | actual supported workflow host; otherwise unsupported |
+| Composed/group bindings | Composable CLI/group metadata | existing composed/group owner |
+| OS/platform sources | explicit, researched owner adapter | source-native owner through validated operations |
+
+First implementation establishes exact read contracts for each source and records capability failures. Generic host contracts may be extended only where necessary; no automation UI/domain controller moves into core. Existing peer plugin endpoint remains a compatibility source, not an all-source completeness signal. Additional peer inventory uses a plugin-owned CLI/adapter contract with authenticated mesh transport and explicit version negotiation.
+
+## CLI and control boundaries
+Keep `user-automations` namespace compatible while display name becomes Automations. Specify list/status/show and filters before implementing; controls are exposed only after owner capability and authorization are verified. CLI output and UI consume the same normalized result. Validate IDs and arguments; execute bounded argument arrays, not user-concatenated shell. Preserve config:write for mutations; any generic read-effect enhancement requires authenticated scope tests. HTTP handlers must not shell out for credential resolution; host startup owns credential cache.
+
+## State and audit
+Read inventory is derived and disposable. Existing owner state remains canonical. If plugin configuration or action history is necessary, declare validated SSSS schemas and operation/event envelopes before mutation. Use stable identity, idempotency and source authority; no second scheduler or duplicated queue. Run outcomes reference observed events rather than last handled slots.
+
+## Interface
+Hand-author consistent bespoke brand/design in owner files. Provide purpose-defined navigation for overview/coverage, automation details/history and source-supported controls; do not auto-generate a screen per subcommand. Show not-checked/loading/partial/error states and data freshness. Render untrusted text safely, await clipboard result, make reconnect idempotent, cancel/discard stale refreshes, clean listeners/timers, preserve keyboard focus and reduced-motion preference. Controls have 44px targets. Existing scheduled/nodes/audit/run obligations map to these functional views; do not drop them through renaming.
+
+## Failure, compatibility and rollback
+Malformed or old peers are unsupported/error, never empty success. Node CLI reachability is independent of peer HTTP readiness. Snapshot changed owner files/package metadata before installation, preserve private brain and existing dirty work, and restore through owner plugin tooling if acceptance fails. No push/release/deploy is implied by these docs. Verify install packaging and surface refresh explicitly before delivery.
+
+## Verification design
+Source-specific positive/negative fixtures and owner tests; integration checks for auth scope, partial peer failure, bounded timeout, distinct handled/outcome state and controls; actual runtime collection for configured adapters; live responsive card/panel inspection at 360/768/1280. Offline or unsupported source evidence is a valid diagnostic but cannot certify required completed coverage.
+
+## First-principles directive
+Greg clarified on 2026-10-29: do not retain old code without demonstrated value. Design from the required outcome and current contracts; existing implementation is evidence, not intended architecture. Before implementation, record retain/replace/remove decisions with verified value and tests. Replace inferior implementations instead of preserving legacy behavior. Preserve canonical data, authorization and useful external contracts independently of implementation reuse.
+
+## UI implementation decision — 2026-10-29, automation_ui
+Replace the existing card and narrow panel rather than preserve their markup. Their fixed schedules, fake success path, token mismatch and lifecycle defects carry no verified product value. Retain only the external custom-element names and authenticated host execution contract because the installed manifest and host loader rely on them. A hand-authored Automations workspace uses four domain views: scheduled inventory, node/source coverage, observed audit outcomes, and source-advertised actions. The UI consumes backend schema_version 1, nodes[].automations and nodes[].coverage; it treats completeness and observed outcomes independently. No mutable UI store or scheduler is introduced. The card and full panel share the same purpose-built component implementation with a compact attribute, reducing behavior drift without imposing a cross-plugin template.
+
+## Root implementation decision: source hook and read authorization
+The registered global project-management source hook is a no-op; the verified local hook is a useful fail-closed implementation. Retain its small directory-check/check-audit contract and replace the global no-op and affected automation-owner hook only; preserve all other package content. Independently test failure and success. For generic plugin run authorization, retain conservative config:write execution: a plugin read declaration alone cannot prove arbitrary plugin code is safe. Add a separate explicitly declared read invocation contract only with bounded validated dispatch and scope tests; do not infer trust from a label.
+
+### Verified host effect-contract choice
+Installed plugin manifests are the existing trusted capability contract. Exact declared top-level read operations without credential input/secret args or alternate execution use config:read; unknown, write, malformed, credential or alternate-execution requests remain config:write. Retain authentication and plugin validation/runner checks. Test read-only callers denied mutation/unknown/credential requests and permitted declared reads. No automation-specific route is added to core.
+
+## Backend implementation decisions (2026-10-29)
+Replace the narrow collector and CLI: their data model cannot represent independent source coverage or observed execution. Retain only the demonstrated five-second bounded peer/auth contract and normalized legacy plugin-task aliases for compatibility. Retain owner APIs for task/research/VFS/events/daemon/command catalogs because they enforce selected-brain semantics and prevent a second state reader or scheduler. Add plugin-owned source adapters and strict list/status/show/cancel CLI; cancel delegates only a verified local task to the existing task owner. No arbitrary plugin/OS execution is offered. OS inventory reads declared launchd jobs/current crontab on macOS and systemd timers/current crontab on Linux; commands/env/payloads are excluded. Platform adapters lacking an authenticated inventory contract report unsupported explicitly. Official Apple launchd scheduled-job docs and systemd systemctl docs reviewed before adapter implementation; see backend-source-research.md evidence.
+
+## Discovered acceptance blocker A-011
+Actual dashboard Google login rejects localhost callback with redirect_uri_mismatch. Diagnose auth-owned callback configuration and repair source/config error before live visual acceptance. Preserve OAuth security and registered-client ownership; no bypass or fabricated session.
+
+## Validator defect A-012
+Card-only/secrets/scaffold selection requires manifest loading independent of manifest-check selection. Retain useful check battery, repair prerequisite loading and fail invalid/missing manifest. Verify nonzero actual checks and rejection of missing/invalid manifests; no0/0/0 success. Owner script and shipped scaffold must agree.
+
+UI safety refinement: source write/send/destructive controls use an inline, target-specific confirmation inside the component, not a native confirm dialog. The host sandbox does not promise modal permission, so native dialogs could silently prevent a supported action. Confirmation is bound to the selected record and action index, cleared on selection/filter/refresh, and never invents unsupported controls.
+
+## Host test repair decision (A-013)
+Retain owner-card isolation and generic explicit context-menu/drawer command access because they preserve plugin ownership and do not perform implicit execution. Replace obsolete test selectors/expectations for removed wrappers with the current accessible catalog/context-menu/drawer journeys. No product source change is planned for these three failures; preserve pre-existing PluginsPage.tsx changes. Test source fixtures must support the real fetchPlugin detail request.
+
+## Execution and standalone boundary (A-014–A-016)
+
+Inventory adapts source records. The daemon owns scheduling and due-slot receipts, Meta Harness owns dispatch, and the task owner owns cancellation and resulting state. Preserve existing authorization on remote reads. The installed CLI binds those dependencies. The portable collector takes explicit adapters and exports normalized records. A reusable trigger binding must reuse the current daemon and dispatch contracts, and surface their receipts through inventory.

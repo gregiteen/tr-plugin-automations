@@ -1,0 +1,126 @@
+> **Moved here 2026-11-05 from Total Recall core** (Greg: plugin work lives in the plugin's repository). The record it came from is `total-recall/docs/projects/archived/consolidated-into-total-recall-launch-plan/ALL_AUTOMATIONS`. Core dependencies are tracked in `total-recall/docs/projects/in-progress/TOTAL_RECALL_LAUNCH_PLAN`.
+
+# ALL_AUTOMATIONS — Project Tracker
+
+> **Project Prefix**: `ALL_AUTOMATIONS`
+> **Kanban State**: 🏗️ In Progress
+> **Author**: Codex
+> **Date**: 2026-10-29
+> **Based on audit**: ALL_AUTOMATIONS_AUDIT.md (Complete, 8a32e2ee7834e918c1c2e75204f913b23946ac15)
+
+---
+
+> **Based on Plan**: ALL_AUTOMATIONS_DEVELOPMENT_PLAN.md
+> **Readiness Status**: Unverified — implementation and required verification pending
+
+## ✅ Phase 0: Audit
+- [x] Complete fourteen-section source/runtime audit and record source identities.
+- [x] Record real Mini baseline: three plugin assertions pass; four injected suites fail; no clean-commit claim.
+- [x] Preserve baseline logs under evidence/ and complete PRD, architecture and development plan sequentially.
+- [x] Transfer all unfinished USER_AUTOMATIONS_CARD tasks and its evidence/history below.
+- [x] Add successor pointer and archive superseded USER_AUTOMATIONS_CARD folder after transfer; preserve history.
+
+## ⏳ Phase 1: P0/P1 audit fixes
+- [ ] Record first-principles retain/replace/remove decisions for collector, CLI, card and panel; justify all reused implementation.
+- [ ] A-005: Restore automation owner SSSS/preflight through SSSS_SKILL_PROPAGATION.
+- [ ] A-003: Implement working help, structured CLI discovery and failure contracts.
+- [ ] A-004: Repair intended test discovery and independently diagnose/fix injected hook evaluation failure in owning skill.
+- [ ] A-002/A-008: Remove all fake schedules, initial active state and fallback success; derive observed health/outcomes.
+- [ ] A-001: Establish complete automation-source inventory and per-node/source capability coverage.
+
+## ⏳ Phase 2: Coverage, CLI and safe execution
+- [x] Record the isolated owner test baseline in [the audit](ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05).
+- [ ] A-014: Reconcile pending versus claimed/running task cancellation and prove the actual owner result.
+- [ ] A-015: Verify the installed host CLI and the portable collector in separate environments.
+- [ ] A-016: Prove an actual daemon catalog refresh receipt and freshness check. Gate card sign-off on the relevant CLI and source evidence.
+- [x] A-014 repair boundary. Expose cancellation only for pending tasks when core declares a conditional owner operation. Pass `expectedStatus: 'pending'` and confirm the saved state through core readback. Hide cancellation on older hosts.
+- [ ] Implement normalized source-owned IDs, trigger/state/outcome/evidence records and coverage aggregation.
+- [ ] Add plugin schedule/history, task/research, daemon maintenance/watcher and composed/workflow/trigger-binding adapters.
+- [ ] Research and implement available OS/platform owner adapters; report unsupported/unauthorized/disabled discovery explicitly.
+- [ ] Verify each configured adapter against actual authenticated runtime; do not equate schema support with execution.
+- [ ] Implement filters/detail/status and only verified source-supported controls with owner scopes.
+- [x] A-009: Verify safe read CLI/UI parity without weakening mutation authorization (24 host route tests pass).
+- [ ] Verify bounded mesh transport, old/malformed peers, output privacy and SSSS operation/event contracts for any plugin state.
+
+## ⏳ Phase 3: Interface and inherited card work
+- [x] A-006: Complete consistent Automations branding and full ui/DESIGN.md token specification.
+- [x] Bind hand-authored component styles to documented tokens.
+- [x] Implement functional scheduled/overview, nodes/coverage, audit/history and run/action views; preserve inherited navigation intent.
+- [x] A-007: Fix reconnect, listener/refresh lifecycle and observed clipboard success/failure.
+- [/] Enforce 44px controls, keyboard/focus, reduced motion and high-contrast accessibility; live visual verification pending.
+- [x] Add meaningful navigation, failure and lifecycle tests.
+- [ ] Verify packaging, vendor test/documentation claims and automatic inventory/surface refresh.
+
+## ⏳ Phase 4: Verification
+- [/] A-013: Repair three stale PluginsPage test contracts using actual owner-card/context-menu/drawer/catalog journeys; preserve dirty source and verify no implicit command execution.
+- [ ] Full plugin npm test and relevant host integration gates pass; actual logs retained.
+- [x] Independent injected skill-hook evaluation passes in its owner (7/7; global source also 7/7).
+- [ ] Auth, offline/partial/old-peer/malformed/timeout and outcome correctness checks pass.
+- [ ] Live card/panel inspection at 360px, 768px and 1280px dashboard viewports passes.
+- [ ] Verify zero simulated state and all source coverage/control acceptance from PRD.
+- [ ] Verify package/install/rollback behavior and fresh instruction inventories.
+- [ ] Resolve all findings, record durable readiness evidence; keep incomplete scope in progress.
+- [ ] After implementation is verified, record separate operator decision for push/publication; no release is authorized here.
+
+- [ ] A-011: Diagnose/fix auth-owned Google callback mismatch and complete authenticated live dashboard acceptance without bypass.
+
+- [ ] A-012: Repair selected-section validator prerequisite loading and prove valid/invalid scoped checks.
+
+## Verification Log
+- 2026-10-30: Owner npm test exit 1, three assertions pass and four injected suites fail: evidence/baseline.log.
+- 2026-10-30: Composable CLI baseline after dependency restoration: 29 pass, exit 0: evidence/composable-baseline.log.
+- Documentation gate results will be appended after sequential file validation.
+
+## Legacy transfer and dependencies
+All unchecked design-token, multi-screen, touch/accessibility, navigation-test, full-suite/validator, 360/768/1280 visual and zero-simulation obligations from USER_AUTOMATIONS_CARD are retained above. Its release authorization remains a separate gate, not a completed implementation task. Original Action Log: 2026-10-25T20:00:00Z, Antigravity, authored five-file suite, claimed complete, evidence original folder. Audit found that completion unsupported by a recorded baseline; preserve original docs with supersession pointer.
+
+SSSS_SKILL_PROPAGATION owns shared skill content, provisioning pin repair and preflight readiness. This tracker owns automation discovery/test repair and coordinates injected hook owner repair once, without duplicate implementation.
+
+## Legacy requirement and finding mapping
+Original source: `/Users/gregoryiteen/github/tr-plugin-user-automations/docs/projects/archived/USER_AUTOMATIONS_CARD/` (all five historical documents retained).
+
+| Original ID / requirement | Surviving task | Status |
+|---|---|---|
+| USER_AUTOMATIONS_CARD A-001, FR-1 | Phase 3 scheduled/nodes/audit/run navigation and navigation tests | Pending |
+| USER_AUTOMATIONS_CARD A-002, FR-2 | Phase 3 complete design tokens and binding, dark dashboard fit | Pending |
+| USER_AUTOMATIONS_CARD A-003, FR-3 | Phase 3 44px targets, focus rings, keyboard arrow navigation, reduced motion | Pending |
+| USER_AUTOMATIONS_CARD A-004, FR-4 | Phase 1 real state; Phase 2 owner CLI integration | Pending |
+| FR-Legacy | Phase 3 replace copied template markup/metric strips/wrappers and synthetic timers; preserve only justified implementation | Pending |
+| Architecture validation contract | Phase 4 actual owner validator with zero warnings and screen mounting/transitions | Pending |
+| Original test/card-logic.test.mjs proposal | Meaningful owner card tests; current audit found actual tests at root/ui, no test directory | Pending; path selected from real owner layout |
+| Original live visual/release phase | Phase 4 360/768/1280 dark dashboard review and separate release authorization | Pending |
+
+- [ ] Verify keyboard arrow screen navigation, visible focus, selected-screen persistence and reduced-motion transitions.
+- [ ] Verify actual owner validator reports zero warnings and replace legacy copied metric strips/wrappers/synthetic timers.
+
+## Transferred from Total Recall core, 2026-11-05: dependencies
+
+- SSSS and preflight (A-005, R5): the old `SSSS_SKILL_PROPAGATION` project is now part of the core launch plan. Its evidence is at `total-recall/docs/projects/archived/consolidated-into-total-recall-launch-plan/SSSS_SKILL_PROPAGATION/evidence/`, including the `registry-baseline.log` the Action Log cites.
+- A-012 (validator) and A-013 (`PluginsPage` tests) are core work and moved to the launch plan as AUTO-12 and AUTO-13. Their boxes above stay as they were; the launch plan is where they close.
+- A-011 (Google callback) is owned by the auth plugin and still blocks live dashboard acceptance here.
+
+## Action Log
+| Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
+|---|---|---|---|---|
+| 2026-10-30T03:34:47Z | Codex | Owner npm test before scoped changes | Exit 1; three own assertions pass, four injected suites fail | evidence/baseline.log |
+| 2026-10-30T03:40:56Z | Codex | Core focused baseline after declared dependency restoration | 47 pass, one provisioning failure; shared dependency tracked | ../SSSS_SKILL_PROPAGATION/evidence/registry-baseline.log |
+| 2026-10-30T03:48:02Z | Codex | Refresh context and preflight; inspect interrupted processes | ready:true; gate passes in core; no owned jobs remain | CLI outputs; audit §8 |
+| 2026-10-30T03:49:36Z | Codex | Verify cloud/laptop SSSS status through mesh | Both reachable; registration/missing-install defects reproduced | SSSS audit §§5,10 |
+| 2026-10-30T03:50:50Z | Codex | Source/test/host review and official Node/Vitest research | Completed audit; retained failures, scope and source contracts | ALL_AUTOMATIONS_AUDIT.md |
+| 2026-10-30T03:59:16Z | Codex | Transfer original A-001–A-004, FR and validator obligations; archive entire predecessor suite with successor pointer | Five historical documents preserved; no duplicate active card tracker | /Users/gregoryiteen/github/tr-plugin-user-automations/docs/projects/archived/USER_AUTOMATIONS_CARD |
+| 2026-10-30T03:59:16Z | Codex | Finish audit then author PRD, architecture, development plan and tracker sequentially | All five documents present; implementation stays pending | Project suite |
+| 2026-10-30T03:59:16Z | Codex | Save Greg’s first-principles directive and apply to plans | Global invariant invariants-d4e014d9 saved; reuse requires demonstrated value | First-principles sections and Phase 1 tasks |
+| 2026-10-30T03:59:29Z | Codex | Run project-management check-audit and suite structure checks | Pass for both requested suites; implementation/propagation remain pending | evidence/documentation-validation.txt |
+| 2026-10-30T04:04:00Z | automation_ui | Review source UI, plugin card skill and backend normalized contract; record retain/replace decision in architecture | Replace card/panel implementation; retain external element/host contract only. Owner missing SSSS gate repaired by ssss agent. | Architecture UI implementation decision; owner preflight |
+| 2026-10-30T04:01:44.450698+00:00 | Codex | Diagnose injected eval failure | Global registered hook is no-op; local fail-closed hook already implements useful contract; selective source/consumer repair planned | Global/local hooks and architecture decision |
+| 2026-10-30T04:02:28.528352+00:00 | automations subagent | Record collector/CLI replace and owner API retain decisions; preflight now passes | Begin backend implementation under approved plan | Architecture backend decisions |
+| 2026-10-30T04:03:31.080843+00:00 | Codex | Repair canonical/global and affected owner no-op hook, register source; add effect-based read authorization and rejection tests | Hook eval7/7 both; host route24/24 pass; initial test mock failures corrected before rerun | evidence/host-routes.log; evidence/global-hook-eval.log; evidence/owner-hook-eval.log |
+| 2026-10-30T04:05:11.482422+00:00 | Codex | Attempt actual dashboard Google sign-in for live acceptance | Google rejects localhost callback; A-011 added to all project docs before fix | Browser observed redirect_uri_mismatch |
+| 2026-10-30T04:05:30Z | automation_ui | Replace ui/card.js and panel, author DESIGN reasoning first; run owner UI suite | Ten meaningful UI tests pass; actual exit 0. Covers host errors, malformed data, escaping, filters, keyboard/reconnect, read races/disconnect, clipboard and source control confirmation. | evidence/ui-tests.log |
+| 2026-10-30T04:06:00Z | automation_ui | Run full manifest+card battery | 17 pass, zero fail, zero warnings. Standalone --card reported zero checks due validator manifest-load defect; root notified for source repair. Live dashboard visual verification remains pending with root. | evidence/ui-card-validator.json |
+| 2026-10-30T04:06:05.925371+00:00 | Codex | Triage UI-agent validator finding | --card skips loading manifest and runs no checks; documented A-012 before repair | record.mjs selection path |
+| 2026-10-30T04:08:30Z | automation_ui | Verify actual sandbox contract; register card and panel from one standalone module, add screen bridge and inline target confirmation | No relative imports required by declared sandbox modules; native modal reliance removed. Twelve UI tests pass, exit 0. Live visual review remains root-owned. | evidence/ui-tests.log; ui/card.js; manifest panel module |
+| 2026-11-05T01:20Z | Claude Opus 5.5 (Claude Code, Mac mini) | Moved `ALL_AUTOMATIONS` here from Total Recall core and recorded close-out items. | Plan documents only; no source changed | Core plan: `total-recall/docs/projects/in-progress/TOTAL_RECALL_LAUNCH_PLAN` |
+| 2026-11-05T22:26Z | Codex | Audit current source and CLI contract, then rerun isolated owner suite | Initial runner assumed a test directory. Corrected invocation passed 33 tests in four suites. Authenticated runtime, actual task transitions and packaging remain open. | [A-014–A-016](ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05) |
+| 2026-11-05T22:36Z | Codex | Validate three active audit suites and inspect the offline package | All three audits pass. Capability import and declaration verified. Pack inventory includes one UI spec. | [Audit](ALL_AUTOMATIONS_AUDIT.md) |
+| 2026-11-05T23:41Z | Codex | A-014 repair guarded pending-only cancellation and excluded owner UI tests from the package | 34 isolated tests. Real core VFS in a disposable queue cancelled a pending task and refused a claimed task. Installed local inventory returned 935 records, seven source categories covered and agent-platforms unsupported. The active daemon offered no unsafe cancellation controls. A fresh scheduled catalog receipt remains open. Manifest, project audit and offline package gates passed. | [Owner evidence](ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05) |

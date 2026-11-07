@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /Users/gregoryiteen/github/tr-plugin-user-automations
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  22:07:38
+   Duration  1.41s (transform 19ms, setup 0ms, import 27ms, tests 701ms, environment 497ms)
+

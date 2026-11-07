@@ -1,0 +1,15 @@
+✔ in-progress task blocks archival even with declarations (64.273834ms)
+✔ checked boxes without readiness evidence remain active (55.800167ms)
+✔ candidate classification requires final Action Log and all documents (107.790708ms)
+✔ move does not archive unfinished work even with YES input (55.446375ms)
+✔ local hook fails missing audit instead of echoing success (61.618708ms)
+✔ next task includes in-progress work (53.246958ms)
+✔ required missing template is a failure and scope stays local (52.053666ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 523.484708
