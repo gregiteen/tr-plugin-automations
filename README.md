@@ -1,21 +1,43 @@
-# User Automations
+# Automations
 
-Install this plugin on the Total Recall host, then open **Plugins → User Automations → Preview** to view scheduled tasks declared by installed plugins across mesh nodes. The list shows each node even when offline or unreachable. It does not list operating system maintenance cron jobs.
+Inspect automation sources, triggers, observed outcomes and source coverage across the Total Recall mesh. Composable CLI remains the owner of reusable commands; a command definition is labelled as a manual definition until an explicit automation binding exists.
 
-Run `total-recall user-automations list` for the same read-only inventory in the CLI.
-
-Peer schedules appear after that peer serves the generic authenticated installed-plugin metadata endpoint. Older or unreachable peers remain marked unavailable.
-
-## Use it two ways
-
-This plugin is a reusable brick, so a new project does not start from zero.
-
-**Add it to a project (for apps you build and ship).** From the project directory:
-
-```sh
-total-recall plugin vendor https://github.com/gregiteen/tr-plugin-user-automations.git 
+```
+total-recall user-automations --help
+total-recall user-automations list --json
+total-recall user-automations list --local --source task-queue
+total-recall user-automations status --node <node>
+total-recall user-automations show <automation-id>
+total-recall user-automations cancel <local-task-id>
 ```
 
-This copies the plugin's source, skills, tests and docs into `bricks/user-automations` and records it in `tr-bricks.json`. Your project then owns that code: edit it, test it in your own gates, and ship it with no runtime dependency on this plugin or on Total Recall. Combine as many bricks as the project needs. List them with `total-recall plugin bricks`.
+Inventory includes plugin schedules, durable tasks, research queue work, daemon maintenance/watchers, SSSS workflow/trigger declarations, reusable composed commands, and operating-system automation declarations. macOS reads user/system launchd definitions and the current user’s crontab. Linux reads installed and loaded system/user timer units and the current user’s crontab. Commands, environment variables, queued payloads and secret values are excluded from OS summaries.
 
-**Use it directly with Total Recall (for your own machines and workflow).** Install it with `total-recall plugin install https://github.com/gregiteen/tr-plugin-user-automations.git` and run `total-recall user-automations`. Manage its credentials with `total-recall auth secret` and its skills with `total-recall skill`.
+Each source reports its own coverage. A missing integration, unreadable definition, denied peer, offline node or old collector remains explicit. External agent-platform automation providers have no authenticated inventory contract in this runtime and report unsupported; the plugin does not invent their state. Inventory can therefore be partial even when visible automation records are valid.
+
+A declared schedule does not prove a running scheduler. Last handled slot is not a successful run. Observed execution outcomes come from source-owned records/events; unavailable telemetry stays unknown. Individual daemon watcher registration is not reported by the current owner, so those records remain unknown even when the daemon itself is running.
+
+The card and panel use the same CLI contracts. Cancellation requires a pending local durable task and an owner that supports a conditional pending-to-cancelled transition. The plugin checks the saved owner state before reporting success. Older hosts can still inventory automations. Mesh peers use the plugin's local inventory operation and can report incomplete coverage. [Owner acceptance tracker](docs/projects/in-progress/ALL_AUTOMATIONS/ALL_AUTOMATIONS_PROJECT_TRACKER.md)
+
+## Installation and ownership
+
+Use `total-recall plugin install https://github.com/gregiteen/tr-plugin-user-automations.git` for your own Total Recall workflow. Credentials belong to shared auth. Display branding is Automations; the existing `user-automations` namespace remains compatible.
+
+For an application you ship, `total-recall plugin vendor https://github.com/gregiteen/tr-plugin-user-automations.git` selects the declared capability. Its `collectSources` export takes explicit source adapters and configuration. The Total Recall CLI wrapper, scheduler and platform accounts are host dependencies. The current npm package also includes a UI test through its `ui/` allowlist.
+
+## Development
+
+`npm test` runs only owner root/UI specs through `vitest.config.mjs`. Injected skill evaluations run independently in their owner and are not Vitest suites. Tests must use isolated/injected state and must not cancel real tasks. Plugin state is derived; persistent source state and controls stay with their owning APIs.
+
+## Using this from an agent
+
+Send questions about what is scheduled here: tasks, triggers and real outcomes across the mesh. A declared schedule does not prove anything ran, so read the outcome. To create a reusable command, use Composable CLI.
+
+```bash
+total-recall user-automations list --json
+total-recall user-automations status --node <node>
+total-recall user-automations show <automation-id>
+total-recall user-automations cancel <local-task-id>
+```
+
+Raw commands this plugin owns: `crontab -l` and `launchctl list`.

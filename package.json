@@ -1,14 +1,15 @@
 {
   "name": "tr-plugin-user-automations",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "type": "module",
-  "description": "Shows installed scheduled plugin tasks and node availability across the Total Recall mesh.",
+  "description": "Automation sources, triggers, observed outcomes and coverage across the Total Recall mesh.",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "ssss": "ssss"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
-    "total-recall-brain": "3.41.2",
+    "total-recall-brain": "3.43.0",
     "vitest": "^4.1.10"
   },
   "license": "MIT",
@@ -18,9 +19,20 @@
     "README.md",
     "LICENSE",
     "inventory.mjs",
-    "ui/"
+    "adapters.mjs",
+    "capability/",
+    "BRICK.md",
+    "ui/card.js",
+    "ui/automations.js",
+    "ui/DESIGN.md"
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@gregiteen/ssss-cli": "0.14.4"
+  },
+  "overrides": {
+    "@ssss/cli": "npm:@gregiteen/ssss-cli@0.14.4"
   }
 }

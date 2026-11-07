@@ -1,23 +1,56 @@
 {
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
   "id": "user-automations",
-  "name": "Scheduled Tasks",
-  "version": "1.0.3",
-  "description": "Shows installed scheduled plugin tasks and node availability across the mesh.",
+  "name": "Automations",
+  "version": "1.0.4",
+  "description": "Inspect automation sources, triggers, observed outcomes and coverage across the mesh.",
   "author": "Total Recall",
   "license": "MIT",
   "use_cases": [
     "automation",
     "monitoring"
   ],
+  "gate": {
+    "tasks": ["List scheduled tasks and automations across the mesh", "Check an automation's real outcome", "Cancel a pending local task"],
+    "owned_commands": [
+      { "pattern": "(crontab\\s+-l\\b|launchctl\\s+list\\b)", "use": "total-recall user-automations list --json" }
+    ]
+  },
   "cli": {
+    "answers_help": true,
     "command": "user-automations",
     "handler": "./cli.mjs",
     "subcommands": [
       {
         "name": "list",
-        "description": "List user-installed scheduled tasks on all known mesh nodes",
-        "effect": "read"
+        "description": "List automations and source coverage across known nodes",
+        "timeout_ms": 25000,
+        "effect": "read",
+        "output": "json",
+        "args": []
+      },
+      {
+        "name": "status",
+        "description": "Report observed automation states and source coverage",
+        "timeout_ms": 25000,
+        "effect": "read",
+        "output": "json",
+        "args": []
+      },
+      {
+        "name": "show",
+        "description": "Inspect one automation by its stable id",
+        "timeout_ms": 25000,
+        "effect": "read",
+        "output": "json",
+        "args": []
+      },
+      {
+        "name": "cancel",
+        "description": "Cancel one pending local durable task through its owner",
+        "effect": "write",
+        "output": "json",
+        "args": []
       }
     ]
   },
@@ -28,8 +61,8 @@
         "id": "automations",
         "kind": "panel",
         "tag": "tr-user-automations",
-        "module": "ui/automations.js",
-        "description": "Live per-node user automation schedule inventory",
+        "module": "ui/card.js",
+        "description": "Live automation inventory with per-source node coverage",
         "events": [],
         "tokens": [
           "color-text",
@@ -48,23 +81,23 @@
         "kind": "card",
         "tag": "tr-user-automations-card",
         "module": "ui/card.js",
-        "description": "Chronos Card Face"
+        "description": "Automations workspace"
       }
     ]
   },
   "card_face": {
     "skin": "standard",
     "theme": "precision-chronometer",
-    "headline": "Scheduled Task Flows & Mesh Cron Monitor",
-    "primary_color": "#ca8a04",
-    "secondary_color": "#713f12",
-    "accent_color": "#facc15",
+    "headline": "Automation sources, triggers and outcomes",
+    "primary_color": "#f2bd63",
+    "secondary_color": "#24221c",
+    "accent_color": "#f2bd63",
     "touch_layout": "comfortable",
     "interactive": true,
     "quick_actions": [
       {
         "subcommand": "list",
-        "label": "LIST TASKS"
+        "label": "Inspect automations"
       }
     ]
   },
@@ -92,14 +125,18 @@
     ]
   },
   "branding": {
-    "name": "Scheduled Tasks",
-    "color": "#ca8a04",
-    "badge": "Automation Deck",
+    "name": "Automations",
+    "color": "#f2bd63",
+    "badge": "Source coverage",
     "font": "space-grotesk"
   },
   "status": {
-    "command": "list",
+    "command": "status",
     "refresh_seconds": 300
+  },
+  "capability": {
+    "entry": "capability/index.mjs",
+    "exports": ["collectSources"]
   },
   "distribution": {
     "tier": "official",
