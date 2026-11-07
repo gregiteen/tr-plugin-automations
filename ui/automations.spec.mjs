@@ -1,28 +1,158 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import './automations.js';
+import { decodeInventory } from './card.js';
 
-describe('User Automations plugin element', () => {
-  it('shows task schedules and explicit offline status from the plugin CLI', async () => {
-    const originalFetch = globalThis.fetch;
-    globalThis.fetch = vi.fn(async () => ({
-      ok: true,
-      json: async () => ({ success: true, output: JSON.stringify({
-        checked_at: '2026-10-02T12:00:00.000Z',
-        nodes: [
-          { hostname: 'local', status: 'ok', automations: [{ plugin_id: 'example', plugin_name: 'Example', command: 'refresh', intent: 'Refresh leads', schedule: '0 6 * * *', last_handled_slot: null }] },
-          { hostname: 'remote', status: 'offline', automations: [] },
-        ],
-      }) }),
-    }));
-    try {
-      const element = document.createElement('tr-user-automations');
-      document.body.append(element);
-      await vi.waitFor(() => expect(element.shadowRoot.textContent).toContain('Refresh leads'));
-      expect(element.shadowRoot.textContent).toContain('0 6 * * *');
-      expect(element.shadowRoot.textContent).toContain('Unavailable: offline');
-      expect(globalThis.fetch).toHaveBeenCalledWith('/api/plugins/user-automations/run', expect.objectContaining({ method: 'POST' }));
-      element.remove();
-    } finally { globalThis.fetch = originalFetch; }
+const fixture = (name = 'Refresh research') => ({
+  schema_version: 1, checked_at: '2026-10-02T12:00:00.000Z', complete: false,
+  nodes: [
+    { node_id: 'local', hostname: 'Local node', ip: '100.64.0.2', status: 'partial', coverage: [
+      { source: 'task-queue', status: 'ok', checked_at: '2026-10-02T12:00:00Z' },
+      { source: 'agent-platforms', status: 'unsupported', error: 'No configured adapter' },
+    ], automations: [{ id: 'task-1', node_id: 'local', source: 'task-queue', name,
+      origin: 'task:task-1', trigger: { kind: 'manual', summary: 'Queued intent' }, state: 'pending',
+      enabled: true, runner_available: null, last_handled_slot: '2026-10-02T11:00', last_run: null,
+      actions: [{ command: 'cancel', label: 'Cancel task', args: ['task-1'], effect: 'write' }],
+    }] },
+    { node_id: 'peer', hostname: 'Remote node', status: 'offline', coverage: [], automations: [] },
+  ],
+});
+const ready = async (element) => vi.waitFor(() => expect(element.phase).toBe('ready'));
+const mount = (run = vi.fn(async () => ({ success: true, output: JSON.stringify(fixture()) })), tag = 'tr-user-automations') => {
+  const element = document.createElement(tag);
+  element.host = { run }; document.body.append(element); return element;
+};
+afterEach(() => { document.body.replaceChildren(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+describe('Automations control ledger', () => {
+  it('renders real records, unknown runner and separate handled/outcome evidence', async () => {
+    const element = mount(); await ready(element);
+    expect(element.shadowRoot.textContent).toContain('Refresh research');
+    expect(element.shadowRoot.textContent).toContain('Partial discovery');
+    expect(element.shadowRoot.textContent).toContain('— not reported');
+    expect(element.shadowRoot.textContent).toContain('— no run outcome recorded');
+    expect(element.shadowRoot.textContent).toContain('2026-10-02T11:00');
+    expect(element.shadowRoot.textContent).not.toContain('CRON ACTIVE');
+    expect(element.host.run).toHaveBeenCalledWith('list', []);
+  });
+
+  it('shows explicit node and source failures without invented tasks', async () => {
+    const element = mount(); await ready(element); element.selectScreen('nodes');
+    expect(element.shadowRoot.textContent).toContain('Remote node');
+    expect(element.shadowRoot.textContent).toContain('offline');
+    expect(element.shadowRoot.textContent).toContain('No configured adapter');
+    expect(element.shadowRoot.textContent).toContain('source coverage was not reported');
+  });
+
+  it('clears stale successful figures after host rejection', async () => {
+    const run = vi.fn().mockResolvedValueOnce(fixture()).mockRejectedValueOnce(new Error('Access denied'));
+    const element = mount(run); await ready(element); await element.refresh();
+    expect(element.phase).toBe('error');
+    expect(element.shadowRoot.textContent).toContain('Access denied');
+    expect(element.shadowRoot.textContent).not.toContain('Refresh research');
+    expect(element.shadowRoot.querySelector('[data-action=copy]').disabled).toBe(true);
+  });
+
+  it('rejects invalid JSON and unsuccessful wrappers instead of showing success', () => {
+    expect(() => decodeInventory({ success: false, output: JSON.stringify(fixture()) })).toThrow('failed');
+    expect(() => decodeInventory({ success: true, output: 'not json' })).toThrow('invalid JSON');
+    expect(() => decodeInventory({ nodes: [{ hostname: 'broken' }] })).toThrow('incomplete');
+  });
+
+  it('escapes source text and provides labeled state/trigger filters', async () => {
+    const element = mount(vi.fn(async () => fixture('<img src=x onerror=alert(1)>'))); await ready(element);
+    expect(element.shadowRoot.querySelector('img')).toBeNull();
+    expect(element.shadowRoot.textContent).toContain('<img src=x onerror=alert(1)>');
+    expect(element.shadowRoot.querySelectorAll('label select')).toHaveLength(4);
+    const filter = element.shadowRoot.querySelector('[data-filter=trigger]');
+    filter.value = 'manual'; filter.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(element.filteredRecords()).toHaveLength(1);
+    element.filters.state = 'failed'; element.render();
+    expect(element.shadowRoot.textContent).toContain('No records match these filters');
+  });
+
+  it('supports keyboard tab navigation and preserves selection across reconnect', async () => {
+    const element = mount(); await ready(element);
+    const first = element.shadowRoot.querySelector('[data-screen=scheduled]'); first.focus();
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(element.screen).toBe('nodes');
+    expect(element.shadowRoot.activeElement.dataset.screen).toBe('nodes');
+    expect(element.shadowRoot.querySelector('[data-screen=nodes]').getAttribute('aria-selected')).toBe('true');
+    element.remove(); document.body.append(element); await ready(element);
+    expect(element.screen).toBe('nodes');
+    const before = element.host.run.mock.calls.length;
+    element.shadowRoot.querySelector('[data-action=refresh]').click();
+    await ready(element);
+    expect(element.host.run.mock.calls.length).toBe(before + 1);
+  });
+
+  it('discards older reads and disconnected results', async () => {
+    let firstResolve; let secondResolve;
+    const run = vi.fn().mockImplementationOnce(() => new Promise((resolve) => { firstResolve = resolve; }))
+      .mockImplementationOnce(() => new Promise((resolve) => { secondResolve = resolve; }));
+    const element = mount(run);
+    const pending = element.refresh();
+    secondResolve(fixture('Newest record')); await pending;
+    firstResolve(fixture('Old record')); await Promise.resolve();
+    expect(element.shadowRoot.textContent).toContain('Newest record');
+    expect(element.shadowRoot.textContent).not.toContain('Old record');
+    let detachedResolve;
+    run.mockImplementationOnce(() => new Promise((resolve) => { detachedResolve = resolve; }));
+    const detachedRead = element.refresh(); element.remove(); detachedResolve(fixture('Detached record')); await detachedRead;
+    expect(element.inventory).toBeNull();
+  });
+
+  it('reports actual clipboard rejection and success', async () => {
+    const element = mount(); await ready(element);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockRejectedValueOnce(new Error('Denied')).mockResolvedValueOnce() } });
+    await element.copyOutput(); expect(element.shadowRoot.textContent).toContain('Copy failed: Denied');
+    await element.copyOutput(); expect(element.shadowRoot.textContent).toContain('Inventory copied');
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.stringContaining('schema_version'));
+  });
+
+  it('only invokes source-advertised controls after confirmation and checks failures', async () => {
+    const run = vi.fn(async (command) => command === 'list' ? fixture() : { success: false, error: 'Cancellation denied' });
+    const element = mount(run); await ready(element); element.selectScreen('run');
+    await element.executeControl(0);
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(element.shadowRoot.querySelector('[data-action=confirm-control]').textContent).toContain('Cancel task');
+    await element.executeControl(0, true);
+    expect(run).toHaveBeenCalledWith('cancel', ['task-1']);
+    expect(element.shadowRoot.textContent).toContain('Action failed: Cancellation denied');
+    await element.executeControl(99); expect(run).toHaveBeenCalledTimes(2);
+  });
+
+  it('full panel HTTP fallback fails explicitly when unauthenticated', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 401 })));
+    const element = document.createElement('tr-user-automations'); document.body.append(element);
+    await vi.waitFor(() => expect(element.phase).toBe('error'));
+    expect(element.shadowRoot.textContent).toContain('Automation request failed (401)');
+    expect(element.shadowRoot.textContent).not.toContain('Execution completed');
+  });
+
+  it('integrates owner screens with the sandbox bridge and rejects unavailable write access', async () => {
+    const element = mount(); await ready(element);
+    element.host.pluginId = 'user-automations';
+    element.host.screenChanged = vi.fn();
+    element.host.operations = ['list', 'show', 'status'];
+    window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'another-plugin', screen: 'nodes' } }));
+    expect(element.screen).toBe('scheduled');
+    window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'user-automations', screen: 'run' } }));
+    expect(element.screen).toBe('run');
+    expect(element.host.screenChanged).toHaveBeenCalledWith('run');
+    await element.executeControl(0);
+    expect(element.shadowRoot.textContent).toContain('Action unavailable for this access level');
+    expect(element.host.run).toHaveBeenCalledTimes(1);
+  });
+
+  it('invalidates write confirmation after record filters change', async () => {
+    const element = mount(); await ready(element); element.selectScreen('run');
+    await element.executeControl(0);
+    expect(element.pendingControl).not.toBeNull();
+    const filter = element.shadowRoot.querySelector('[data-filter=source]');
+    filter.value = 'task-queue'; filter.dispatchEvent(new Event('change', { bubbles: true }));
+    await element.executeControl(0, true);
+    expect(element.host.run).toHaveBeenCalledTimes(1);
+    expect(element.pendingControl).toBeNull();
   });
 });
