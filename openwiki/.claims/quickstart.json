@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:614d369a3fdc9c17f90163156ee820806aefc8b57f2b0030c238eb19ef45bb2e",
+  "pageVersion": "sha256:ca49c163e01fc246587bcbfd2580bcd2edd2ccbb45a5d699a279186b29f30e92",
   "claims": [
     {
-      "id": "claim_03a7124bedc14571a5081dfc9bc6f38a",
-      "statement": "OpenWiki provides a guide to understanding its hierarchy and common tasks.",
+      "id": "claim_de9e9352f2bd44fcb9aafedb7a8c1238",
+      "statement": "The Total Recall Automations plugin provides CLI commands to inspect and manage automations across the Total Recall mesh.",
       "evidence": [
         {
-          "resource": "repo://README.md#L1-L30",
-          "version": "repo-lines-v1:sha256:d94cab3e389b038d755d6982d3b4eeceb057c1ab4e7cbf3e7800b1606abe934c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYjlhZDc0MmQ5N2JkZjRjY2M2ZjA1YzE4MWYwOTVhNWFjYmZkMGEzZDg4YzNhYzI3YzljMzVhYjdiMDM1MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExY2JlMTdmOTYwOWEzOWZhYjI5OGNhYjY1NDYyM2VhZGRjYTYzZTRmODdjNTRkOTlkZjE2MmYzOGM3ZjEyMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://README.md#L1-L43",
+          "version": "repo-lines-v1:sha256:aa04fa128b29987929200334c2c41f9493e74df3d237dfc16111f1700fcd03c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYjlhZDc0MmQ5N2JkZjRjY2M2ZjA1YzE4MWYwOTVhNWFjYmZkMGEzZDg4YzNhYzI3YzljMzVhYjdiMDM1MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZTk2MmMxN2ZlYTA1MGFjZjBlZjEyYWYyMDY1YmM2NGRiM2FlNmQ0ZjA0ZjYxN2Q5YWJjYjE3YTcyZTZiOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-04T21:07:05.250Z"
+    "at": "2026-11-07T04:03:33.312Z"
   }
 }

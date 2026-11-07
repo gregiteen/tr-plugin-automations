@@ -5,7 +5,7 @@ description: A guide to understanding and navigating the OpenWiki hierarchy, wit
 tags: [wiki, guide, navigation]
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-04T21:07:05.250Z
+    at: 2026-11-07T04:03:33.312Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
