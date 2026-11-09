@@ -73,3 +73,11 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 3. Add the per-node 03:40 dream task by hand. Add the shell-free core handler. Report child exit status and per-brain results. Reject unsupported core and invalid success output.
 4. Verify newest real outcome selection and mesh node separation. Add dream success, failure, timeout, unsupported-core, manifest and rename specs.
 5. Run `npx vitest run` in this checkout. Review the diff through git-sentinel. Record results and all actions below. Do not install, deploy, commit or push.
+
+## TASK-COVERAGE-01 — scoped checkout steps
+
+1. Read all five plan files. Record read-only cloud and MacBook diagnostics and their limits.
+2. Report unplaced selected-node tasks from canonical placement records. Preserve disabled, invalid and unknown evidence.
+3. Reconcile each stored handled slot with exact-slot outcome events. Preserve the newest real outcome independently.
+4. Replace the peer credential mismatch with mesh-owned read transport and explicit partial metadata fallback. Use fixture specs for auth, failure, bounds and node isolation.
+5. Run `npm test`. Review the diff with `total-recall git`. Close only proven checkout tasks. Keep remote repair, Hermes placement and fleet execution proof open. The harness owns commits and pushes.

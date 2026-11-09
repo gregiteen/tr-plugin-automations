@@ -89,3 +89,11 @@ Replace the old plugin namespace with `automations` in this checkout. Rename the
 Hand-author the manifest task. The existing scheduler splits `dream --all-brains` into the plugin operation and flag. The operation calls `spawnSync('total-recall', ['dream', '--all-brains', '--json'], { shell: false, ... })`. It validates structured per-brain results before reporting success. It preserves failed core exit status and returns nonzero for unsupported flags, missing results, process errors or signals. Set a declared dream timeout that allows a full run. Keep the host runner timeout above the child timeout.
 
 Inventory reads each node's source-owned `plugin.task_run` events. Select the newest matching event across brains by event time or slot. Never treat a handled slot as an outcome. Keep separate node identities. Reuse the existing mesh collector. No extra decay task or scheduler is needed.
+
+## TASK-COVERAGE-01 — inventory evidence
+
+Read `task_nodes` through plugin-store and discovered plugin identities. Add `selected_node` and `placement_state` to task records. An absent canonical selection is unplaced. Missing peer metadata is unknown. Keep enablement separate from placement.
+
+Keep `last_handled_slot` as the stored marker. Include the observed slot in `last_run`. Add `last_handled_outcome` from an event with that exact slot. Report unknown when no matching event exists or the event has no boolean outcome. Do not repair canonical records during a read.
+
+Request full peer inventory through mesh's `execMeshCommand` with the fixed command `total-recall automations list --local --json`. Bound execution to fifteen seconds and parse versioned output. Do not interpolate a task or node into shell text. If execution fails or is unavailable, request `/api/mesh/plugins/installed` with mesh auth. Report that result as partial. Do not send a mesh-sync token to the PAT-protected plugin-run route. Do not weaken host auth or add another remote runner.

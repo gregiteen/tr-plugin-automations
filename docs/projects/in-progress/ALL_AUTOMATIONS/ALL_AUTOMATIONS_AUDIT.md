@@ -120,3 +120,15 @@ Greg: "the cloud daemon is supposed to run all tasks on all machines mesh wide a
 The existing scheduler and inventory adapters provide task dispatch and node outcomes. Retain those contracts. Verify newest outcome selection across brains. A declared schedule does not prove cloud dispatch. This checkout task does not deploy the plugin or certify fleet execution.
 
 Reviewed the official [Node child-process contract](https://nodejs.org/api/child_process.html#child_processspawnsynccommand-args-options). It defines argument arrays, `shell: false`, timeout errors and nullable exit status. Shared startup reports a running daemon and available SSSS. It cannot verify the server process. Repository audit reports a clean tree. This scoped audit is complete.
+
+## TASK-COVERAGE-01 — checkout audit, 2026-11-09
+
+The supplied task context names this item. The checkout has no matching section in its five plan files. This section restores the scoped specification before source changes.
+
+- `scheduledTasks` omits `task_nodes`. Selected-node tasks appear declared even when no node is selected. Read the canonical plugin record through plugin-store. Keep unknown placement explicit when peer metadata omits it.
+- Inventory reads handled slots and outcome events separately. It does not report whether an event proves the latest handled slot. Retain both facts and report an unknown outcome for an unmatched slot.
+- The plugin sends a mesh-sync bearer to `/api/plugins/automations/run`. Core protects that route with auth's `requireAuth`, which accepts PATs or dashboard sessions. Mesh protects `/api/mesh/plugins/installed` with `requireMeshSyncAuth`. These credentials have different contracts. No mesh-authenticated run route exists. Use mesh's existing `execMeshCommand` for a fixed local inventory read. Use mesh metadata as an explicit partial fallback. Never send the mesh token to the PAT route.
+- Read-only mesh checks at 20:43 UTC: cloud core v3.43.3 reports daemon PID 2194546 running. Its service unit is absent. MacBook core v3.44.0 reports `not-started`. Both reject the new namespace and accept the prior installed inventory command. Cloud has ten task declarations; MacBook has twelve. MacBook's newest observed task outcome is October 30. Cloud has a November 9 mesh-update failure, October 23 health/sample outcomes, and no OpenWiki outcome. These facts do not prove current scheduler coverage.
+- Cloud also reports a file-watcher limit error. Remote startup, upgrades, task placement and execution are outside this checkout job. Do not change remote state.
+
+Retain the scheduler and its placement rule. Replace the peer credential mismatch in this plugin. Keep core and auth unchanged. Review used mesh transport and auth contracts in installed source. Review the official [Node fetch documentation](https://nodejs.org/api/globals.html#fetch) for HTTP error handling. Specs must use fixtures only.
