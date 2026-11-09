@@ -28,7 +28,7 @@ OpenWiki is organized into several domains, each serving a specific purpose. Her
 To list all automation sources, use the following command:
 
 ```bash
-total-recall user-automations list --json
+total-recall automations list --json
 ```
 
 ### Checking Automation Status
@@ -36,7 +36,7 @@ total-recall user-automations list --json
 To check the status of a specific node:
 
 ```bash
-total-recall user-automations status --node <node>
+total-recall automations status --node <node>
 ```
 
 ### Cancelling a Task
@@ -44,21 +44,21 @@ total-recall user-automations status --node <node>
 To cancel a pending local task:
 
 ```bash
-total-recall user-automations cancel <local-task-id>
+total-recall automations cancel <local-task-id>
 ```
 
 ## Installation
 
-To install the OpenWiki plugin:
+To install Automations from this checkout:
 
 ```bash
-total-recall plugin install https://github.com/gregiteen/tr-plugin-user-automations.git
+total-recall plugin install <path-to-this-checkout>
 ```
 
 For applications you ship, use the vendor command:
 
 ```bash
-total-recall plugin vendor https://github.com/gregiteen/tr-plugin-user-automations.git
+total-recall plugin vendor <path-to-this-checkout>
 ```
 
 ## Development

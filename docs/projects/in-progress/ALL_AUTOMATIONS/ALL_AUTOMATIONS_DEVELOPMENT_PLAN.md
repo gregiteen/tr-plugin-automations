@@ -63,5 +63,13 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 1. Add `cron.mjs` and `scheduler.mjs` with FR-A15-2..6 and owner specs (argv split, declared timeout, failure tail and alert, inactive gating, placement, catch-up).
 2. Declare the runtime module and daemon service in `plugin.json`; raise the version.
 3. Core: add the generic daemon-service hook; delete `plugin-tasks.mjs`, `plugin-tasks.spec.mjs`, `plugin-cron.mjs` and their call sites; `plugin create` validates schedules with the manifest check.
-4. Add user-automations to the bundled defaults and sync the scaffold pin.
+4. Add Automations to the bundled defaults and sync the scaffold pin.
 5. Run both suites on the Mac mini, restart the daemon from the new source, verify a real scheduled run, a correct `last_run` and that the cleanup task gets its arguments.
+
+## RENAME-01 and DREAM-SCHED-01 — current checkout batch
+
+1. Complete the scoped audit and update all five project files before code.
+2. Rename manifest, package, CLI, UI, peer route, active docs and specs. Preserve the gate. Archive historical evidence with links. Leave core and repository names alone.
+3. Add the per-node 03:40 dream task by hand. Add the shell-free core handler. Report child exit status and per-brain results. Reject unsupported core and invalid success output.
+4. Verify newest real outcome selection and mesh node separation. Add dream success, failure, timeout, unsupported-core, manifest and rename specs.
+5. Run `npx vitest run` in this checkout. Review the diff through git-sentinel. Record results and all actions below. Do not install, deploy, commit or push.

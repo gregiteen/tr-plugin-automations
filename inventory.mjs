@@ -55,7 +55,7 @@ export async function meshAutomationInventory(packageRoot, options = {}) {
     if (!authorization) return unavailable('unauthorized', 'Mesh inventory authorization is unavailable');
     const port = node.brain_port || Number(process.env.TR_SERVER_PORT || process.env.PORT || 3000);
     try {
-      const response = await fetchImpl(peerUrl(node.ip, '/api/plugins/user-automations/run', port), { method: 'POST', headers: { Authorization: authorization, 'Content-Type': 'application/json' }, body: JSON.stringify({ subcommand: 'list', args: ['--local', '--json'] }) }, 15000);
+      const response = await fetchImpl(peerUrl(node.ip, '/api/plugins/automations/run', port), { method: 'POST', headers: { Authorization: authorization, 'Content-Type': 'application/json' }, body: JSON.stringify({ subcommand: 'list', args: ['--local', '--json'] }) }, 15000);
       if ([401, 403].includes(response.status)) return unavailable('unauthorized', `HTTP ${response.status}`);
       if (response.ok) {
         const wrapper = await response.json();

@@ -72,7 +72,7 @@ export class AutomationsCard extends HTMLElement {
 
   async invoke(command, args = []) {
     if (this.host?.run) return this.host.run(command, args);
-    const response = await fetch('/api/plugins/user-automations/run', {
+    const response = await fetch('/api/plugins/automations/run', {
       method: 'POST', credentials: 'same-origin', signal: this.controller?.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ subcommand: command, args }),
@@ -265,9 +265,9 @@ export class AutomationsCard extends HTMLElement {
   }
 }
 
-// Both names remain valid for installed manifests and previously vendored hosts.
+// Card and panel share the same inventory contract.
 export const ChronosAutomationsCard = AutomationsCard;
-export class UserAutomationsElement extends AutomationsCard {}
-if (!customElements.get('tr-user-automations-card')) customElements.define('tr-user-automations-card', AutomationsCard);
-if (!customElements.get('user-automations-card')) customElements.define('user-automations-card', class extends AutomationsCard {});
-if (!customElements.get('tr-user-automations')) customElements.define('tr-user-automations', UserAutomationsElement);
+export class AutomationsElement extends AutomationsCard {}
+if (!customElements.get('tr-automations-card')) customElements.define('tr-automations-card', AutomationsCard);
+if (!customElements.get('automations-card')) customElements.define('automations-card', class extends AutomationsCard {});
+if (!customElements.get('tr-automations')) customElements.define('tr-automations', AutomationsElement);

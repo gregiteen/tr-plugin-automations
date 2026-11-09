@@ -1,13 +1,15 @@
 import { meshAutomationInventory, filterInventory } from './inventory.mjs';
 import { cancelAutomation, SOURCES } from './adapters.mjs';
+import { spawnSync } from 'node:child_process';
 
-export const HELP = `Usage: total-recall user-automations <command> [options]
+export const HELP = `Usage: total-recall automations <command> [options]
 
 Commands:
   list                 List automation records and source coverage across the mesh
   status               Report node/source coverage and observed automation states
   show <id>            Inspect one source-owned automation record
   cancel <id>          Cancel a pending local durable task through its owner
+  dream --all-brains   Run dream, including decay, for every brain on this node
 
 Options:
   --local              Inspect this node only (also used by authenticated peers)
@@ -23,10 +25,16 @@ Declarations, runner availability and observed outcomes remain separate.
 Unsupported or failed sources are reported explicitly; they are never empty success.`;
 
 export function parseArgs(argv) {
-  const args = argv[2] === 'user-automations' ? argv.slice(3) : [...argv];
+  const args = argv[2] === 'automations' ? argv.slice(3) : [...argv];
   if (!args.length || args.includes('--help') || args.includes('-h')) return { help: true };
   const command = args.shift();
-  if (!['list', 'status', 'show', 'cancel'].includes(command)) throw new Error(`Unknown command: ${command}`);
+  if (!['list', 'status', 'show', 'cancel', 'dream'].includes(command)) throw new Error(`Unknown command: ${command}`);
+  if (command === 'dream') {
+    if (args.filter(arg => arg === '--all-brains').length !== 1 || args.some(arg => !['--all-brains', '--json'].includes(arg))) {
+      throw new Error('dream requires --all-brains and accepts only --json');
+    }
+    return { command };
+  }
   const result = { command, filters: {}, localOnly: false };
   if (['show', 'cancel'].includes(command)) {
     result.id = args.shift(); if (!result.id || !/^[a-z-]+:[a-f0-9]{20}$/.test(result.id)) throw new Error('A valid automation id is required');
@@ -46,9 +54,53 @@ export function parseArgs(argv) {
   return result;
 }
 
+/** Core owns dream execution. Check support before an old core can ignore the flag. */
+export function runDream(spawn = spawnSync) {
+  const options = { shell: false, encoding: 'utf8', timeout: 30000, maxBuffer: 4 * 1024 * 1024, windowsHide: true };
+  const failure = (error, child = {}, results = []) => ({
+    ok: false, exit_code: Number.isInteger(child.status) && child.status !== 0 ? child.status : 1,
+    child_exit_code: child.status ?? null, signal: child.signal || null, results, error,
+  });
+  try {
+    const help = spawn('total-recall', ['dream', '--help'], options);
+    if (help.error || help.signal || help.status !== 0) return failure(`Cannot check core dream support: ${help.error?.message || help.stderr || help.signal || 'help failed'}`, help);
+    if (!String(help.stdout).includes('--all-brains')) return failure('Core dream does not support --all-brains. Update Total Recall before this task can run.', help);
+    const child = spawn('total-recall', ['dream', '--all-brains', '--json'], { ...options, timeout: 1800000 });
+    if (child.error || child.signal) return failure(`Core dream did not complete: ${child.error?.message || child.signal}`, child);
+    let report;
+    try {
+      report = JSON.parse(child.stdout);
+    } catch {
+      // Core log lines may surround one JSON report.
+      const reports = String(child.stdout || '').split('\n').flatMap(line => {
+        try { const value = JSON.parse(line); return Array.isArray(value) || Array.isArray(value?.results) || Array.isArray(value?.brains) ? [value] : []; } catch { return []; }
+      });
+      if (reports.length === 1) report = reports[0];
+    }
+    const results = Array.isArray(report) ? report : report?.results ?? report?.brains;
+    if (!Array.isArray(results) || !results.length || results.some(result => !result || typeof result !== 'object' || Array.isArray(result)
+      || !(typeof result.ok === 'boolean' || typeof result.success === 'boolean' || ['ok', 'success', 'completed', 'failed', 'error', 'skipped'].includes(result.status) || ['ok', 'success', 'completed', 'failed', 'error', 'skipped'].includes(result.state)))) {
+      return failure(`Core dream returned no per-brain results (exit ${child.status}). Update Total Recall if --all-brains is unavailable. ${String(child.stderr || '').trim()}`.trim(), child);
+    }
+    if (child.status !== 0 || report?.ok === false || report?.success === false || results.some(result => result.ok === false || result.success === false || result.error
+      || (Number.isInteger(result.exit_code) && result.exit_code !== 0) || ['failed', 'error'].includes(result.status) || ['failed', 'error'].includes(result.state))) {
+      return failure(`Core dream failed (exit ${child.status}). ${String(child.stderr || '').trim()}`.trim(), child, results);
+    }
+    return { ok: true, exit_code: 0, child_exit_code: 0, results };
+  } catch (error) {
+    return failure(`Cannot run core dream: ${error.message}`);
+  }
+}
+
 export async function run(argv = [], dependencies = {}) {
   const parsed = parseArgs(argv), write = dependencies.write || (output => process.stdout.write(output));
   if (parsed.help) { write(`${HELP}\n`); return; }
+  if (parsed.command === 'dream') {
+    const result = runDream(dependencies.spawnSync);
+    write(`${JSON.stringify(result)}\n`);
+    if (!result.ok) (dependencies.setExitCode || (code => { process.exitCode = code; }))(result.exit_code);
+    return result;
+  }
   const root = dependencies.packageRoot || process.env.TR_PACKAGE_ROOT;
   if (!root) throw new Error('TR_PACKAGE_ROOT is required');
   if (parsed.command === 'cancel') {

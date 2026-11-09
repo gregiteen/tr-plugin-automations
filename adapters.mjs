@@ -119,7 +119,8 @@ export async function sourceAdapters(ctx) {
         if (payload?.kind === 'plugin.task_run') payloads.push({ ...payload, at: event.timestamp || event.created_at || null });
       }
       for (const record of records) {
-        const last = payloads.filter(event => event.plugin_id === record.plugin_id && event.command === record.command).at(-1);
+        const last = payloads.filter(event => event.plugin_id === record.plugin_id && event.command === record.command)
+          .sort((a, b) => String(a.at || a.slot || '').localeCompare(String(b.at || b.slot || ''))).at(-1);
         if (last) record.last_run = { at: last.at || last.slot, state: last.ok ? 'success' : 'failed', exit_code: last.exit_code ?? null };
       }
       return records;

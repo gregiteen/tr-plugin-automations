@@ -4,7 +4,7 @@
 > **Kanban State**: 📋 Ready for Execution  
 > **Author**: Antigravity (Google DeepMind coding agent)  
 > **Date**: 2026-11-04  
-> **Repository**: `tr-plugin-user-automations` (`/Users/gregoryiteen/github/tr-plugin-user-automations`)  
+> **Repository**: This checkout  
 > **Audit Reference**: `docs/projects/in-progress/AUTOMATION_HARNESS_ORCHESTRATION/AUTOMATION_HARNESS_ORCHESTRATION_AUDIT.md` (Complete)  
 > **PRD Reference**: `docs/projects/in-progress/AUTOMATION_HARNESS_ORCHESTRATION/AUTOMATION_HARNESS_ORCHESTRATION_PRD.md` (Complete)  
 > **Architecture Reference**: `docs/projects/in-progress/AUTOMATION_HARNESS_ORCHESTRATION/AUTOMATION_HARNESS_ORCHESTRATION_ARCHITECTURE.md` (Complete)  

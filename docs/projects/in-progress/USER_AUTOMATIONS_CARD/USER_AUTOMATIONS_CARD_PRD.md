@@ -9,12 +9,12 @@
 ---
 
 ## 1. Product Objective
-Deliver an authentic, purpose-built card interface for `tr-plugin-user-automations` (User Automations). The card must load real cross-node automations, display scheduled tasks across the mesh, and expose interactive execution controls without terminal dumps.
+Deliver an authentic, purpose-built card interface for Automations. The card must load real cross-node automations, display scheduled tasks across the mesh, and expose interactive execution controls without terminal dumps.
 
 ## 2. Requirements
 
 ### REQ-NAME: Canonical Identity
-- Title: `User Automations` · v1.0.3
+- Title: `Automations`
 - Subtitle: `Cross-Node Scheduled Tasks & Daemon Mesh`
 
 ### REQ-DATA: Authentic Multi-Node Inventory

@@ -3,12 +3,13 @@
 Inspect automation sources, triggers, observed outcomes and source coverage across the Total Recall mesh. Composable CLI remains the owner of reusable commands; a command definition is labelled as a manual definition until an explicit automation binding exists.
 
 ```
-total-recall user-automations --help
-total-recall user-automations list --json
-total-recall user-automations list --local --source task-queue
-total-recall user-automations status --node <node>
-total-recall user-automations show <automation-id>
-total-recall user-automations cancel <local-task-id>
+total-recall automations --help
+total-recall automations list --json
+total-recall automations list --local --source task-queue
+total-recall automations status --node <node>
+total-recall automations show <automation-id>
+total-recall automations cancel <local-task-id>
+total-recall automations dream --all-brains --json
 ```
 
 Inventory includes plugin schedules, durable tasks, research queue work, daemon maintenance/watchers, SSSS workflow/trigger declarations, reusable composed commands, and operating-system automation declarations. macOS reads user/system launchd definitions and the current user’s crontab. Linux reads installed and loaded system/user timer units and the current user’s crontab. Commands, environment variables, queued payloads and secret values are excluded from OS summaries.
@@ -31,9 +32,17 @@ This plugin runs the `tasks` every plugin declares in its manifest. Total Recall
 
 ## Installation and ownership
 
-Use `total-recall plugin install https://github.com/gregiteen/tr-plugin-user-automations.git` for your own Total Recall workflow. Credentials belong to shared auth. Display branding is Automations; the existing `user-automations` namespace remains compatible.
+Use `total-recall plugin install <path-to-this-checkout>` for your own Total Recall workflow. Credentials belong to shared auth. The plugin id and CLI command are `automations`. The package name is `tr-plugin-automations`. The GitHub repository name and folder name change separately.
 
-For an application you ship, `total-recall plugin vendor https://github.com/gregiteen/tr-plugin-user-automations.git` selects the declared capability. Its `collectSources` export takes explicit source adapters and configuration. The Total Recall CLI wrapper, scheduler and platform accounts are host dependencies. The current npm package also includes a UI test through its `ui/` allowlist.
+For an application you ship, `total-recall plugin vendor <path-to-this-checkout>` selects the declared capability. Its `collectSources` export takes explicit source adapters and configuration. The Total Recall CLI wrapper, scheduler and platform accounts are host dependencies.
+
+## Dream and decay
+
+Automations owns one dream task at `40 3 * * *` in each node's local time. Its placement is `per-node`. Its command is `dream --all-brains`. Decay is a phase of dream. It has no separate schedule.
+
+The plugin calls `total-recall dream --all-brains --json` through `spawnSync` with no shell. It checks core's help for `--all-brains` first. Older core versions can ignore unknown flags. The operation fails before execution if core lacks the flag. It also fails for process errors, signals, invalid output and failed brain results. The JSON response reports `exit_code`, `child_exit_code` and `results`. Core must return a nonempty results array, either directly or in a `results` or `brains` field. The child timeout is 30 minutes. The host timeout is 31 minutes.
+
+`list` shows the dream task on each node. It reads the last real outcome from that node's task events. A handled slot stays separate from a real outcome. The cloud daemon must coordinate tasks across the mesh through Automations. This checkout change adds no new transport or deployment. Fleet execution requires a compatible core and an installed plugin on each node.
 
 ## Development
 
@@ -44,10 +53,10 @@ For an application you ship, `total-recall plugin vendor https://github.com/greg
 Send questions about what is scheduled here: tasks, triggers and real outcomes across the mesh. A declared schedule does not prove anything ran, so read the outcome. To create a reusable command, use Composable CLI.
 
 ```bash
-total-recall user-automations list --json
-total-recall user-automations status --node <node>
-total-recall user-automations show <automation-id>
-total-recall user-automations cancel <local-task-id>
+total-recall automations list --json
+total-recall automations status --node <node>
+total-recall automations show <automation-id>
+total-recall automations cancel <local-task-id>
 ```
 
 Raw commands this plugin owns: `crontab -l` and `launchctl list`.

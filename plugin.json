@@ -1,6 +1,6 @@
 {
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
-  "id": "user-automations",
+  "id": "automations",
   "name": "Automations",
   "version": "1.1.0",
   "description": "Run scheduled plugin tasks and inspect automation sources, triggers, observed outcomes and coverage across the mesh.",
@@ -13,12 +13,12 @@
   "gate": {
     "tasks": ["List scheduled tasks and automations across the mesh", "Check an automation's real outcome", "Cancel a pending local task"],
     "owned_commands": [
-      { "pattern": "(crontab\\s+-l\\b|launchctl\\s+list\\b)", "use": "total-recall user-automations list --json" }
+      { "pattern": "(crontab\\s+-l\\b|launchctl\\s+list\\b)", "use": "total-recall automations list --json" }
     ]
   },
   "cli": {
     "answers_help": true,
-    "command": "user-automations",
+    "command": "automations",
     "handler": "./cli.mjs",
     "subcommands": [
       {
@@ -46,6 +46,14 @@
         "args": []
       },
       {
+        "name": "dream",
+        "description": "Run dream, including decay, for every brain on this node",
+        "timeout_ms": 1860000,
+        "effect": "write",
+        "output": "json",
+        "args": []
+      },
+      {
         "name": "cancel",
         "description": "Cancel one pending local durable task through its owner",
         "effect": "write",
@@ -54,6 +62,14 @@
       }
     ]
   },
+  "tasks": [
+    {
+      "intent": "Dream every brain on this node",
+      "schedule": "40 3 * * *",
+      "command": "dream --all-brains",
+      "placement": "per-node"
+    }
+  ],
   "runtime": {
     "modules": {
       "scheduler": "scheduler.mjs"
@@ -66,7 +82,7 @@
       {
         "id": "automations",
         "kind": "panel",
-        "tag": "tr-user-automations",
+        "tag": "tr-automations",
         "module": "ui/card.js",
         "description": "Live automation inventory with per-source node coverage",
         "events": [],
@@ -85,7 +101,7 @@
       {
         "id": "card",
         "kind": "card",
-        "tag": "tr-user-automations-card",
+        "tag": "tr-automations-card",
         "module": "ui/card.js",
         "description": "Automations workspace"
       }

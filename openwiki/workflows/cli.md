@@ -16,7 +16,7 @@ The Total Recall CLI provides commands to inspect and manage automation records 
 Lists automation records and source coverage across the mesh. Shows the current state of automations from all supported sources.
 
 ```bash
-total-recall user-automations list [options]
+total-recall automations list [options]
 ```
 
 ### `status` 
@@ -24,7 +24,7 @@ total-recall user-automations list [options]
 Reports node and source coverage, along with observed automation states. Provides a high-level overview of mesh health.
 
 ```bash
-total-recall user-automations status [options]
+total-recall automations status [options]
 ```
 
 ### `show`
@@ -32,7 +32,7 @@ total-recall user-automations status [options]
 Inspects a single automation record by id. Useful for detailed debugging and analysis.
 
 ```bash
-total-recall user-automations show <id> [options]
+total-recall automations show <id> [options]
 ```
 
 ### `cancel`
@@ -40,7 +40,7 @@ total-recall user-automations show <id> [options]
 Cancels a pending local durable task through its owner. Can only cancel tasks on the local node.
 
 ```bash 
-total-recall user-automations cancel <id>
+total-recall automations cancel <id>
 ```
 
 ## Options
@@ -75,17 +75,17 @@ Unsupported or failed sources are reported explicitly in the output. The CLI nev
 List all automations across the mesh:
 
 ```bash
-total-recall user-automations list
+total-recall automations list
 ```
 
 Check status of daemon automations on local node:
 
 ```bash
-total-recall user-automations status --local --source daemon
+total-recall automations status --local --source daemon
 ```
 
 Cancel a local task:
 
 ```bash 
-total-recall user-automations cancel task-queue:abc123def456ghi789j0
+total-recall automations cancel task-queue:0123456789abcdef0123
 ```

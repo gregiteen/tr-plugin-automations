@@ -18,5 +18,5 @@
 - [x] Verify scheduled tasks render across local and mesh nodes.
 
 ## Phase 2: Testing & Visual Inspection
-- [x] Verify unit tests pass in `tr-plugin-user-automations`.
+- [x] Verify unit tests pass in this plugin.
 - [ ] Visual inspection on `http://localhost:3000/plugins`.

@@ -4,7 +4,7 @@
 > **Status**: Phased Plan Approved  
 > **Author**: Antigravity (Google DeepMind coding agent)  
 > **Date**: 2026-11-04  
-> **Repository**: `tr-plugin-user-automations` (`/Users/gregoryiteen/github/tr-plugin-user-automations`)  
+> **Repository**: This checkout  
 
 ---
 

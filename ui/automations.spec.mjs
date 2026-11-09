@@ -18,7 +18,7 @@ const fixture = (name = 'Refresh research') => ({
   ],
 });
 const ready = async (element) => vi.waitFor(() => expect(element.phase).toBe('ready'));
-const mount = (run = vi.fn(async () => ({ success: true, output: JSON.stringify(fixture()) })), tag = 'tr-user-automations') => {
+const mount = (run = vi.fn(async () => ({ success: true, output: JSON.stringify(fixture()) })), tag = 'tr-automations') => {
   const element = document.createElement(tag);
   element.host = { run }; document.body.append(element); return element;
 };
@@ -124,20 +124,29 @@ describe('Automations control ledger', () => {
 
   it('full panel HTTP fallback fails explicitly when unauthenticated', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 401 })));
-    const element = document.createElement('tr-user-automations'); document.body.append(element);
+    const element = document.createElement('tr-automations'); document.body.append(element);
     await vi.waitFor(() => expect(element.phase).toBe('error'));
     expect(element.shadowRoot.textContent).toContain('Automation request failed (401)');
     expect(element.shadowRoot.textContent).not.toContain('Execution completed');
+    expect(fetch.mock.calls[0][0]).toBe('/api/plugins/automations/run');
+  });
+
+  it('registers the renamed card and panel classes', async () => {
+    const { AutomationsElement, AutomationsCard } = await import('./card.js');
+    expect(customElements.get('tr-automations')).toBe(AutomationsElement);
+    expect(customElements.get('tr-automations-card')).toBe(AutomationsCard);
+    const card = mount(undefined, 'tr-automations-card'); await ready(card);
+    expect(card.shadowRoot.textContent).toContain('Automations');
   });
 
   it('integrates owner screens with the sandbox bridge and rejects unavailable write access', async () => {
     const element = mount(); await ready(element);
-    element.host.pluginId = 'user-automations';
+    element.host.pluginId = 'automations';
     element.host.screenChanged = vi.fn();
     element.host.operations = ['list', 'show', 'status'];
     window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'another-plugin', screen: 'nodes' } }));
     expect(element.screen).toBe('scheduled');
-    window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'user-automations', screen: 'run' } }));
+    window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'automations', screen: 'run' } }));
     expect(element.screen).toBe('run');
     expect(element.host.screenChanged).toHaveBeenCalledWith('run');
     await element.executeControl(0);

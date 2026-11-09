@@ -8,7 +8,7 @@
  * plugin_record.task_nodes[command].
  *
  * Scheduling runs against the global brain (the home installation), so run
- * records and plugin.task_run events land where `user-automations list` reads
+ * records and plugin.task_run events land where `automations list` reads
  * them, whatever directory the daemon was started from.
  *
  * The last minute-slot each command ran in is kept in the plugin_record, so a
@@ -241,6 +241,6 @@ export async function start(options = {}) {
   const timer = setInterval(tick, 60_000);
   timer.unref?.();
   tick();
-  core.logger.info('plugin-tasks', `Plugin task scheduler started (user-automations) for ${projectRoot}`);
+  core.logger.info('plugin-tasks', `Plugin task scheduler started (automations) for ${projectRoot}`);
   return () => clearInterval(timer);
 }

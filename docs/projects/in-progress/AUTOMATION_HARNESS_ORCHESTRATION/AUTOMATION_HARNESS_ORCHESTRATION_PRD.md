@@ -4,7 +4,7 @@
 > **Status**: Approved Specifications  
 > **Author**: Antigravity (Google DeepMind coding agent)  
 > **Date**: 2026-11-04  
-> **Repository**: `tr-plugin-user-automations` (`/Users/gregoryiteen/github/tr-plugin-user-automations`)  
+> **Repository**: This checkout  
 
 ---
 
@@ -18,11 +18,11 @@ Automations in Total Recall need an owner interface for authoring, observing and
 
 ### 2.1 Functional Requirements
 
-- **FR-1: Automated Trigger Engine (`user-automations schedule`)**:
+- **FR-1: Automated Trigger Engine (`automations schedule`)**:
   - Author and maintain cron-based, interval-based, and event-based triggers.
   - Persist validated trigger bindings through the owning SSSS operations, with scope and outcome receipts.
 
-- **FR-2: Metaharness Agent Dispatch (`user-automations dispatch`)**:
+- **FR-2: Metaharness Agent Dispatch (`automations dispatch`)**:
   - When a trigger fires, evaluate whether it designates an agent task.
   - Coordinate with `meta-harness` (`total-recall meta-harness dispatch`) passing:
     - Ready scoped context and preflight receipt.
@@ -39,6 +39,6 @@ Automations in Total Recall need an owner interface for authoring, observing and
 
 ### 2.2 Non-Functional Requirements
 
-- **NFR-1 (Ownership)**: The existing daemon evaluates schedules. User Automations owns trigger binding and inventory contracts, and Metaharness owns dispatch.
+- **NFR-1 (Ownership)**: The existing daemon evaluates schedules. Automations owns trigger binding and inventory contracts, and Metaharness owns dispatch.
 - **NFR-2 (Fail-Safe Dispatch)**: If target harness fails preflight gate, cancel dispatch, log failure, and notify via operator alerts without crashing the runner.
 - **NFR-3 (Resource Protection)**: Respect daily budget supervisor limits before dispatching agent tasks.
