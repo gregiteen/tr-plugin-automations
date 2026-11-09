@@ -89,3 +89,7 @@ Replace the old plugin namespace with `automations` in this checkout. Rename the
 Hand-author the manifest task. The existing scheduler splits `dream --all-brains` into the plugin operation and flag. The operation calls `spawnSync('total-recall', ['dream', '--all-brains', '--json'], { shell: false, ... })`. It validates structured per-brain results before reporting success. It preserves failed core exit status and returns nonzero for unsupported flags, missing results, process errors or signals. Set a declared dream timeout that allows a full run. Keep the host runner timeout above the child timeout.
 
 Inventory reads each node's source-owned `plugin.task_run` events. Select the newest matching event across brains by event time or slot. Never treat a handled slot as an outcome. Keep separate node identities. Reuse the existing mesh collector. No extra decay task or scheduler is needed.
+
+## TASK-COVERAGE-01 — Plugin tasks run on every node
+
+Verify the scheduler service on cloud and MacBook; report unplaced selected-node tasks in `list`; fix the peer inventory 401 at its auth source; reconcile handled slots with outcome events.

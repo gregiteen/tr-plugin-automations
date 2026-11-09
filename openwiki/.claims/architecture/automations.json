@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:58a3d2251de9279651a6ad56d4c06cebc8e83ec4a255da9b5b49a490262b66e5",
+  "claims": [
+    {
+      "id": "claim_c217385f3f7044e08c7baeb0dca179fc",
+      "statement": "Automations integrates with plugins, durable tasks, research queues, daemon maintenance, and operating system definitions to manage automated tasks across the mesh.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:a4fbd83d9bedd7930b6d1d0709da11ccb0cec4f7acf716fedf39b18742f333b3"
+        },
+        {
+          "resource": "repo://adapters.mjs",
+          "version": "repo-file-v1:sha256:9c124051c5b2ac9a6e05d47547d94ce1a4b438bdf4dffc263eef924fde2c26a6"
+        }
+      ]
+    },
+    {
+      "id": "claim_482dd2829c1a4fc5a097ce30bc9779f9",
+      "statement": "Tasks declared in plugin manifests are executed by the Automations system, with scheduling delegated to plugins and no central scheduler in Total Recall core.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:a4fbd83d9bedd7930b6d1d0709da11ccb0cec4f7acf716fedf39b18742f333b3"
+        },
+        {
+          "resource": "repo://adapters.mjs",
+          "version": "repo-file-v1:sha256:9c124051c5b2ac9a6e05d47547d94ce1a4b438bdf4dffc263eef924fde2c26a6"
+        }
+      ]
+    },
+    {
+      "id": "claim_42adf393ca1e4e4393d435698b47dd77",
+      "statement": "Automations tracks the state and outcomes of tasks, including enabled/disabled status, last run times, and exit codes.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:a4fbd83d9bedd7930b6d1d0709da11ccb0cec4f7acf716fedf39b18742f333b3"
+        },
+        {
+          "resource": "repo://adapters.mjs#L40-L82",
+          "version": "repo-lines-v1:sha256:1a85b59565ebeb420854283335141c62a859cc00aba108f65de0d34dc412d71b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MzZjODI0ODNiODg2MDkyNTc5MzFiYzM5OGFhODc4ZjEwM2JmOWVjOTYzZGU2Zjc0OTJlMWEzZDlkMWVjYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZThkNzY5YzRjMDQ3MjBjYWMyNjg1MDAwNzY2YjNjYTY5ZGUwMTM3NDRlMDgxZGJmNjNmMTU3MmRkNzI0YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2Mzk0ZGRiNDUzMGU2MGFjMmFkMjUzM2MyZThlYzA0MmI3ODY2MzlkNjhkNjYzZmZjOWU2OWVkNjU4ZDM4MzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-07T21:36:49.071Z"
+  }
+}

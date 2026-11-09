@@ -73,3 +73,7 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 3. Add the per-node 03:40 dream task by hand. Add the shell-free core handler. Report child exit status and per-brain results. Reject unsupported core and invalid success output.
 4. Verify newest real outcome selection and mesh node separation. Add dream success, failure, timeout, unsupported-core, manifest and rename specs.
 5. Run `npx vitest run` in this checkout. Review the diff through git-sentinel. Record results and all actions below. Do not install, deploy, commit or push.
+
+## TASK-COVERAGE-01 — Plugin tasks run on every node
+
+1. Diagnose cloud and MacBook scheduler state. 2. Report unplaced tasks. 3. Fix peer inventory auth. 4. Place the Hermes task. 5. Prove one run per task per node.

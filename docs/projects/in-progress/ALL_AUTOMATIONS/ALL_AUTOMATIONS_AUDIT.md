@@ -120,3 +120,7 @@ Greg: "the cloud daemon is supposed to run all tasks on all machines mesh wide a
 The existing scheduler and inventory adapters provide task dispatch and node outcomes. Retain those contracts. Verify newest outcome selection across brains. A declared schedule does not prove cloud dispatch. This checkout task does not deploy the plugin or certify fleet execution.
 
 Reviewed the official [Node child-process contract](https://nodejs.org/api/child_process.html#child_processspawnsynccommand-args-options). It defines argument arrays, `shell: false`, timeout errors and nullable exit status. Shared startup reports a running daemon and available SSSS. It cannot verify the server process. Repository audit reports a clean tree. This scoped audit is complete.
+
+## TASK-COVERAGE-01 — Plugin tasks run on every node (2026-11-09)
+
+F15: cloud task records stop on 2026-10-23 and MacBook records on 2026-10-30 for several schedules (creative-search, dsh, system-monitor); the Hermes health task was never placed on any node; system-monitor cleanup is not declared on the cloud. A handled slot is recorded without an outcome in some cases. Peer HTTP inventory returns 401 while mesh CLI reads work.

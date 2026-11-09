@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:093de69bdffe06968397671c54e57808e257e8a97c7b42385d18cad3d9c803c4",
+  "claims": [
+    {
+      "id": "claim_0d5a84afd1854751a8643308490da717",
+      "statement": "The scheduler module handles time-based execution of plugin tasks with cron-based scheduling and distributed node coordination.",
+      "evidence": [
+        {
+          "resource": "repo://scheduler.mjs#L1-L24",
+          "version": "repo-lines-v1:sha256:de334348d401d1a1ab9740286faa6b9e46db93a358c13b70a64f0fcaceea1324:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMGNiYzM0OTk3ODNmMjJiM2Q5YmI5YTBkZDljNjAzZTczY2Y4MDkxZmRiNzVhMjgzZDllZWY4YzAxNzkyMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyOThiMTE3ZTUyZDkyYmJmMDc1NDZjMDhhODk2MDhkYjRiMzdkMGExYzkzYzQwYjE3M2EyZDZmMDJhMGU5MGYifQ"
+        },
+        {
+          "resource": "repo://scheduler.spec.mjs#L1-L17",
+          "version": "repo-lines-v1:sha256:63f98fb10aeb108440f2fa6ce2befebc4ed354e848cb047e1ce37dcf76a26e7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0Mjk0NmQ0NTJjN2JhNjBjYzVjZGZlZGUzZjhhNDVhZmIxYTczM2NkYzdhYmQ3MzE1YzZjYzg1ZTY0ZDJkYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjlhNjFkMDFmNTlhY2YzOWE1ODc5OTA2MWYwZTdiMWY4Y2JiZjkxYzUwOTU2OGNkMjQ4MDlhYzhlOTlkNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3NzRkNzFmYWMwNjJhNTc5OTk1YzFmNjAxZDJmZTg0Yzc1MDEyN2M5MzRmNDFkNjAxYzNhYzk4MTkyOTM5MDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0307cb0aac0f4f47b7b12350c69acc02",
+      "statement": "Scheduled tasks are defined in plugin manifests with cron expressions and can be configured for specific nodes or all nodes.",
+      "evidence": [
+        {
+          "resource": "repo://scheduler.mjs#L1-L20",
+          "version": "repo-lines-v1:sha256:e57c3a5d3a83ac674419bab5ed5cb6fa9d1148f7db3f1fbbdc64bf426d6bd9d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTkyZDQwYTI3MzBmYjFlZTRlNGJmMGQ3MzNlMmZhZjZhODFjZTJhZmIyNGE2MmQ4NmIzNmE3Nzk3MDkyNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMTZjYjE3ZWFmNTMzMWI3ZTkzMmZiNDVjNmVlY2U0ZTdhMzYwMWE4M2RlNmVlYWI1M2YyNGQ0NTA3ZTRlNjIifQ"
+        },
+        {
+          "resource": "repo://scheduler.spec.mjs#L1-L10",
+          "version": "repo-lines-v1:sha256:bedc1ea51d90f292e61c6bfede8436da41c63eca2cfc04659bfcc7d3b91c57ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0Mjk0NmQ0NTJjN2JhNjBjYzVjZGZlZGUzZjhhNDVhZmIxYTczM2NkYzdhYmQ3MzE1YzZjYzg1ZTY0ZDJkYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMTNjZjA4ZDA4MjA3MTQ1MTNhYjY1YjkxZjA1MDA1ZDY0MTk4MzUzNDdmNmYzMDhiMzY3OGE4OGM0ZDA1MTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f7cfd27977a4e71b044515456571a8c",
+      "statement": "The scheduler implements exactly-once execution semantics with catch-up for missed time slots up to 24 hours.",
+      "evidence": [
+        {
+          "resource": "repo://scheduler.mjs#L120-L130",
+          "version": "repo-lines-v1:sha256:e22f76489b152f11c49e4de3405850d2494f745983429321b53271d0d2f768b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MDE5MGEzMDU4ZDliMWU3NmIzYzU1MzdlNzI3YjViYzM2ZGIwNTU0Yjg3MWU1MGRiYjhkYzk1Yjg2OTgyNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NmMxNDQ1NmY3NmJkMDZiYzE0OTczYzc4YzliYjFjNTMyMDMyNTRhMmMzOWVlN2QyODFlZjY2NmJiZDM3OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZDEzNWMxYTllMDU0NGZmNmRlZmM0ZGM1NzBhNzU4ZWZhYjkzN2Y0YWFjOWQ0ZTdiZWRiNGI5OThjZjYzOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1NThhMmVmYjFlYmY1ZmRkYWUzMzUwODRhMTM4MGJlYmMyMTc5MDdkYTdiZWZjYmEzOTFkNjAxOGM5N2U0MDUifQ"
+        },
+        {
+          "resource": "repo://scheduler.mjs#L20-L30",
+          "version": "repo-lines-v1:sha256:5d3f74bc204027fa162abe34dddb9059db07bc29700597150bea2af014c5cae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTkyZDQwYTI3MzBmYjFlZTRlNGJmMGQ3MzNlMmZhZjZhODFjZTJhZmIyNGE2MmQ4NmIzNmE3Nzk3MDkyNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NDY1NmQ4MGU4ZjZkMWJhMThmNzkzOTg1NTc0ODZjNDc5ZWJlMzc3MTY2ZTk1OWU2Y2ZhMWRjNGNlMTRiMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYTc0NTc2ODU0N2VmNTkyMWJlZGQ3ZjNlYjg4MmFkNmM1NTA2Mzc3MzA1MWUxYWQyZjI1MWU5YzUyYmQ3ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxYTQzMDY2YWVmZTRjNGU0MDRhMjZkNzg1NDg4ZmJhM2JhNGM4ZjM2ZTU1OTBjNGM0NzcyYjViMzA0ZGE1MmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbf6d22cbf6c498e93e2b1a3f1a5b591",
+      "statement": "Task execution respects configured timeouts, falling back to command defaults then a system default of 60 seconds.",
+      "evidence": [
+        {
+          "resource": "repo://scheduler.mjs#L60-L70",
+          "version": "repo-lines-v1:sha256:b3d41cfc00733f3c1493c6cf4ec77e8926df59a276e8bef85c6e7e1e5f5b9dcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOGEwZmQ0ZDE0NjFjOTUyOTQzZDM0N2Q3ZDI3NGRmMjQxZmE0ZjgwNGQzZDY2YmZlODAxNWM1N2YyZmI4YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZjA0MGRjMDEyZGE5MjBiODE3OTIxNjI0Zjc5ZWVhZTNjMmY3MDFhMDA5MDkyMTY1MTcyZTExMzc4NDM3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZmZmMTkxZDZkZTc5MjFjMzM5OWQwZDRkNzgzMTk0MDIyYzA4NTQ3ZjRiMWE1YzI4Y2EyODgwNDAxNzMzM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNGI5YTkzYjBlMWU1NzM3OWM1OTRhMzgzMDgwMDc5MTQ4NmUzZTZiMTU1NzJkMGM3MzQ3NjRkZjVjNjY5ZTcifQ"
+        },
+        {
+          "resource": "repo://scheduler.spec.mjs#L50-L60",
+          "version": "repo-lines-v1:sha256:f4dfc6d8186e8194ba24c694d6f59403b4c6b54649de1ec165b2eddf1d559b91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZTc0MDg1NzZjZThiOTM4Mjg2ODc1ZmZkYjJjNTAxYzcxOWI5ODdjNDY0ODMxZTEyNTk2YmFjZTJhYmMzYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxODFlMGJiYWRhZDJkMTY5YjA0OTMwNWU2YWFlMDM0ZTdmNjE2ZTkzODE5N2RkMGZhMGNmOGY0ZTU1ZTdlNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYjBlNzU4NTJmMDZiODFhYWMxMzY2MGVkMTk1MWEwYTFlNzA4ZGYzYzU2MjFhNTg2NzY3Y2JmNGY5ZGEzZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e8e8ded17ea4668af5f10829959febf",
+      "statement": "Selected-node tasks coordinate execution through plugin record's task_nodes configuration and mesh node identity.",
+      "evidence": [
+        {
+          "resource": "repo://scheduler.mjs#L80-L90",
+          "version": "repo-lines-v1:sha256:b50172d47c90638785ccbdf44282ae6a76691de4eb530fbc04e6cd028ca36cf3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYTJhMTg3ZDY5ZmE0ZGMyZjBhNTdkN2JhMDVkYjFjNjI1NTdkZjllNGJmY2VhYTA2NWE5MGU5MTExODI5MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjkyMjkwZTE4MmMyYTczNWMzZjE4Mjc2OGZhM2E5OTEzZjkzOGYxOThhN2NiZGE2NjhiODUzNDdiMzgzNjMifQ"
+        },
+        {
+          "resource": "repo://scheduler.spec.mjs#L30-L40",
+          "version": "repo-lines-v1:sha256:08a6915b866896342a384cec3028dc36b03253cb7a3fbcbb4ceacc15ac7202c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYmE2Y2Y4NzBkNjYyYzlkZDVjZDZlYjgyYjI4MThkZDI1ODM4YmQ2MjYzZWNjZWIzODRhODk4NzZiOGExNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ZTkyYTExZDlkY2U5YjJlMTUwZDdjYTkzNGQzYmE1YWJkOWUyODZhY2YxOTI0YWZjM2NjMTdhMDJmYWQ1ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNjljNGMyMGQ2MThmYTYzOTM2Nzc1NTZjZGI1ZDNlY2Y2OTYwOTc4NzNiMzFlMDg5NTEyM2E0NGEzNzFkZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bb29f94209845e8bca0a487a8cf7b93",
+      "statement": "The scheduler captures truncated output from failed runs and supports operator alerts for critical failures.",
+      "evidence": [
+        {
+          "resource": "repo://scheduler.mjs#L200-L210",
+          "version": "repo-lines-v1:sha256:300068df83cff04e08031d3a13c8469c222f0e81ae8e2a75136e28ed920705d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxYWJmNmZjMjNiYmFkM2E1ZWZiODQwNzI5ZjBkYWMwYTc5YzE3MzJhMzRmY2U0OGE0OGJmYTdiNDllZjNjMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YjlhMGIxNmI5OTEwYmFhNWQwYTRkY2FmZjhhNjBjNDI5NjMzYmYyYWUzY2JhY2M4MjAyOTA3NTgwZDEwY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZDI0OTI3ZmI4YmM3ZDJlZGU3NzNhMWFiZTIxNTQxMDA4YTM4OGUyNGZjNjcwYzY2ZjVkOWEyMmQ2OGJhZTgifQ"
+        },
+        {
+          "resource": "repo://scheduler.spec.mjs#L60-L70",
+          "version": "repo-lines-v1:sha256:bd968a83ce10c6fbb4596ff7673698742786e1bee83e2ee2bbb0cc8a633b1307:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZTc0MDg1NzZjZThiOTM4Mjg2ODc1ZmZkYjJjNTAxYzcxOWI5ODdjNDY0ODMxZTEyNTk2YmFjZTJhYmMzYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MWU2M2VkNTdjNDQxMDA3MGI2MjA5ZmZhOTA3MjliNjIyOWRiYmNkYmIyMjIwNWFkNzM3NTIyYmNmYjgxNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YzU0ZjlkYmI0YmZmNTkxOTllYmY5ZjcwMzVlMDBkMzNkYjBkM2RjOGNiY2Q5MzFhZjU2NTZjMTE2ZGY0ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-07T21:36:49.071Z"
+  }
+}

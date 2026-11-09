@@ -66,3 +66,7 @@ Use `automations` for the plugin id and CLI command. Use `tr-plugin-automations`
 ## DREAM-SCHED-01 — dream schedule
 
 Declare `Dream every brain on this node` at `40 3 * * *`, with command `dream --all-brains` and placement `per-node`. The plugin owns the schedule. Core owns dream execution. Decay runs within dream. The plugin must return the exit status and per-brain results. Unsupported core, process failure and invalid results must fail clearly. `list` must show the task and its last real outcome per node. Keep unknown outcomes explicit. Specs and `npx vitest run` must pass. Cloud fleet rollout remains outside this checkout task.
+
+## TASK-COVERAGE-01 — Plugin tasks run on every node
+
+Every installed plugin task runs on its declared placement on every enrolled node, and each run records an outcome; selected-node tasks without a node are reported as unplaced, never silently idle; peer inventory works over its normal path.
