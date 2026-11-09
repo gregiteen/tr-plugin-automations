@@ -14,7 +14,7 @@
 
 ## 1. Project Overview
 
-Add scoped trigger bindings and prove their execution through the existing daemon and Meta Harness. The current inventory and local cancellation workflow have separate acceptance in [ALL_AUTOMATIONS](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_PROJECT_TRACKER.md).
+Add scoped trigger bindings and prove their execution through the existing daemon and Metaharness. The current inventory and local cancellation workflow have separate acceptance in [ALL_AUTOMATIONS](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_PROJECT_TRACKER.md).
 
 ---
 
@@ -25,11 +25,11 @@ Add scoped trigger bindings and prove their execution through the existing daemo
 - [ ] Task 1.2: Bind the existing daemon's due-slot operations.
 - [ ] Task 1.3: Verify repeated slots, interrupted claims and write authorization.
 
-### Phase 2: Meta-Harness Dispatch Bridge
+### Phase 2: Metaharness Dispatch Bridge
 - [ ] Task 2.1: Connect owner dispatch with scoped context and receipts.
 - [ ] Task 2.2: Prove dispatch failure, timeout and permission semantics.
 - [ ] Task 2.3: Prove one actual scheduled dispatch and fresh output.
-- [x] Task 2.4: Confirm the daily catalog refresh is declared in the Meta Harness manifest.
+- [x] Task 2.4: Confirm the daily catalog refresh is declared in the Metaharness manifest.
 - [ ] Task 2.5: Verify a daemon run receipt and the resulting catalog freshness under [A-016](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05).
 
 ### Phase 3: CLI & Card Face Modernization

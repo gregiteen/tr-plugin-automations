@@ -13,7 +13,7 @@
 
 Total Recall adheres strictly to the Unix philosophy and a plugin-first substrate model. In accordance with system design principles (Greg, 2026-10-13):
 - Total Recall Core is strictly the Grey-Matter memory vault, grey-matter VFS, and minimal event bus.
-- User Automations owns inventory and the proposed trigger-binding interface. The current daemon evaluates schedules, the task owner owns task state, and Meta Harness owns agent dispatch.
+- User Automations owns inventory and the proposed trigger-binding interface. The current daemon evaluates schedules, the task owner owns task state, and Metaharness owns agent dispatch.
 - The 2026-11-05 source review covers the owner working tree, declared operations, and the existing catalog schedule. [Owner baseline and source hashes](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05)
 - **`meta-harness` is the execution substrate**: owning agent runtime adapters (`agy`, `claude`, `codex`, `hermes`, `dsh`).
 
@@ -60,7 +60,7 @@ This audit establishes the boundaries, evaluates existing adapters, and defines 
 
 ### Runtime surface, data and state, integrations
 
-The current plugin provides inventory, status, record detail and local cancellation. The proposed binding must use validated SSSS operations, the existing daemon scheduler and Meta Harness's authorized dispatch contract.
+The current plugin provides inventory, status, record detail and local cancellation. The proposed binding must use validated SSSS operations, the existing daemon scheduler and Metaharness's authorized dispatch contract.
 
 ### Security and privacy, standing-rule conflicts
 

@@ -10,7 +10,7 @@
 
 ## 1. Problem Statement
 
-Automations in Total Recall need an owner interface for authoring, observing and canceling supported trigger bindings. The existing daemon continues to evaluate schedules and record due slots. Meta Harness owns execution of approved agent tasks.
+Automations in Total Recall need an owner interface for authoring, observing and canceling supported trigger bindings. The existing daemon continues to evaluate schedules and record due slots. Metaharness owns execution of approved agent tasks.
 
 ---
 
@@ -22,7 +22,7 @@ Automations in Total Recall need an owner interface for authoring, observing and
   - Author and maintain cron-based, interval-based, and event-based triggers.
   - Persist validated trigger bindings through the owning SSSS operations, with scope and outcome receipts.
 
-- **FR-2: Meta-Harness Agent Dispatch (`user-automations dispatch`)**:
+- **FR-2: Metaharness Agent Dispatch (`user-automations dispatch`)**:
   - When a trigger fires, evaluate whether it designates an agent task.
   - Coordinate with `meta-harness` (`total-recall meta-harness dispatch`) passing:
     - Ready scoped context and preflight receipt.
@@ -39,6 +39,6 @@ Automations in Total Recall need an owner interface for authoring, observing and
 
 ### 2.2 Non-Functional Requirements
 
-- **NFR-1 (Ownership)**: The existing daemon evaluates schedules. User Automations owns trigger binding and inventory contracts, and Meta Harness owns dispatch.
+- **NFR-1 (Ownership)**: The existing daemon evaluates schedules. User Automations owns trigger binding and inventory contracts, and Metaharness owns dispatch.
 - **NFR-2 (Fail-Safe Dispatch)**: If target harness fails preflight gate, cancel dispatch, log failure, and notify via operator alerts without crashing the runner.
 - **NFR-3 (Resource Protection)**: Respect daily budget supervisor limits before dispatching agent tasks.

@@ -2,8 +2,8 @@
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
   "id": "user-automations",
   "name": "Automations",
-  "version": "1.0.4",
-  "description": "Inspect automation sources, triggers, observed outcomes and coverage across the mesh.",
+  "version": "1.1.0",
+  "description": "Run scheduled plugin tasks and inspect automation sources, triggers, observed outcomes and coverage across the mesh.",
   "author": "Total Recall",
   "license": "MIT",
   "use_cases": [
@@ -53,6 +53,12 @@
         "args": []
       }
     ]
+  },
+  "runtime": {
+    "modules": {
+      "scheduler": "scheduler.mjs"
+    },
+    "daemon": ["scheduler"]
   },
   "ui": {
     "design_tokens": "ui/DESIGN.md",

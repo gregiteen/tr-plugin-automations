@@ -1,8 +1,8 @@
 {
   "name": "tr-plugin-user-automations",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "type": "module",
-  "description": "Automation sources, triggers, observed outcomes and coverage across the Total Recall mesh.",
+  "description": "Scheduled plugin task runner plus automation sources, triggers, observed outcomes and coverage across the Total Recall mesh.",
   "scripts": {
     "test": "vitest run",
     "ssss": "ssss"
@@ -20,6 +20,8 @@
     "LICENSE",
     "inventory.mjs",
     "adapters.mjs",
+    "scheduler.mjs",
+    "cron.mjs",
     "capability/",
     "BRICK.md",
     "ui/card.js",

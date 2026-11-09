@@ -57,3 +57,11 @@ Card-only/secrets/scaffold selection requires manifest loading independent of ma
 
 ## Observed verification repair A-013
 Reproduce the focused PluginsPage failures, update tests to exercise current context-menu Run CLI and Plugin Catalog install/filter behavior, assert drawer/command selection causes no /run request, then run the focused suite and retain its actual log/exit. Do not restore removed product wrappers solely to satisfy stale tests.
+
+## A-015 steps
+
+1. Add `cron.mjs` and `scheduler.mjs` with FR-A15-2..6 and owner specs (argv split, declared timeout, failure tail and alert, inactive gating, placement, catch-up).
+2. Declare the runtime module and daemon service in `plugin.json`; raise the version.
+3. Core: add the generic daemon-service hook; delete `plugin-tasks.mjs`, `plugin-tasks.spec.mjs`, `plugin-cron.mjs` and their call sites; `plugin create` validates schedules with the manifest check.
+4. Add user-automations to the bundled defaults and sync the scaffold pin.
+5. Run both suites on the Mac mini, restart the daemon from the new source, verify a real scheduled run, a correct `last_run` and that the cleanup task gets its arguments.

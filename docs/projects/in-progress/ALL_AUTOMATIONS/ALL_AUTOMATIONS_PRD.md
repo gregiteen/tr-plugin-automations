@@ -49,3 +49,12 @@ Plugin page acceptance must exercise current owner-card isolation, explicit cont
 - The installed CLI distinguishes a visible declaration, runner availability, the latest source-owned execution, and unsupported or incomplete coverage. Read each configured source and peer through its own contract.
 - An eligible local cancellation records the exact outcome from the task owner. Pending cancellation and interruption of a running task are separate promises. Confirm the owner semantics before exposing either action beyond its verified scope.
 - The portable capability runs with explicit adapters in a fresh application. Daily catalog freshness (Launch Plan R11.4) requires an actual daemon run and refreshed artifact. The card and its visual acceptance depend on proven CLI results.
+
+## A-015 — this plugin owns plugin-task scheduling (Greg, 2026-11-09)
+
+- **FR-A15-1:** user-automations is a bundled default plugin shipped with Total Recall and owns all scheduling of manifest `tasks`. Core keeps no scheduler, cron parser or task runner.
+- **FR-A15-2:** a task command is split into subcommand and arguments (`cleanup --auto --json` runs `cleanup` with `--auto --json`).
+- **FR-A15-3:** timeout is the task's `timeout_ms`, else the subcommand's declared `timeout_ms`, else 60 s.
+- **FR-A15-4:** scheduling runs against the global brain (home), so run records and `plugin.task_run` events land where `list` reads them.
+- **FR-A15-5:** a failed run logs the tail of its output and alerts the operator through operator-alerts, once per task per day.
+- **FR-A15-6:** existing behavior is kept: per-node and selected-node placement, repository activation gating, one-day catch-up, sequential runs, first sighting waits for the next slot.

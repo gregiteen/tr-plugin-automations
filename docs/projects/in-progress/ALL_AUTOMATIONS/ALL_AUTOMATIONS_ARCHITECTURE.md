@@ -71,4 +71,11 @@ Retain owner-card isolation and generic explicit context-menu/drawer command acc
 
 ## Execution and standalone boundary (A-014–A-016)
 
-Inventory adapts source records. The daemon owns scheduling and due-slot receipts, Meta Harness owns dispatch, and the task owner owns cancellation and resulting state. Preserve existing authorization on remote reads. The installed CLI binds those dependencies. The portable collector takes explicit adapters and exports normalized records. A reusable trigger binding must reuse the current daemon and dispatch contracts, and surface their receipts through inventory.
+Inventory adapts source records. The daemon owns scheduling and due-slot receipts, Metaharness owns dispatch, and the task owner owns cancellation and resulting state. Preserve existing authorization on remote reads. The installed CLI binds those dependencies. The portable collector takes explicit adapters and exports normalized records. A reusable trigger binding must reuse the current daemon and dispatch contracts, and surface their receipts through inventory.
+
+## A-015 — scheduler runtime module
+
+- `scheduler.mjs` (`runDuePluginTasks`, `start`) and `cron.mjs` (`parseCron`, `cronMatches`) live in this plugin. The manifest declares `runtime.modules.scheduler` and `runtime.daemon: ["scheduler"]`.
+- Core gains one generic hook, `startPluginDaemonServices()` in `plugin-runtime.mjs`: the daemon imports every active plugin's declared `runtime.daemon` modules from the global brain and calls `start()`, keeping the returned stop function for shutdown. Core names no plugin.
+- The scheduler reaches core primitives (plugin discovery and records, runner, VFS events, logger, mesh identity) through `TR_PACKAGE_ROOT`, as `adapters.mjs` already does.
+- Manifest validation of `tasks` stays in core's generic schema check.

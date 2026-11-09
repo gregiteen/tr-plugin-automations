@@ -10,7 +10,7 @@
 
 ## 1. System topology
 
-The proposed binding runs from the User Automations CLI to a validated SSSS trigger binding, the existing daemon's due slot, the task owner's claim, then Meta Harness preflight and dispatch. Each owner keeps its own state and emits an outcome. The inventory CLI combines receipts with source coverage, and the card uses that CLI result. Existing platform triggers remain with their source owners.
+The proposed binding runs from the User Automations CLI to a validated SSSS trigger binding, the existing daemon's due slot, the task owner's claim, then Metaharness preflight and dispatch. Each owner keeps its own state and emits an outcome. The inventory CLI combines receipts with source coverage, and the card uses that CLI result. Existing platform triggers remain with their source owners.
 
 ---
 

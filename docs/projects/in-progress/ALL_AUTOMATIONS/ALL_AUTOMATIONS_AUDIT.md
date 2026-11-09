@@ -92,6 +92,20 @@ An isolated Mac mini source snapshot at `1538c69` plus existing working-tree cha
 
 - **A-014 (P1):** `adapters.mjs:181–195` treats both pending and in-progress tasks as cancellable and turns the owner result into a generic success. The current public scope is pending local durable tasks. Confirm whether the owner can prevent a claim or interrupt a running job and report only the transition actually proven. Verify stale selection, denied remote controls and racing claims.
 - **A-015 (P1):** `cli.mjs:49–66` requires Total Recall's package root and delegates to runtime adapters, whereas `capability/index.mjs` accepts injected adapters. Keep standalone acceptance scoped to the capability, prove the shipped brick from a clean app, and verify host operations separately. `adapters.mjs:171` expressly lacks an authenticated agent-platform adapter.
-- **A-016 (P1):** Launch Plan R11.4 calls for a refreshed catalog. The Meta Harness manifest contains its daily schedule; inventory has no evidence that the daemon fired it or the output refreshed. Require a source-owned run receipt and freshness check with skipped/error states. Reuse the existing daemon and dispatch owners, consistent with R15.7 and R18.
+- **A-016 (P1):** Launch Plan R11.4 calls for a refreshed catalog. The Metaharness manifest contains its daily schedule; inventory has no evidence that the daemon fired it or the output refreshed. Require a source-owned run receipt and freshness check with skipped/error states. Reuse the existing daemon and dispatch owners, consistent with R15.7 and R18.
 
 `record.mjs . --manifest --scaffold --json` had 13 passes, 0 failures and 0 warnings, including the capability import. Offline pack dry run listed 13 files including the declared capability and host CLI. The `ui/` include also ships a UI spec. Verify the intended runtime payload separately from source fixtures and vendoring.
+
+## Finding A-015 — plugin task scheduler lives in core and is broken (2026-11-09)
+
+Greg, 2026-11-09: automations, including scheduled plugin tasks, live in this plugin, never in Total Recall core (memory: invariant saved 2026-11-09).
+
+Verified on the Mac mini from the daemon's own records:
+
+- **A-015a (P0):** core `src/core/plugin-tasks.mjs` passes a manifest task command such as `cleanup --auto --json` to `runPluginCommand` as one `subcommand` string, so the plugin receives a single argv entry and exits with "Unknown subcommand". Every multi-word task fails. Evidence: system-monitor `cleanup --auto --json` slot 2026-11-08T03:30, exit 1 in 52 ms; mesh `server update --if-provisioned` failing nightly.
+- **A-015b (P1):** tasks pass `timeoutMs: task.timeout_ms || 60000`, overriding the subcommand's declared `timeout_ms` (system-monitor cleanup declares 600000).
+- **A-015c (P1):** the daemon scheduler uses its working directory as the project. The LaunchAgent runs from the `total-recall` source checkout, so per-node run records (`task_runs`) and `plugin.task_run` events land in that checkout's brain, while this plugin's inventory reads the global brain record. Result: `last_run` shows 2026-10-24 for tasks that run every 15 minutes.
+- **A-015d (P1):** failures log only `failed (exit N)`. The output tail exists only in the event, which sits in the wrong vault.
+- Consequence: the Mac mini disk filled again on 2026-11-09 and Time Machine failed, because the daily disk cleanup never ran.
+
+Required outcome: this plugin owns scheduling and running of manifest tasks (argv split, declared timeouts, records in the global brain where the inventory reads them, failure output in the log and the operator alert), and core keeps no scheduler. The core daemon handover must be zero downtime.

@@ -19,6 +19,16 @@ A declared schedule does not prove a running scheduler. Last handled slot is not
 
 The card and panel use the same CLI contracts. Cancellation requires a pending local durable task and an owner that supports a conditional pending-to-cancelled transition. The plugin checks the saved owner state before reporting success. Older hosts can still inventory automations. Mesh peers use the plugin's local inventory operation and can report incomplete coverage. [Owner acceptance tracker](docs/projects/in-progress/ALL_AUTOMATIONS/ALL_AUTOMATIONS_PROJECT_TRACKER.md)
 
+## Scheduled plugin tasks
+
+This plugin runs the `tasks` every plugin declares in its manifest. Total Recall core has no scheduler of its own: the daemon starts this plugin's `scheduler` module through `runtime.daemon`, and it ships bundled with Total Recall.
+
+- `command` is a subcommand followed by its arguments, so `cleanup --auto --json` runs `cleanup` with `--auto --json`.
+- The timeout is the task's `timeout_ms`, else the subcommand's declared `timeout_ms`, else 60 seconds.
+- Scheduling runs against the global brain in the home folder, so run records and `plugin.task_run` events are where `list` reads them.
+- A failed run logs its reason and the end of its output, and alerts the operator through operator-alerts once per task per day.
+- A plugin switched off runs no tasks; a missed slot within the last day runs once; the first run is the first matching slot after the task is first seen.
+
 ## Installation and ownership
 
 Use `total-recall plugin install https://github.com/gregiteen/tr-plugin-user-automations.git` for your own Total Recall workflow. Credentials belong to shared auth. Display branding is Automations; the existing `user-automations` namespace remains compatible.

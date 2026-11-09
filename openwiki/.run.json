@@ -10,8 +10,8 @@
   "initialPages": [
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:180fc2b8b4ecf359de423749c6f4e0ab8daea47680e2ec2974cb5a0bb069e9f0",
-  "targetGitHead": "f2cf3a196a682557979f10a17bc6aec87830b713",
+  "sourceFingerprint": "sha256:edce4420bf8aa4582ea82bdcd0d7ee18724db6fff017011cdf02771a7f624e19",
+  "targetGitHead": "10196f369d01f3134b2f72aa80144ccfee451a7c",
   "actor": {
     "producerActor": "openwiki/0.7.3",
     "metadataModel": "deepseek/deepseek-chat"
@@ -41,120 +41,67 @@
   "plan": {
     "pages": [
       {
-        "id": "cdb9dc0c-bfdd-47cb-854d-e55e71180f57",
-        "path": "/openwiki/architecture/agent-runtime.md",
-        "title": "Agent Runtime",
-        "purpose": "Documents the runtime behavior and lifecycle of the agent.",
+        "id": "3bf2b5af-8ff0-49df-b445-d4eec7518cb6",
+        "path": "/openwiki/architecture/automations.md",
+        "title": "Automations Architecture",
+        "purpose": "Document the architecture and components of the automation system, including sources, triggers, and outcomes.",
         "seedPaths": [
-          "src/agent/index.ts"
+          "adapters.mjs",
+          "capability/index.mjs",
+          "inventory.mjs"
         ],
         "relatedPages": [
-          "/openwiki/concepts/state-management.md",
-          "/openwiki/workflows/task-execution.md"
+          "/openwiki/concepts/sources.md",
+          "/openwiki/workflows/cli.md"
+        ],
+        "instructions": [],
+        "status": "skipped"
+      },
+      {
+        "id": "ab7ee740-653e-4cb4-8141-741ca1337dc8",
+        "path": "/openwiki/concepts/sources.md",
+        "title": "Sources Concept",
+        "purpose": "Explain the concept of automation sources, their collection, and coverage.",
+        "seedPaths": [
+          "BRICK.md",
+          "capability/index.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/automations.md",
+          "/openwiki/workflows/cli.md"
+        ],
+        "instructions": [],
+        "status": "complete",
+        "completedBy": "openwiki/0.7.3"
+      },
+      {
+        "id": "f74417be-bd42-43b9-96e2-a37f93e5fcdd",
+        "path": "/openwiki/workflows/cli.md",
+        "title": "CLI Workflows",
+        "purpose": "Document the command-line interface workflows for managing and inspecting automations.",
+        "seedPaths": [
+          "adapters.mjs",
+          "cli.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/automations.md",
+          "/openwiki/concepts/sources.md"
         ],
         "instructions": [],
         "status": "pending"
       },
       {
-        "id": "88835a71-5db4-42a8-b470-e33bec7261a8",
-        "path": "/openwiki/concepts/state-management.md",
-        "title": "State Management",
-        "purpose": "Describes how state is managed and persisted across the system.",
-        "seedPaths": [
-          "src/state/index.ts"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md",
-          "/openwiki/integrations/external-services.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "160b3c65-d91b-4619-87c5-68561ac8b3c6",
-        "path": "/openwiki/integrations/external-services.md",
-        "title": "External Services",
-        "purpose": "Details the integration points and interactions with external services.",
-        "seedPaths": [
-          "src/integration/index.ts"
-        ],
-        "relatedPages": [
-          "/openwiki/concepts/state-management.md",
-          "/openwiki/operations/monitoring.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "87dc1516-72d8-4aba-b111-47f10513cf7e",
-        "path": "/openwiki/operations/monitoring.md",
-        "title": "Monitoring",
-        "purpose": "Explains the monitoring and alerting mechanisms in place.",
-        "seedPaths": [
-          "src/operations/monitoring.ts"
-        ],
-        "relatedPages": [
-          "/openwiki/integrations/external-services.md",
-          "/openwiki/testing/integration-tests.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "d4f2b7bd-d7ef-411a-b242-bd75e24dd847",
-        "path": "/openwiki/testing/integration-tests.md",
-        "title": "Integration Tests",
-        "purpose": "Describes integration testing strategies and setups.",
-        "seedPaths": [
-          "tests/integration/index.ts"
-        ],
-        "relatedPages": [
-          "/openwiki/integrations/external-services.md",
-          "/openwiki/testing/unit-tests.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "fd297295-9b45-44ec-b523-9bc5dabaa199",
-        "path": "/openwiki/testing/unit-tests.md",
-        "title": "Unit Tests",
-        "purpose": "Provides an overview of unit testing practices and patterns.",
-        "seedPaths": [
-          "tests/unit/index.ts"
-        ],
-        "relatedPages": [
-          "/openwiki/testing/integration-tests.md",
-          "/openwiki/workflows/task-execution.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "75e95f20-fad8-43c8-b9e3-75c87e8d26bd",
-        "path": "/openwiki/workflows/task-execution.md",
-        "title": "Task Execution",
-        "purpose": "Explains the workflow and execution lifecycle of tasks.",
-        "seedPaths": [
-          "src/task/index.ts"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md",
-          "/openwiki/testing/unit-tests.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "c31ceb5c-4489-4924-837e-8a4b412db705",
+        "id": "bb571da3-0fec-4298-b7c7-700d470a1cf6",
         "path": "/openwiki/quickstart.md",
-        "title": "Quickstart",
-        "purpose": "Provides an overview of the repository and routes readers through the wiki hierarchy.",
+        "title": "Quickstart Guide",
+        "purpose": "Provide a starting point for understanding and navigating the OpenWiki documentation.",
         "seedPaths": [
+          "INSTRUCTIONS.md",
           "README.md"
         ],
         "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md"
+          "/openwiki/architecture/automations.md",
+          "/openwiki/concepts/sources.md"
         ],
         "instructions": [],
         "status": "pending"

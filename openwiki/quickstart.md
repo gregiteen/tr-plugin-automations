@@ -3,9 +3,6 @@ type: guide
 title: Quickstart
 description: A guide to understanding and navigating the OpenWiki hierarchy, with task-routing for common actions.
 tags: [wiki, guide, navigation]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-07T04:03:33.312Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
