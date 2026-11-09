@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runId": "47f04434-c95d-46fa-8ae0-e1f0de4ec9a2",
   "mode": "update",
-  "phase": "generating",
+  "phase": "planning",
   "startedAt": "2026-11-07T21:36:49.071Z",
   "language": "en",
   "languageChanged": false,
@@ -10,8 +10,8 @@
   "initialPages": [
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:489783ae4622166dc9094381b7f85d6e483d059e84b8bbf5d0e099a5940e24c3",
-  "targetGitHead": "4aa0e3dc2ea42adeb3dc289413afc4ff2c57211a",
+  "sourceFingerprint": "sha256:83b9b6b92e5a3ab56134ad12d85e757cfde5ae382e530d5580cf2aecebfa6d29",
+  "targetGitHead": "3ea9d67b1fce248da3a8a55869a888db78725d40",
   "actor": {
     "producerActor": "openwiki/0.7.3",
     "metadataModel": "deepseek/deepseek-chat"
@@ -37,97 +37,5 @@
         }
       }
     ]
-  },
-  "plan": {
-    "pages": [
-      {
-        "id": "6bca937b-280b-4d12-baac-37d54051ed06",
-        "path": "/openwiki/architecture/automations.md",
-        "title": "Automations Architecture",
-        "purpose": "Overview of automation sources, triggers, states and outcomes across the Total Recall mesh",
-        "seedPaths": [
-          "README.md",
-          "adapters.mjs",
-          "docs/projects/in-progress/ALL_AUTOMATIONS/ALL_AUTOMATIONS_PROJECT_TRACKER.md"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/cli.md",
-          "/openwiki/architecture/scheduler.md",
-          "/openwiki/workflows/inventory.md"
-        ],
-        "instructions": [],
-        "status": "complete",
-        "completedBy": "openwiki/0.7.3"
-      },
-      {
-        "id": "2e3423ac-103e-4cfd-b045-03ef31551c18",
-        "path": "/openwiki/architecture/cli.md",
-        "title": "CLI Architecture",
-        "purpose": "Design and implementation of the Automations CLI interface and commands",
-        "seedPaths": [
-          "README.md",
-          "cli.mjs"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/automations.md",
-          "/openwiki/architecture/scheduler.md",
-          "/openwiki/workflows/inventory.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "72195a3c-cb6e-48f1-9c7a-724c2f2acf89",
-        "path": "/openwiki/architecture/scheduler.md",
-        "title": "Scheduler Architecture",
-        "purpose": "Detailed design of plugin task scheduling, including cron handling, task execution and state management",
-        "seedPaths": [
-          "cron.mjs",
-          "scheduler.mjs"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/automations.md",
-          "/openwiki/architecture/cli.md",
-          "/openwiki/workflows/inventory.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "c5364f0e-96e7-4b19-a04a-750cdbf93baa",
-        "path": "/openwiki/workflows/inventory.md",
-        "title": "Inventory Workflows",
-        "purpose": "End-to-end workflows for maintaining and querying automation source inventory",
-        "seedPaths": [
-          "adapters.mjs",
-          "inventory.mjs",
-          "scheduler.mjs"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/automations.md",
-          "/openwiki/architecture/cli.md",
-          "/openwiki/architecture/scheduler.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      },
-      {
-        "id": "379ff15c-174c-40dd-9192-2c77ed11b831",
-        "path": "/openwiki/quickstart.md",
-        "title": "Quickstart",
-        "purpose": "Guide to onboarding and navigating the OpenWiki documentation for this repository",
-        "seedPaths": [
-          "README.md"
-        ],
-        "relatedPages": [
-          "/openwiki/architecture/automations.md",
-          "/openwiki/architecture/cli.md",
-          "/openwiki/architecture/scheduler.md"
-        ],
-        "instructions": [],
-        "status": "pending"
-      }
-    ],
-    "deletePages": []
   }
 }

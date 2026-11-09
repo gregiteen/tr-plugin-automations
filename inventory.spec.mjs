@@ -28,12 +28,11 @@ it('retains offline nodes with source coverage, ensures self and never invents p
 
 it('negotiates full local-only peer inventory and strips remote mutation controls', async () => {
   let request;
-  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true, brain_port: 3900 }], fetchImpl: async (url, options) => {
-    request = { url, options };
-    return { ok: true, json: async () => ({ success: true, output: JSON.stringify({ schema_version: 1, nodes: [{ self: true, ...local, automations: [{ id: 'task-queue:123', name: 'Task', source: 'task-queue', actions: [{ command: 'cancel' }] }] }] }) }) };
+  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true, brain_port: 3900 }], execPeer: async (target, command, options) => {
+    request = { target, command, options };
+    return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ self: true, ...local, automations: [{ id: 'task-queue:123', name: 'Task', source: 'task-queue', actions: [{ command: 'cancel' }] }] }] }) };
   } });
-  expect(JSON.parse(request.options.body).args).toEqual(['--local', '--json']);
-  expect(request.url).toBe('http://100.64.0.1:3900/api/plugins/automations/run');
+  expect(request).toEqual({ target: '100.64.0.1', command: 'total-recall automations list --local --json', options: { timeoutMs: 15000 } });
   expect(value.nodes[1].status).toBe('ok'); expect(value.nodes[1].automations[0].actions).toEqual([]);
 });
 
@@ -43,8 +42,7 @@ it.each([401, 403])('reports peer authorization failure %s', async status => {
 });
 
 it('uses legacy plugin evidence with explicitly unsupported other sources', async () => {
-  let calls = 0;
-  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { ip: 'peer', online: true }], fetchImpl: async () => ++calls === 1 ? { status: 404 } : { ok: true, json: async () => ({ plugins: [{ id: 'x', tasks: [{ command: 'run', schedule: '* * * * *' }] }] }) } });
+  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { ip: 'peer', online: true }], fetchImpl: async () => ({ ok: true, json: async () => ({ plugins: [{ id: 'x', tasks: [{ command: 'run', schedule: '* * * * *' }] }] }) }) });
   expect(value.nodes[1].status).toBe('partial'); expect(value.nodes[1].automations).toHaveLength(1);
   expect(value.nodes[1].coverage.find(item => item.source === 'task-queue').status).toBe('unsupported');
 });
@@ -134,8 +132,8 @@ it('keeps dream outcomes separate for each mesh node', async () => {
   const remote = { ...records[0], last_run: { at: '2026-11-09T03:41:00Z', state: 'failed', exit_code: 9 } };
   const value = await meshAutomationInventory('/unused', { ...base, local: { ...local, automations: records },
     nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true }],
-    fetchImpl: async () => ({ ok: true, json: async () => ({ success: true, output: JSON.stringify({ schema_version: 1,
-      nodes: [{ self: true, ...local, automations: [remote] }] }) }) }),
+    execPeer: async () => ({ success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1,
+      nodes: [{ self: true, ...local, automations: [remote] }] }) }),
   });
   expect(value.nodes.map(node => ({ node_id: node.node_id, outcome: node.automations[0].last_run.state }))).toEqual([
     { node_id: self.ip, outcome: 'success' }, { node_id: '100.64.0.1', outcome: 'failed' },

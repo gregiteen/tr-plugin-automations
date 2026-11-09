@@ -67,6 +67,12 @@ Use `automations` for the plugin id and CLI command. Use `tr-plugin-automations`
 
 Declare `Dream every brain on this node` at `40 3 * * *`, with command `dream --all-brains` and placement `per-node`. The plugin owns the schedule. Core owns dream execution. Decay runs within dream. The plugin must return the exit status and per-brain results. Unsupported core, process failure and invalid results must fail clearly. `list` must show the task and its last real outcome per node. Keep unknown outcomes explicit. Specs and `npx vitest run` must pass. Cloud fleet rollout remains outside this checkout task.
 
+<<<<<<< HEAD
 ## TASK-COVERAGE-01 — Plugin tasks run on every node
 
 Every installed plugin task runs on its declared placement on every enrolled node, and each run records an outcome; selected-node tasks without a node are reported as unplaced, never silently idle; peer inventory works over its normal path.
+=======
+## TASK-COVERAGE-01 — task coverage
+
+Report selected-node tasks without a selected node as unplaced. Preserve invalid and disabled states. Keep missing peer placement evidence unknown. Report the latest real outcome and the outcome for the latest handled slot separately. An initialization marker or unmatched slot never proves execution. Read cloud and MacBook state through read-only `total-recall mesh exec`. Record failures and stale outcomes. Repair the peer inventory credential mismatch in this plugin. Preserve auth boundaries and partial metadata coverage. Add fixture specs for each behavior and pass `npm test`. Make no remote changes, commit or push. Fleet-wide execution proof remains open.
+>>>>>>> meta-harness/route-mw9q6k3a-1-codex
