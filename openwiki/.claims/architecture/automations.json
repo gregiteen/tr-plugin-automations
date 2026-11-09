@@ -4,43 +4,43 @@
   "claims": [
     {
       "id": "claim_c217385f3f7044e08c7baeb0dca179fc",
-      "statement": "Automations integrates with plugins, durable tasks, research queues, daemon maintenance, and operating system definitions to manage automated tasks across the mesh.",
+      "statement": "Automations orchestrates tasks across seven integration points: plugin tasks, durable task queue, research queue, daemon maintenance, workflow triggers, composed commands, and operating system automation definitions.",
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:a4fbd83d9bedd7930b6d1d0709da11ccb0cec4f7acf716fedf39b18742f333b3"
+          "version": "repo-file-v1:sha256:66c2bea6a194d1457afa46b85e75a715f63f9638bd87512b44dcc608534f64d7"
         },
         {
           "resource": "repo://adapters.mjs",
-          "version": "repo-file-v1:sha256:9c124051c5b2ac9a6e05d47547d94ce1a4b438bdf4dffc263eef924fde2c26a6"
+          "version": "repo-file-v1:sha256:b19b970f1bcfedfce42c25d525e643b7acf31809b46a8b7ae9fe6c5e988ae58d"
         }
       ]
     },
     {
       "id": "claim_482dd2829c1a4fc5a097ce30bc9779f9",
-      "statement": "Tasks declared in plugin manifests are executed by the Automations system, with scheduling delegated to plugins and no central scheduler in Total Recall core.",
+      "statement": "Plugins declare tasks with schedules in their manifests; Total Recall handles task orchestration while delegating scheduling to plugins, with no central scheduler in core. Tasks run in per-node, selected-node, or mesh-wide placements.",
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:a4fbd83d9bedd7930b6d1d0709da11ccb0cec4f7acf716fedf39b18742f333b3"
+          "version": "repo-file-v1:sha256:66c2bea6a194d1457afa46b85e75a715f63f9638bd87512b44dcc608534f64d7"
         },
         {
-          "resource": "repo://adapters.mjs",
-          "version": "repo-file-v1:sha256:9c124051c5b2ac9a6e05d47547d94ce1a4b438bdf4dffc263eef924fde2c26a6"
+          "resource": "repo://adapters.mjs#L40-L82",
+          "version": "repo-lines-v1:sha256:4fa00ef11876a83d854512f96467e7fbe77456776fc142b7f9a7aa5958a2ec77:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOTgzNTQ5OWU1YmE5MWY4NzI2N2M5NTJiNzhlYWVkZDZjNDY2Zjk1YjY4ODFiMDdiNDZjY2FlYzBjZGYxNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNTc2YjdhZjA1OTE0YjAxYTZhOGUwOTA5Y2Y0MzAwOWE2ZjBlNzAyYjE4NTE0YTk1YzY1NTc5ZWM5MjhlM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwYThmMjEzNTNlM2MzZmZkN2RkOWQyYjBjNTdjNDhjMjJmZGM4MzliMzMxMzNkYTMwMjg0NTVmYTRhMzA3NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMGU3MmZkMGQwZjU3YzQ1MmM4NzU0ZWRkNjg3NDMxNmVmMDM1ZDdiM2IzMzk5MjAzZjdmNTg4NzIwNjg0MzgifQ"
         }
       ]
     },
     {
       "id": "claim_42adf393ca1e4e4393d435698b47dd77",
-      "statement": "Automations tracks the state and outcomes of tasks, including enabled/disabled status, last run times, and exit codes.",
+      "statement": "Automations tracks the complete lifecycle of tasks including declared, running, loaded, completed, failed, and cancelled states, with last run timestamps, outcomes, and enabled/disabled status.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:a4fbd83d9bedd7930b6d1d0709da11ccb0cec4f7acf716fedf39b18742f333b3"
+          "resource": "repo://adapters.mjs#L120-L150",
+          "version": "repo-lines-v1:sha256:bfe5090357d1352b62fee9fc7e7d650a82a1d2074ea7f818a0812fe0d7c7f136:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4M2U4MmFlOTQ3Nzg3OGNlMDc2YmU5YzI2Mzc1ODlhYzcxOGM0YWI0ZjM1MjcxYTE2OTdiMDE1MTY2MDdkYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZmI4NWQwNzY1MmUwOWYxYjY0ZjM2YTg0NmJkNDEzNTc1ZTQ1ZmUzYTFjZTQ4NzU1YjBiMTVkNTY0Y2U1YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmZTFkOGU1NjRhMmE5MjU5MWQ5OTQ2OTJlZDI5MzFmZTc3NTdmMmU1YjgyNjRlMzIxYjNlYzFlMjUxMTc1NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MWZlNjU2ZjhlY2Y5NTBmY2FkMzM1MDQ5ZWYyODFkNWIyYzE5NDlhNmI1NTljMGQ2ODhiMjFjMjE5NDM4YmEifQ"
         },
         {
-          "resource": "repo://adapters.mjs#L40-L82",
-          "version": "repo-lines-v1:sha256:1a85b59565ebeb420854283335141c62a859cc00aba108f65de0d34dc412d71b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MzZjODI0ODNiODg2MDkyNTc5MzFiYzM5OGFhODc4ZjEwM2JmOWVjOTYzZGU2Zjc0OTJlMWEzZDlkMWVjYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZThkNzY5YzRjMDQ3MjBjYWMyNjg1MDAwNzY2YjNjYTY5ZGUwMTM3NDRlMDgxZGJmNjNmMTU3MmRkNzI0YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2Mzk0ZGRiNDUzMGU2MGFjMmFkMjUzM2MyZThlYzA0MmI3ODY2MzlkNjhkNjYzZmZjOWU2OWVkNjU4ZDM4MzkifQ"
+          "resource": "repo://adapters.mjs#L20-L48",
+          "version": "repo-lines-v1:sha256:50f0768915ee5c4f9801d54243ddf4a577b12151be8da58711fce17ef1529e15:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwOWUxZGEzMTVhYmEzMzVmZTg3OGI3YmY3MzBjMzc0ODY3YTc0MGM2NDBhZmMyNzE1MWZlNTAwNmUzOTRjYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MzZjODI0ODNiODg2MDkyNTc5MzFiYzM5OGFhODc4ZjEwM2JmOWVjOTYzZGU2Zjc0OTJlMWEzZDlkMWVjYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ZjgxMTBjNmU0ZjgwMmRjNDQ3NWQ3ZDU2YTZlYjlkZTY3OTI4MWM3YzkzNTZhM2EwNTZjMmFjNGZiODhlZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3Nzk4NDgwOWU5ZWFjZDUzZDg5NWZjNWQ1YTNiYTU5NmE1NzJhZDRkNWMzZDllZjkxYmIzOGM1YWE0NmI0OGUifQ"
         }
       ]
     }

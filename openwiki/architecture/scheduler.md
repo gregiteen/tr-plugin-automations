@@ -3,6 +3,9 @@ type: component
 title: Scheduler Architecture
 description: Manages scheduled plugin tasks with cron-based execution and distributed node coordination.
 tags: [scheduling, plugins, tasks, cron]
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-07T21:36:49.071Z
 ---
 
 # Scheduler Architecture
