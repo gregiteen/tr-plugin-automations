@@ -109,6 +109,8 @@ Original source: `docs/projects/archived/USER_AUTOMATIONS_CARD/` (all five histo
 
 Batch verification: `npx vitest run` passed 76 tests in six files on 2026-11-09. The core manifest validator returned `valid: true`, with no errors or warnings. The real dream handler returned exit 1 because installed core lacks `--all-brains`. It ran no dream cycle. This is the required compatibility failure. Fleet execution awaits the separate core change and plugin installation. The wider ALL_AUTOMATIONS project remains in progress.
 
+- [ ] DREAM-TIME: `dream --all-brains` for every brain on a node must finish inside the host's 10-minute plugin limit, or run detached and record each brain's outcome (found 2026-11-09 when the installer rejected `timeout_ms: 1860000`).
+
 ## Action Log
 | Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
 |---|---|---|---|---|
@@ -145,3 +147,4 @@ Batch verification: `npx vitest run` passed 76 tests in six files on 2026-11-09.
 | 2026-11-09T19:37:00Z | Codex | Add a failed-brain exit-code assertion. Add an archive index and fix the active baseline link. Update tracker task states. | Final verification pending after this source change. | CLI spec; project docs |
 | 2026-11-09T19:37:12Z | Codex | Run the core manifest validator and final npx vitest run. Recheck git-sentinel audit and active namespace matches. | Manifest valid with zero errors and warnings. All 76 tests pass in six files. No conflicts, staged changes or new commit. Old namespace matches only Action Log history outside archives. Test fixtures cleaned by the suite. | Validator, Vitest and git-sentinel output |
 | 2026-11-09T19:37:45Z | Codex | Save verified results with Total Recall. Close the scoped tracker tasks and reconcile this Action Log. | Checkout batch complete. No install, deployment, commit or push. Installed core compatibility limit remains explicit. | Project memory fact; batch verification above |
+- `2026-11-09T20:50Z` — Claude Code (Opus 5.5), Mac mini. Merged the rename and dream branch (meta-harness/route-mw9nl7k5-1-codex). The installer rejected `dream` `timeout_ms: 1860000` (limit 600000). Set 600000; added a spec that validates plugin.json with core's `validateCardContract`; opened DREAM-TIME. 77/77.

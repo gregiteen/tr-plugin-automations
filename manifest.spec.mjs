@@ -23,7 +23,13 @@ it('schedules one dream task per node and keeps decay within dream', () => {
   expect(taskRunsOnNode(task, {}, { hostname: 'another-node' })).toBe(true);
   expect(cronMatches(parseCron(task.schedule), new Date(2026, 10, 9, 3, 40))).toBe(true);
   expect(cronMatches(parseCron(task.schedule), new Date(2026, 10, 9, 3, 41))).toBe(false);
-  expect(taskTimeoutMs(task, manifest)).toBe(1860000);
+  expect(taskTimeoutMs(task, manifest)).toBe(600000); // the host caps plugin commands at 10 minutes
   expect(manifest.cli.subcommands.find(command => command.name === 'dream')).toMatchObject({ effect: 'write', output: 'json' });
   expect(manifest.runtime).toEqual({ modules: { scheduler: 'scheduler.mjs' }, daemon: ['scheduler'] });
+});
+
+it('passes the installer validation from Total Recall core', async () => {
+  const { validateCardContract } = await import('total-recall-brain/src/core/plugin-contracts/card.mjs').catch(() => import(new URL('./node_modules/total-recall-brain/src/core/plugin-contracts/card.mjs', import.meta.url).href));
+  const result = validateCardContract(manifest);
+  expect(result.errors ?? result).toEqual([]);
 });
