@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runId": "47f04434-c95d-46fa-8ae0-e1f0de4ec9a2",
   "mode": "update",
-  "phase": "planning",
+  "phase": "generating",
   "startedAt": "2026-11-07T21:36:49.071Z",
   "language": "en",
   "languageChanged": false,
@@ -10,8 +10,8 @@
   "initialPages": [
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:83b9b6b92e5a3ab56134ad12d85e757cfde5ae382e530d5580cf2aecebfa6d29",
-  "targetGitHead": "3ea9d67b1fce248da3a8a55869a888db78725d40",
+  "sourceFingerprint": "sha256:d7d24338b4b58204ac7edc5c26d7c5038ac0daf0a91761b099386f2643202578",
+  "targetGitHead": "08db83d8eda253c9fb3771470066c62407274fd0",
   "actor": {
     "producerActor": "openwiki/0.7.3",
     "metadataModel": "deepseek/deepseek-chat"
@@ -37,5 +37,70 @@
         }
       }
     ]
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "30e6572a-8877-4828-9578-e005b5b2a4b4",
+        "path": "/openwiki/architecture/automations.md",
+        "title": "Automations Architecture",
+        "purpose": "Document the core architecture, components, and workflows of the Automations plugin.",
+        "seedPaths": [
+          "README.md",
+          "adapters.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/scheduler.md",
+          "/openwiki/workflows/dream.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "0328ca63-91e5-43a2-8a8b-7b57afbf3041",
+        "path": "/openwiki/architecture/scheduler.md",
+        "title": "Scheduler Architecture",
+        "purpose": "Describe the scheduling mechanism, task execution, and failure handling in the Automations plugin.",
+        "seedPaths": [
+          "README.md",
+          "scheduler.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/automations.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "ddecb045-2a19-49bc-892d-bcfda4dad6d8",
+        "path": "/openwiki/workflows/dream.md",
+        "title": "Dream Workflow",
+        "purpose": "Explain the Dream task, its purpose, execution, and integration with the broader Automations system.",
+        "seedPaths": [
+          "README.md"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/automations.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "f79be539-899d-4054-80bc-2f1b5de080a0",
+        "path": "/openwiki/quickstart.md",
+        "title": "Quickstart",
+        "purpose": "Provide a starting point and navigation map for understanding and using the Automations plugin.",
+        "seedPaths": [
+          "README.md"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/automations.md",
+          "/openwiki/architecture/scheduler.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      }
+    ],
+    "deletePages": []
   }
 }
