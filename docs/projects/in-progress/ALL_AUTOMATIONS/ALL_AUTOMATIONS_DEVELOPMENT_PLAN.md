@@ -56,6 +56,13 @@ Actual dashboard Google login rejects localhost callback with redirect_uri_misma
 Card-only/secrets/scaffold selection requires manifest loading independent of manifest-check selection. Retain useful check battery, repair prerequisite loading and fail invalid/missing manifest. Verify nonzero actual checks and rejection of missing/invalid manifests; no0/0/0 success. Owner script and shipped scaffold must agree.
 
 ## Observed verification repair A-013
+
+PW-27. Retire the card entry, promote the owner panel, add native design and SSSS documents, and validate real CLI projections and the authenticated bridge before linking the local candidate.
+
+PW-27 preview follow-up. Replace the Copy inventory action with an inline, reversible JSON disclosure. Update the owner DOM test to assert selection, exact inventory data, escaped source text, and focus on close. Verify that an unsuccessful refresh clears the disclosure and run the owner suite on the Mac mini.
+
+PW-27 reuse follow-up. Declare the installed Mesh node command and the automation responsibility in the owner manifest. Remove the invalid Auth brick declaration, retain the Auth session contract and validate reuse and the Home with the pinned Creator recorder.
+
 Reproduce the focused PluginsPage failures, update tests to exercise current context-menu Run CLI and Plugin Catalog install/filter behavior, assert drawer/command selection causes no /run request, then run the focused suite and retain its actual log/exit. Do not restore removed product wrappers solely to satisfy stale tests.
 
 ## A-015 steps
@@ -83,3 +90,9 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 3. Reconcile each stored handled slot with exact-slot outcome events. Preserve the newest real outcome independently.
 4. Replace the peer credential mismatch with mesh-owned read transport and explicit partial metadata fallback. Use fixture specs for auth, failure, bounds and node isolation.
 5. Run `npm test`. Review the diff with `total-recall git`. Close only proven checkout tasks. Keep remote repair, Hermes placement and fleet execution proof open. The harness owns commits and pushes.
+
+## A-017 Receipt verification
+
+1. Confirm the installed CLI drops the existing failure output and capture the isolated suite baseline.
+2. Add an opt-in local terminal receipt to `show`. Reuse the existing event reader and reject other commands, remote use and nonterminal input. Verify dated selection and credential filtering.
+3. Run the owner suite on the Mac mini. Read the existing OpenWiki failure through the candidate's native CLI handler and record its outcome in the tracker.

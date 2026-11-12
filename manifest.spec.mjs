@@ -11,7 +11,9 @@ it('declares the Automations identity and keeps the owned-command gate', () => {
   expect(read('./package-lock.json').name).toBe('tr-plugin-automations');
   expect(read('./package-lock.json').packages[''].name).toBe('tr-plugin-automations');
   expect(manifest.gate.owned_commands).toEqual([{ pattern: '(crontab\\s+-l\\b|launchctl\\s+list\\b)', use: 'total-recall automations list --json' }]);
-  expect(manifest.ui.elements.map(element => element.tag)).toEqual(['tr-automations', 'tr-automations-card']);
+  expect(manifest.ui.elements.map(element => element.tag)).toEqual(['tr-automations']);
+  expect(manifest.ui.home).toBe('automations');
+  expect(manifest.card_face).toBeUndefined();
   expect(HELP).toContain('Usage: total-recall automations');
 });
 it('schedules one dream task per node and keeps decay within dream', () => {
@@ -29,7 +31,6 @@ it('schedules one dream task per node and keeps decay within dream', () => {
 });
 
 it('passes the installer validation from Total Recall core', async () => {
-  const { validateCardContract } = await import('total-recall-brain/src/core/plugin-contracts/card.mjs').catch(() => import(new URL('./node_modules/total-recall-brain/src/core/plugin-contracts/card.mjs', import.meta.url).href));
-  const result = validateCardContract(manifest);
-  expect(result.errors ?? result).toEqual([]);
+  const { validatePluginManifest } = await import('total-recall-brain/src/core/plugin-loader.mjs');
+  expect(validatePluginManifest(manifest)).toMatchObject({ valid: true, errors: [] });
 });

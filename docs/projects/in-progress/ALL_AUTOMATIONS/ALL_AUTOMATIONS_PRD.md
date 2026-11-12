@@ -46,6 +46,11 @@ Plugin page acceptance must exercise current owner-card isolation, explicit cont
 
 ## R10 — CLI, owner controls and execution evidence (A-014–A-016)
 
+PW-27 requires an Auth-backed native Home, bespoke root DESIGN.md, and hand-authored blocks for all four operations and safe response fields. Show local inventory immediately and offer an explicit read across the mesh. Keep source-owned cancellation confirmed and preserve accurate unavailable states.
+
+- The native Home lets the operator open or hide the current inventory JSON. Opening selects the complete read-only snapshot and explains how to copy the selection. A refresh clears the previous snapshot.
+- The owner manifest records shared Mesh node discovery and requires Auth for dashboard session verification.
+
 - The installed CLI distinguishes a visible declaration, runner availability, the latest source-owned execution, and unsupported or incomplete coverage. Read each configured source and peer through its own contract.
 - An eligible local cancellation records the exact outcome from the task owner. Pending cancellation and interruption of a running task are separate promises. Confirm the owner semantics before exposing either action beyond its verified scope.
 - The portable capability runs with explicit adapters in a fresh application. Daily catalog freshness (Launch Plan R11.4) requires an actual daemon run and refreshed artifact. The card and its visual acceptance depend on proven CLI results.
@@ -72,3 +77,7 @@ Declare `Dream every brain on this node` at `40 3 * * *`, with command `dream --
 Every installed plugin task runs on its declared placement on every enrolled node, and each run records an outcome; selected-node tasks without a node are reported as unplaced, never silently idle; peer inventory works over its normal path.
 ## TASK-COVERAGE-01 — task coverage
 Report selected-node tasks without a selected node as unplaced. Preserve invalid and disabled states. Keep missing peer placement evidence unknown. Report the latest real outcome and the outcome for the latest handled slot separately. An initialization marker or unmatched slot never proves execution. Read cloud and MacBook state through read-only `total-recall mesh exec`. Record failures and stale outcomes. Repair the peer inventory credential mismatch in this plugin. Preserve auth boundaries and partial metadata coverage. Add fixture specs for each behavior and pass `npm test`. Make no remote changes, commit or push. Fleet-wide execution proof remains open.
+
+## A-017 Local failed-run receipt
+
+Show the retained diagnostic, timeout and duration for one failed plugin task when the operator explicitly requests its receipt in a local terminal. Preserve the usual inventory and peer output. Omit diagnostic lines that carry credential labels or key material. A legacy receipt with no diagnostic must remain distinguishable from a successful run.

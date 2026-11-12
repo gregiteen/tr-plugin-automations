@@ -9,6 +9,10 @@
 ---
 
 ## Derivation and ownership
+
+PW-27 promotes the existing inventory workspace into the native Home and requires the host command bridge. The selected source still owns cancellation. Scope, schedule, outcome and controls are independently indexed by semantic SSSS blocks. The browser layout inherits DESIGN.md tokens and does not contact peers without the explicit mesh read.
+Derived from completed audit A-001–A-010 and PRD R1–R8. Implementation belongs in `tr-plugin-user-automations`; Total Recall supplies generic plugin loading, auth, mesh, task and telemetry contracts. Composable CLI retains command definitions/execution. Source owners retain scheduling and mutations. SSSS_SKILL_PROPAGATION owns shared skill readiness and registry repair.
+
 Derived from completed audit A-001–A-010 and PRD R1–R8. Implementation belongs in this plugin; Total Recall supplies generic plugin loading, auth, mesh, task and telemetry contracts. Composable CLI retains command definitions/execution. Source owners retain scheduling and mutations. SSSS_SKILL_PROPAGATION owns shared skill readiness and registry repair.
 
 ## Inventory architecture
@@ -71,6 +75,12 @@ Retain owner-card isolation and generic explicit context-menu/drawer command acc
 
 ## Execution and standalone boundary (A-014–A-016)
 
+Inventory adapts source records. The daemon owns scheduling and due-slot receipts, Meta Harness owns dispatch, and the task owner owns cancellation and resulting state. Preserve existing authorization on remote reads. The installed CLI binds those dependencies. The portable collector takes explicit adapters and exports normalized records. A reusable trigger binding must reuse the current daemon and dispatch contracts, and surface their receipts through inventory.
+
+PW-27 inventory JSON uses a disclosure in the owner Home's shadow DOM. Serialize the current bridge response into an escaped read-only textarea and focus and select it on explicit activation. Closing returns focus to the disclosure button. Manual copy runs through the browser's normal selection controls and requires no clipboard capability in the iframe.
+
+The manifest names `total-recall mesh nodes` for the Mesh node inventory the collector imports. Dashboard access uses the bundled Auth session contract. The standalone source collector takes explicit adapters and has no vendored Auth dependency.
+
 Inventory adapts source records. The daemon owns scheduling and due-slot receipts, Metaharness owns dispatch, and the task owner owns cancellation and resulting state. Preserve existing authorization on remote reads. The installed CLI binds those dependencies. The portable collector takes explicit adapters and exports normalized records. A reusable trigger binding must reuse the current daemon and dispatch contracts, and surface their receipts through inventory.
 
 ## A-015 — scheduler runtime module
@@ -97,3 +107,7 @@ Verify the scheduler service on cloud and MacBook; report unplaced selected-node
 Read `task_nodes` through plugin-store and discovered plugin identities. Add `selected_node` and `placement_state` to task records. An absent canonical selection is unplaced. Missing peer metadata is unknown. Keep enablement separate from placement.
 Keep `last_handled_slot` as the stored marker. Include the observed slot in `last_run`. Add `last_handled_outcome` from an event with that exact slot. Report unknown when no matching event exists or the event has no boolean outcome. Do not repair canonical records during a read.
 Request full peer inventory through mesh's `execMeshCommand` with the fixed command `total-recall automations list --local --json`. Bound execution to fifteen seconds and parse versioned output. Do not interpolate a task or node into shell text. If execution fails or is unavailable, request `/api/mesh/plugins/installed` with mesh auth. Report that result as partial. Do not send a mesh-sync token to the PAT-protected plugin-run route. Do not weaken host auth or add another remote runner.
+
+## A-017 Receipt boundary
+
+Reuse the existing SSSS event reader and automation ID. Bind the receipt lookup to the requested ID and require local terminal input in the existing read-only `show` operation. Keep receipt data out of default inventory, peer collection and browser commands. Resolve the most recent dated event across both existing brain scopes.
