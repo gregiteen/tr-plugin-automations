@@ -12,8 +12,8 @@
     "/openwiki/architecture/scheduler.md",
     "/openwiki/quickstart.md"
   ],
-  "sourceFingerprint": "sha256:44b4b55320156b7f66198b52a9367f7b8d6830e61bcf17ff0f481194b6557cff",
-  "targetGitHead": "8ce47e7d379f296350aa435ceedfeba1c4b29da2",
+  "sourceFingerprint": "sha256:445cb8d5f2570aeab2d136aa4c1267c4b92da495ead29aef5985a37c7c4ffc83",
+  "targetGitHead": "e77c9fb80a258fadd5c1438ee7c147951def903a",
   "actor": {
     "producerActor": "openwiki/0.7.3",
     "metadataModel": "deepseek/deepseek-chat"
@@ -59,84 +59,107 @@
   "plan": {
     "pages": [
       {
-        "id": "5c24eb22-3753-4a38-bad2-21ec2b713306",
-        "path": "/openwiki/architecture/agent-runtime.md",
-        "title": "Agent Runtime",
-        "purpose": "Document the core runtime environment for agents, including initialization, execution, and lifecycle management.",
+        "id": "6b5fbb1d-c332-4afd-bdc0-645151014ac9",
+        "path": "/openwiki/architecture/automations.md",
+        "title": "Automations System",
+        "purpose": "Document the automations system, including its purpose, hierarchy, interaction model, and verification.",
         "seedPaths": [
+          "DESIGN.md",
           "adapters.mjs",
-          "capability.spec.mjs",
-          "capability/"
+          "ui/automations.js"
         ],
         "relatedPages": [
           "/openwiki/architecture/scheduler.md",
-          "/openwiki/concepts/capabilities.md"
+          "/openwiki/concepts/source-collection.md",
+          "/openwiki/workflows/automation-management.md"
         ],
         "instructions": [],
-        "status": "pending"
+        "status": "complete",
+        "completedBy": "openwiki/0.7.3"
       },
       {
-        "id": "315703a2-718c-4af4-acb9-0362add29b3f",
+        "id": "6ff9250c-587b-44bf-a93e-15d460b94e95",
         "path": "/openwiki/architecture/scheduler.md",
-        "title": "Scheduler",
-        "purpose": "Describe the scheduling system for agent tasks, including task queuing, prioritization, and execution flow.",
+        "title": "Scheduler System",
+        "purpose": "Describe the scheduler module, its integration with the daemon, and task execution flow.",
         "seedPaths": [
+          "cron.mjs",
           "scheduler.mjs",
           "scheduler.spec.mjs"
         ],
         "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/architecture/automations.md",
           "/openwiki/workflows/task-execution.md"
         ],
         "instructions": [],
-        "status": "pending"
+        "status": "complete",
+        "completedBy": "openwiki/0.7.3"
       },
       {
-        "id": "a959cbf9-7de7-41d8-89dd-de6f78592df5",
-        "path": "/openwiki/concepts/capabilities.md",
-        "title": "Capabilities",
-        "purpose": "Explain the concept of agent capabilities, their registration, and how they are utilized during runtime.",
+        "id": "06307764-4da2-4a30-a550-a6fa1945b81e",
+        "path": "/openwiki/concepts/source-collection.md",
+        "title": "Source Collection",
+        "purpose": "Explain the source collection capability, including adapters and their integration.",
         "seedPaths": [
-          "capability.spec.mjs",
-          "capability/"
+          "BRICK.md",
+          "capability/",
+          "inventory.mjs"
         ],
         "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md",
-          "/openwiki/workflows/task-execution.md"
+          "/openwiki/architecture/automations.md",
+          "/openwiki/workflows/automation-management.md"
+        ],
+        "instructions": [],
+        "status": "skipped"
+      },
+      {
+        "id": "b9dabb4d-4bcb-4c60-b31e-6441ae792d83",
+        "path": "/openwiki/workflows/automation-management.md",
+        "title": "Automation Management",
+        "purpose": "Outline workflows for managing automations, including listing, status checks, and cancellation.",
+        "seedPaths": [
+          "README.md",
+          "cli.mjs",
+          "cli.spec.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/automations.md",
+          "/openwiki/concepts/source-collection.md"
         ],
         "instructions": [],
         "status": "pending"
       },
       {
-        "id": "0a299138-379e-4485-8736-79b596d59bd7",
+        "id": "d3d487ba-e9b5-4050-bd39-da6c7e817189",
         "path": "/openwiki/workflows/task-execution.md",
         "title": "Task Execution",
-        "purpose": "Outline the end-to-end workflow for task execution, from scheduling to completion, including error handling.",
+        "purpose": "Detail the task execution flow, including timeouts, failure handling, and scheduling.",
         "seedPaths": [
-          "scheduler.mjs",
-          "task-coverage.spec.mjs"
+          "cron.mjs",
+          "plugin.json",
+          "scheduler.mjs"
         ],
         "relatedPages": [
-          "/openwiki/architecture/scheduler.md",
-          "/openwiki/concepts/capabilities.md"
+          "/openwiki/architecture/automations.md",
+          "/openwiki/architecture/scheduler.md"
         ],
         "instructions": [],
         "status": "pending"
       },
       {
-        "id": "068b11c2-dc7e-4b19-8c06-b8069fee50a0",
+        "id": "4e69d612-df96-460a-a6d0-8561541182c7",
         "path": "/openwiki/quickstart.md",
         "title": "Quickstart",
-        "purpose": "Guide to navigate the OpenWiki structure and understand the repository's major systems and workflows.",
+        "purpose": "Guide to navigate the wiki and understand the repository's major systems and workflows.",
         "seedPaths": [
-          "AGENTS.md",
           "BRICK.md",
+          "DESIGN.md",
           "README.md"
         ],
         "relatedPages": [
-          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/architecture/automations.md",
           "/openwiki/architecture/scheduler.md",
-          "/openwiki/concepts/capabilities.md"
+          "/openwiki/concepts/source-collection.md"
         ],
         "instructions": [],
         "status": "pending"

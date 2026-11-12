@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/architecture/automations.md": {
-      "gitHead": "71390787f902a9a59deccc0f83d9910c3a88bf2f",
-      "sourceFingerprint": "sha256:3c76f9c562299f24496116ec4d76c830754bb00449a7e569590b08927327e33e",
-      "pageVersion": "sha256:dd01e8d2a554f4fb9463f1aede21563a57c00fc1210e8ea5138b48162525cc30",
+      "gitHead": "e77c9fb80a258fadd5c1438ee7c147951def903a",
+      "sourceFingerprint": "sha256:445cb8d5f2570aeab2d136aa4c1267c4b92da495ead29aef5985a37c7c4ffc83",
+      "pageVersion": "sha256:955d30665db9ae981c776408ff0c235bed57fcc94f79bce02728814bdfaec6aa",
       "completedBy": "openwiki/0.7.3",
-      "completedRunId": "ab407bda-af09-47b1-9dba-43fb3f378195"
+      "completedRunId": "54ff5e1f-dc7f-43f3-9764-4e521e4c32fb"
     },
     "/openwiki/architecture/scheduler.md": {
-      "gitHead": "71390787f902a9a59deccc0f83d9910c3a88bf2f",
-      "sourceFingerprint": "sha256:3c76f9c562299f24496116ec4d76c830754bb00449a7e569590b08927327e33e",
-      "pageVersion": "sha256:b76f4355361dbe58a95434cb4006843cdfca21540c18696307251e54f1ff5ca9",
+      "pageVersion": "sha256:a2cced225d9aca8f9d730367af6fa097b378597bbd0d2cd3e640ee20c978fd67",
       "completedBy": "openwiki/0.7.3",
-      "completedRunId": "ab407bda-af09-47b1-9dba-43fb3f378195"
+      "completedRunId": "54ff5e1f-dc7f-43f3-9764-4e521e4c32fb",
+      "gitHead": "e77c9fb80a258fadd5c1438ee7c147951def903a",
+      "sourceFingerprint": "sha256:445cb8d5f2570aeab2d136aa4c1267c4b92da495ead29aef5985a37c7c4ffc83"
     },
     "/openwiki/quickstart.md": {
       "gitHead": "71390787f902a9a59deccc0f83d9910c3a88bf2f",

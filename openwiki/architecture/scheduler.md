@@ -9,6 +9,9 @@ sources:
   - id: openwiki-source-d3bff4eaa74e1ea06d63c282
     resource: repo://scheduler.spec.mjs
 generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-12T21:01:57.241Z
 ---
 
 # Scheduler Architecture

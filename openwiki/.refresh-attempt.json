@@ -1,12 +1,12 @@
 {
-  "startedAt": "2026-11-12T21:01:55.818Z",
-  "completedAt": "2026-11-12T21:02:10.928Z",
-  "sourceCommit": "8ce47e7d379f296350aa435ceedfeba1c4b29da2",
+  "startedAt": "2026-11-12T21:47:00.591Z",
+  "completedAt": "2026-11-12T21:52:01.816Z",
+  "sourceCommit": "e77c9fb80a258fadd5c1438ee7c147951def903a",
   "action": "partial",
   "mode": "update",
   "exitCode": 1,
-  "signal": null,
+  "signal": "SIGTERM",
   "error": "",
   "stdout": "",
-  "stderr": "Provider returned error | metadata: {\"raw\":\"deepseek/deepseek-chat is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"StreamLake\",\"is_byok\":false,\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\",\"previous_errors\":[{\"code\":429,\"message\":\"Provider returned error\",\"provider_name\":\"DeepInfra\",\"raw\":\"deepseek/deepseek-chat is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}]}\n\nError Diagnostics\nopenRouterDebug: {\n  \"request\": {\n    \"bodyBytes\": 12911,\n    \"messageChars\": 6879,\n    \"messageCount\": 4,\n    \"method\": \"POST\",\n    \"model\": \"deepseek/deepseek-chat\",\n    \"stream\": false,\n    \"toolCount\": 5,\n    \"toolNames\": [\n      \"submit_plan\",\n      \"ls\",\n      \"read_file\",\n      \"glob\",\n      \"grep\"\n    ],\n    \"url\": \"https://openrouter.ai/api/v1/chat/completions\"\n  },\n  \"response\": {\n    \"bodyPreview\": \"{\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"deepseek/deepseek-chat is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"StreamLake\\\",\\\"is_byok\\\":false,\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"previous_errors\\\":[{\\\"code\\\":429,\\\"message\\\":\\\"Provider returned error\\\",\\\"provider_name\\\":\\\"DeepInfra\\\",\\\"raw\\\":\\\"deepseek/deepseek-chat is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\"}]}},\\\"user_id\\\":\\\"[REDACTED]\\\"}\",\n    \"headers\": {\n      \"cf-ray\": \"a59879d8faede757-DEN\",\n      \"content-type\": \"application/json\"\n    },\n    \"status\": 429,\n    \"statusText\": \"Too Many Requests\"\n  }\n}\n"
+  "stderr": ""
 }
