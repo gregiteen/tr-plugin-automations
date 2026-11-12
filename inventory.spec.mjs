@@ -18,6 +18,37 @@ it('retains failed source coverage without erasing successful records', async ()
   expect(value.coverage.find(item => item.source === 'workflows').status).toBe('unsupported');
 });
 
+it('shows only the requested failed receipt and prefers newer evidence across brains', async () => {
+  const receiptId = recordId('n', 'plugin-tasks', 'example:refresh');
+  const event = (command, timestamp, output_tail) => ({
+    timestamp,
+    content: JSON.stringify({ kind: 'plugin.task_run', plugin_id: 'example', command,
+      ok: false, exit_code: 1, timed_out: false, duration_ms: 500, output_tail }),
+  });
+  const options = {
+    node_id: 'n',
+    projectRoot: '/fixture',
+    brains: [{ brainDir: '/fixture/global' }, { brainDir: '/fixture/project' }],
+    modules: {
+      'plugin-store': { listInstalledPlugins: () => [{ id: 'example', tasks: [{ command: 'refresh' }, { command: 'watch' }] }] },
+      'ssss-operation-service': {
+        listVfsEvents: ({ vaultRoot }) => vaultRoot.includes('global')
+          ? [event('refresh', '2026-11-09T19:00:00Z', 'Generator failed\nAuthorization: fake'),
+            event('watch', '2026-11-09T19:01:00Z', 'Other failure')]
+          : [event('refresh', '2026-11-08T19:00:00Z', 'Old failure')],
+      },
+    },
+  };
+  const read = async ctx => (await sourceAdapters(ctx))['plugin-tasks']();
+  const [refresh, watch] = await read({ ...options, receiptId });
+  expect(refresh.last_run).toMatchObject({
+    at: '2026-11-09T19:00:00Z', state: 'failed', exit_code: 1,
+    receipt: { timed_out: false, duration_ms: 500, output_tail: 'Generator failed\n[credential diagnostic omitted]' },
+  });
+  expect(watch.last_run).not.toHaveProperty('receipt');
+  expect((await read(options))[0].last_run).not.toHaveProperty('receipt');
+});
+
 it('retains offline nodes with source coverage, ensures self and never invents peer jobs', async () => {
   const value = await meshAutomationInventory('/unused', { ...base, nodes: [{ hostname: 'offline', ip: '100.64.0.4', online: false }] });
   expect(value.nodes).toHaveLength(2); expect(value.complete).toBe(false);

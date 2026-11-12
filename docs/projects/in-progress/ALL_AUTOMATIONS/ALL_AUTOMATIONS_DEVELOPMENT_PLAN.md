@@ -65,3 +65,9 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 3. Core: add the generic daemon-service hook; delete `plugin-tasks.mjs`, `plugin-tasks.spec.mjs`, `plugin-cron.mjs` and their call sites; `plugin create` validates schedules with the manifest check.
 4. Add user-automations to the bundled defaults and sync the scaffold pin.
 5. Run both suites on the Mac mini, restart the daemon from the new source, verify a real scheduled run, a correct `last_run` and that the cleanup task gets its arguments.
+
+## A-017 Receipt verification
+
+1. Confirm the installed CLI drops the existing failure output and capture the isolated suite baseline.
+2. Add an opt-in local terminal receipt to `show`. Reuse the existing event reader and reject other commands, remote use and nonterminal input. Verify dated selection and credential filtering.
+3. Run the owner suite on the Mac mini. Read the existing OpenWiki failure through the candidate's native CLI handler and record its outcome in the tracker.

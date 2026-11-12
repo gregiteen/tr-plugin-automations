@@ -79,3 +79,7 @@ Inventory adapts source records. The daemon owns scheduling and due-slot receipt
 - Core gains one generic hook, `startPluginDaemonServices()` in `plugin-runtime.mjs`: the daemon imports every active plugin's declared `runtime.daemon` modules from the global brain and calls `start()`, keeping the returned stop function for shutdown. Core names no plugin.
 - The scheduler reaches core primitives (plugin discovery and records, runner, VFS events, logger, mesh identity) through `TR_PACKAGE_ROOT`, as `adapters.mjs` already does.
 - Manifest validation of `tasks` stays in core's generic schema check.
+
+## A-017 Receipt boundary
+
+Reuse the existing SSSS event reader and automation ID. Bind the receipt lookup to the requested ID and require local terminal input in the existing read-only `show` operation. Keep receipt data out of default inventory, peer collection and browser commands. Resolve the most recent dated event across both existing brain scopes.

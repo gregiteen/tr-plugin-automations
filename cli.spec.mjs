@@ -10,3 +10,10 @@ it('show requires exactly one record and status preserves partial coverage', asy
   await expect(run(['show', 'task-queue:00000000000000000000'], deps)).rejects.toThrow('not found');
   expect(await run(['status'], deps)).toMatchObject({ complete: false, nodes: [{ status: 'partial', counts: {} }] });
 });
+it('requires a local terminal for a failed plugin task receipt', async () => {
+  const id = 'plugin-tasks:00000000000000000000';
+  expect(() => parseArgs(['list', '--local', '--receipt'])).toThrow('requires show');
+  expect(() => parseArgs(['show', id, '--receipt'])).toThrow('requires show');
+  expect(parseArgs(['show', id, '--local', '--receipt'])).toMatchObject({ receipt: true });
+  await expect(run(['show', id, '--local', '--receipt'])).rejects.toThrow('requires a local terminal');
+});

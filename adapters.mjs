@@ -13,6 +13,19 @@ export const coreModule = (root, name) => import(pathToFileURL(path.join(root, '
 const digest = text => crypto.createHash('sha256').update(text).digest('hex').slice(0, 20);
 export const recordId = (node, source, key) => `${source}:${digest(`${node}\0${key}`)}`;
 const text = (value, max = 240) => typeof value === 'string' ? value.slice(0, max) : '';
+const receiptTime = event => Date.parse(event.at || event.slot) || 0;
+const credentialLine = /\b(?:authorization|bearer|password|token|credential|secret|api[-_ ]?key)\b|(?:_KEY|_TOKEN|_SECRET|_PASSWORD)\b|\b(?:sk[-_]|gh[pousr]_|github_pat_|eyJ)[a-z0-9_-]{12,}/i;
+
+function failureReceipt(event) {
+  const output = text(event.output_tail, 2000).split('\n')
+    .map(line => credentialLine.test(line) ? '[credential diagnostic omitted]' : line)
+    .join('\n');
+  return {
+    timed_out: Boolean(event.timed_out),
+    duration_ms: Number.isFinite(event.duration_ms) ? event.duration_ms : null,
+    output_tail: output || null,
+  };
+}
 const canCancelPending = async (tasks, queueDir) =>
   tasks.TASK_CANCELLATION_SUPPORTS_EXPECTED_STATUS === true
   && typeof tasks.supportsPendingTaskCancellation === 'function'
@@ -118,9 +131,12 @@ export async function sourceAdapters(ctx) {
         let payload = event?.payload || event?.content; if (typeof payload === 'string') { try { payload = JSON.parse(payload); } catch { continue; } }
         if (payload?.kind === 'plugin.task_run') payloads.push({ ...payload, at: event.timestamp || event.created_at || null });
       }
+      payloads.sort((a, b) => receiptTime(a) - receiptTime(b));
       for (const record of records) {
         const last = payloads.filter(event => event.plugin_id === record.plugin_id && event.command === record.command).at(-1);
-        if (last) record.last_run = { at: last.at || last.slot, state: last.ok ? 'success' : 'failed', exit_code: last.exit_code ?? null };
+        if (!last) continue;
+        record.last_run = { at: last.at || last.slot, state: last.ok ? 'success' : 'failed', exit_code: last.exit_code ?? null };
+        if (!last.ok && ctx.receiptId === record.id) record.last_run.receipt = failureReceipt(last);
       }
       return records;
     },

@@ -43,7 +43,9 @@
         "timeout_ms": 25000,
         "effect": "read",
         "output": "json",
-        "args": []
+        "args": [
+          { "name": "receipt", "flag": "--receipt", "type": "boolean", "label": "Local terminal failure receipt" }
+        ]
       },
       {
         "name": "cancel",

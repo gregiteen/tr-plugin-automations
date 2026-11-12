@@ -109,3 +109,7 @@ Verified on the Mac mini from the daemon's own records:
 - Consequence: the Mac mini disk filled again on 2026-11-09 and Time Machine failed, because the daily disk cleanup never ran.
 
 Required outcome: this plugin owns scheduling and running of manifest tasks (argv split, declared timeouts, records in the global brain where the inventory reads them, failure output in the log and the operator alert), and core keeps no scheduler. The core daemon handover must be zero downtime.
+
+## A-017 Scheduled failure receipt readback
+
+The Nov 9 noon OpenWiki task exited 1 on the Mac mini. The wiki checkpoint remained in planning, and the daemon warning kept only three unrelated skipped rows. `scheduler.mjs` stores a bounded `output_tail`, timeout and duration in the existing `plugin.task_run` event. `adapters.mjs` reads that event and retains only the time, state and exit code. The installed `show --local` confirmed the missing detail. Owner baseline `5ea5397` passed 51 tests in five files. [Node.js child process output and close behavior](https://nodejs.org/api/child_process.html)

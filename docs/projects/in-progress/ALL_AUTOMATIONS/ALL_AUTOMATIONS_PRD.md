@@ -58,3 +58,7 @@ Plugin page acceptance must exercise current owner-card isolation, explicit cont
 - **FR-A15-4:** scheduling runs against the global brain (home), so run records and `plugin.task_run` events land where `list` reads them.
 - **FR-A15-5:** a failed run logs the tail of its output and alerts the operator through operator-alerts, once per task per day.
 - **FR-A15-6:** existing behavior is kept: per-node and selected-node placement, repository activation gating, one-day catch-up, sequential runs, first sighting waits for the next slot.
+
+## A-017 Local failed-run receipt
+
+Show the retained diagnostic, timeout and duration for one failed plugin task when the operator explicitly requests its receipt in a local terminal. Preserve the usual inventory and peer output. Omit diagnostic lines that carry credential labels or key material. A legacy receipt with no diagnostic must remain distinguishable from a successful run.
