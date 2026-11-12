@@ -6,7 +6,10 @@ tags: [wiki, guide, navigation]
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-04T21:07:05.250Z" }
+generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-09T22:09:53.084Z
 ---
 
 # Quickstart

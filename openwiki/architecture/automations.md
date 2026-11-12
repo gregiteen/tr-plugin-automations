@@ -5,7 +5,13 @@ description: Overview of automation sources, triggers, states, and outcomes acro
 tags: [automation, scheduling, workflows, triggers, plugin-integration]
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-07T21:36:49.071Z
+    at: 2026-11-09T22:09:53.084Z
+sources:
+  - id: openwiki-source-1c790bd316e3cc571bf0425a
+    resource: repo://adapters.mjs
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
 ---
 
 # Automations Architecture
@@ -132,6 +138,8 @@ export async function boundedCommand(file, args, options = {}) {
 ```
 
 ## Related Pages
+<!-- openwiki: broken internal link [../architecture/cli.md] file "../architecture/cli.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - [CLI Architecture](../architecture/cli.md)
 - [Scheduler Architecture](../architecture/scheduler.md)
+<!-- openwiki: broken internal link [../workflows/inventory.md] file "../workflows/inventory.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - [Workflow Inventory](../workflows/inventory.md)
