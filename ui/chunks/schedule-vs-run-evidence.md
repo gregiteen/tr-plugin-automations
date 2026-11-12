@@ -1,6 +1,6 @@
 ---
 type: ui-chunk:chunk
-plugin: user-automations
+plugin: automations
 id: schedule-vs-run-evidence
 title: Verify that a scheduled automation actually ran
 description: Compare the declared schedule and last handled slot with the observed run time and exit state for an automation.

@@ -1,6 +1,6 @@
 ---
 type: ui-chunk:chunk
-plugin: user-automations
+plugin: automations
 id: pending-control
 title: Confirm pending task cancellation
 description: Review the local source-owned control, confirm the pending task target, and verify its final cancellation receipt.

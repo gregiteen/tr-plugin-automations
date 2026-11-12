@@ -1,6 +1,6 @@
 ---
 type: ui-chunk:chunk
-plugin: user-automations
+plugin: automations
 id: run-evidence
 title: Automation run evidence
 description: Inspect the source-owned automation record, schedule, last handled slot and actual outcome by stable ID.

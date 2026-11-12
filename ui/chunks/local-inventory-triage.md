@@ -1,6 +1,6 @@
 ---
 type: ui-chunk:chunk
-plugin: user-automations
+plugin: automations
 id: local-inventory-triage
 title: Triage missing automations in local inventory
 description: Inspect this machine's source coverage before treating an absent record as a missing automation.

@@ -1,6 +1,6 @@
 ---
 type: ui-chunk:chunk
-plugin: user-automations
+plugin: automations
 id: source-coverage
 title: Mesh automation source coverage
 description: Inspect node reachability, per-source coverage and observed state counts before relying on an inventory.

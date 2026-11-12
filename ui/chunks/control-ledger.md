@@ -1,6 +1,6 @@
 ---
 type: ui-chunk:chunk
-plugin: user-automations
+plugin: automations
 id: control-ledger
 title: Automation control ledger
 description: Browse observed automation records, filter by trigger and state, and distinguish declarations from an actual run.
