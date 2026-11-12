@@ -20,3 +20,7 @@
 ## Phase 2: Testing & Visual Inspection
 - [x] Verify unit tests pass in `tr-plugin-user-automations`.
 - [ ] Visual inspection on `http://localhost:3000/plugins`.
+
+## Focused operator blocks — 2026-11-08
+
+Author distinct blocks for schedule inventory, run evidence, source scope and safe pending control. Validate them through the installed owner and run the package's existing tests. Exercise safe installed workflows and record separate evidence for any unavailable provider path.

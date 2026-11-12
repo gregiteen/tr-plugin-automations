@@ -22,9 +22,10 @@
     "adapters.mjs",
     "capability/",
     "BRICK.md",
-    "ui/card.js",
+    "DESIGN.md",
+    "ui/home.js",
     "ui/automations.js",
-    "ui/DESIGN.md"
+    "ui/chunks/"
   ],
   "publishConfig": {
     "access": "public"

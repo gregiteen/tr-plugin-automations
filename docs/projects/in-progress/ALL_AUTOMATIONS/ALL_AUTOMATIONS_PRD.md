@@ -46,6 +46,11 @@ Plugin page acceptance must exercise current owner-card isolation, explicit cont
 
 ## R10 — CLI, owner controls and execution evidence (A-014–A-016)
 
+PW-27 requires an Auth-backed native Home, bespoke root DESIGN.md, and hand-authored blocks for all four operations and safe response fields. Show local inventory immediately and offer an explicit read across the mesh. Keep source-owned cancellation confirmed and preserve accurate unavailable states.
+
+- The native Home lets the operator open or hide the current inventory JSON. Opening selects the complete read-only snapshot and explains how to copy the selection. A refresh clears the previous snapshot.
+- The owner manifest records shared Mesh node discovery and requires Auth for dashboard session verification.
+
 - The installed CLI distinguishes a visible declaration, runner availability, the latest source-owned execution, and unsupported or incomplete coverage. Read each configured source and peer through its own contract.
 - An eligible local cancellation records the exact outcome from the task owner. Pending cancellation and interruption of a running task are separate promises. Confirm the owner semantics before exposing either action beyond its verified scope.
 - The portable capability runs with explicit adapters in a fresh application. Daily catalog freshness (Launch Plan R11.4) requires an actual daemon run and refreshed artifact. The card and its visual acceptance depend on proven CLI results.

@@ -25,3 +25,7 @@ Custom element `<tr-user-automations-card>` registered in `ui/card.js`.
   - `this.host.run('list', ['--json'])`: Returns full multi-node inventory JSON.
   - `this.host.run('status', ['--json'])`: Returns local daemon and scheduler status.
   - `this.host.run('run', [taskId, '--json'])`: Executes task.
+
+## Focused operator blocks — 2026-11-08
+
+Store focused SSSS blocks in `ui/chunks` and reuse the owner commands, selected-brain access policy and existing design. Bind only verified output pointers. Keep privileged and sensitive controls behind existing safeguards.

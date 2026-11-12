@@ -1,2 +1,2 @@
-/** External bundlers may use this entrypoint; the sandbox loads card.js directly. */
-export { UserAutomationsElement } from './card.js';
+/** External bundlers may use this entrypoint; the sandbox loads the Home directly. */
+export { UserAutomationsElement } from './home.js';

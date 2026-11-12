@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import './automations.js';
-import { decodeInventory } from './card.js';
+import { decodeInventory } from './home.js';
 
 const fixture = (name = 'Refresh research') => ({
   schema_version: 1, checked_at: '2026-10-02T12:00:00.000Z', complete: false,
@@ -33,7 +33,10 @@ describe('Automations control ledger', () => {
     expect(element.shadowRoot.textContent).toContain('— no run outcome recorded');
     expect(element.shadowRoot.textContent).toContain('2026-10-02T11:00');
     expect(element.shadowRoot.textContent).not.toContain('CRON ACTIVE');
-    expect(element.host.run).toHaveBeenCalledWith('list', []);
+    expect(element.host.run).toHaveBeenCalledWith('list', ['--local']);
+    element.shadowRoot.querySelector('[data-action=scope]').click();
+    await ready(element);
+    expect(element.host.run).toHaveBeenLastCalledWith('list', []);
   });
 
   it('shows explicit node and source failures without invented tasks', async () => {
@@ -46,11 +49,14 @@ describe('Automations control ledger', () => {
 
   it('clears stale successful figures after host rejection', async () => {
     const run = vi.fn().mockResolvedValueOnce(fixture()).mockRejectedValueOnce(new Error('Access denied'));
-    const element = mount(run); await ready(element); await element.refresh();
+    const element = mount(run); await ready(element);
+    element.shadowRoot.querySelector('[data-action=inventory-json]').click();
+    await element.refresh();
     expect(element.phase).toBe('error');
     expect(element.shadowRoot.textContent).toContain('Access denied');
     expect(element.shadowRoot.textContent).not.toContain('Refresh research');
-    expect(element.shadowRoot.querySelector('[data-action=copy]').disabled).toBe(true);
+    expect(element.shadowRoot.querySelector('[data-action=inventory-json]').disabled).toBe(true);
+    expect(element.shadowRoot.querySelector('#inventory-json-value')).toBeNull();
   });
 
   it('rejects invalid JSON and unsuccessful wrappers instead of showing success', () => {
@@ -102,12 +108,27 @@ describe('Automations control ledger', () => {
     expect(element.inventory).toBeNull();
   });
 
-  it('reports actual clipboard rejection and success', async () => {
-    const element = mount(); await ready(element);
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockRejectedValueOnce(new Error('Denied')).mockResolvedValueOnce() } });
-    await element.copyOutput(); expect(element.shadowRoot.textContent).toContain('Copy failed: Denied');
-    await element.copyOutput(); expect(element.shadowRoot.textContent).toContain('Inventory copied');
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.stringContaining('schema_version'));
+  it('selects exact, read-only inventory JSON and returns focus when hidden', async () => {
+    const inventory = fixture('</textarea><img src=x onerror=alert(1)>');
+    const element = mount(vi.fn(async () => inventory)); await ready(element);
+    const button = () => element.shadowRoot.querySelector('[data-action=inventory-json]');
+    expect(element.shadowRoot.querySelector('#inventory-json-value')).toBeNull();
+    button().click();
+
+    const field = element.shadowRoot.querySelector('#inventory-json-value');
+    expect(button().getAttribute('aria-expanded')).toBe('true');
+    expect(field.readOnly).toBe(true);
+    expect(JSON.parse(field.value)).toEqual(inventory);
+    expect(element.shadowRoot.querySelector('img')).toBeNull();
+    expect(element.shadowRoot.activeElement).toBe(field);
+    expect(field.selectionStart).toBe(0);
+    expect(field.selectionEnd).toBe(field.value.length);
+
+    button().click();
+    expect(button().getAttribute('aria-expanded')).toBe('false');
+    expect(element.shadowRoot.querySelector('#inventory-json-value')).toBeNull();
+    expect(element.shadowRoot.activeElement).toBe(button());
+    expect(element.host.run).toHaveBeenCalledTimes(1);
   });
 
   it('only invokes source-advertised controls after confirmation and checks failures', async () => {
@@ -122,12 +143,14 @@ describe('Automations control ledger', () => {
     await element.executeControl(99); expect(run).toHaveBeenCalledTimes(2);
   });
 
-  it('full panel HTTP fallback fails explicitly when unauthenticated', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 401 })));
+  it('requires the authenticated bridge and makes no direct HTTP request', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
     const element = document.createElement('tr-user-automations'); document.body.append(element);
+    await element.refresh();
     await vi.waitFor(() => expect(element.phase).toBe('error'));
-    expect(element.shadowRoot.textContent).toContain('Automation request failed (401)');
-    expect(element.shadowRoot.textContent).not.toContain('Execution completed');
+    expect(element.shadowRoot.textContent).toContain('Authenticated automation bridge unavailable');
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it('integrates owner screens with the sandbox bridge and rejects unavailable write access', async () => {

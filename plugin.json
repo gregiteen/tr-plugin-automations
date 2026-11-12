@@ -6,6 +6,10 @@
   "description": "Inspect automation sources, triggers, observed outcomes and coverage across the mesh.",
   "author": "Total Recall",
   "license": "MIT",
+  "reuse": {
+    "commands": ["total-recall mesh nodes"],
+    "owned": "Collects automation sources, triggers, outcomes and node coverage, and delegates confirmed local task cancellation to its owner."
+  },
   "use_cases": [
     "automation",
     "monitoring"
@@ -55,13 +59,14 @@
     ]
   },
   "ui": {
-    "design_tokens": "ui/DESIGN.md",
+    "design_tokens": "DESIGN.md",
+    "home": "automations",
     "elements": [
       {
         "id": "automations",
         "kind": "panel",
         "tag": "tr-user-automations",
-        "module": "ui/card.js",
+        "module": "ui/home.js",
         "description": "Live automation inventory with per-source node coverage",
         "events": [],
         "tokens": [
@@ -75,29 +80,6 @@
           "radius-md"
         ],
         "optional_tokens": []
-      },
-      {
-        "id": "card",
-        "kind": "card",
-        "tag": "tr-user-automations-card",
-        "module": "ui/card.js",
-        "description": "Automations workspace"
-      }
-    ]
-  },
-  "card_face": {
-    "skin": "standard",
-    "theme": "precision-chronometer",
-    "headline": "Automation sources, triggers and outcomes",
-    "primary_color": "#f2bd63",
-    "secondary_color": "#24221c",
-    "accent_color": "#f2bd63",
-    "touch_layout": "comfortable",
-    "interactive": true,
-    "quick_actions": [
-      {
-        "subcommand": "list",
-        "label": "Inspect automations"
       }
     ]
   },

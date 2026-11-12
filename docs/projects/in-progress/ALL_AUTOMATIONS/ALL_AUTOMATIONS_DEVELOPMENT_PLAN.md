@@ -56,4 +56,11 @@ Actual dashboard Google login rejects localhost callback with redirect_uri_misma
 Card-only/secrets/scaffold selection requires manifest loading independent of manifest-check selection. Retain useful check battery, repair prerequisite loading and fail invalid/missing manifest. Verify nonzero actual checks and rejection of missing/invalid manifests; no0/0/0 success. Owner script and shipped scaffold must agree.
 
 ## Observed verification repair A-013
+
+PW-27. Retire the card entry, promote the owner panel, add native design and SSSS documents, and validate real CLI projections and the authenticated bridge before linking the local candidate.
+
+PW-27 preview follow-up. Replace the Copy inventory action with an inline, reversible JSON disclosure. Update the owner DOM test to assert selection, exact inventory data, escaped source text, and focus on close. Verify that an unsuccessful refresh clears the disclosure and run the owner suite on the Mac mini.
+
+PW-27 reuse follow-up. Declare the installed Mesh node command and the automation responsibility in the owner manifest. Remove the invalid Auth brick declaration, retain the Auth session contract and validate reuse and the Home with the pinned Creator recorder.
+
 Reproduce the focused PluginsPage failures, update tests to exercise current context-menu Run CLI and Plugin Catalog install/filter behavior, assert drawer/command selection causes no /run request, then run the focused suite and retain its actual log/exit. Do not restore removed product wrappers solely to satisfy stale tests.

@@ -9,6 +9,8 @@
 ---
 
 ## Derivation and ownership
+
+PW-27 promotes the existing inventory workspace into the native Home and requires the host command bridge. The selected source still owns cancellation. Scope, schedule, outcome and controls are independently indexed by semantic SSSS blocks. The browser layout inherits DESIGN.md tokens and does not contact peers without the explicit mesh read.
 Derived from completed audit A-001–A-010 and PRD R1–R8. Implementation belongs in `tr-plugin-user-automations`; Total Recall supplies generic plugin loading, auth, mesh, task and telemetry contracts. Composable CLI retains command definitions/execution. Source owners retain scheduling and mutations. SSSS_SKILL_PROPAGATION owns shared skill readiness and registry repair.
 
 ## Inventory architecture
@@ -72,3 +74,7 @@ Retain owner-card isolation and generic explicit context-menu/drawer command acc
 ## Execution and standalone boundary (A-014–A-016)
 
 Inventory adapts source records. The daemon owns scheduling and due-slot receipts, Meta Harness owns dispatch, and the task owner owns cancellation and resulting state. Preserve existing authorization on remote reads. The installed CLI binds those dependencies. The portable collector takes explicit adapters and exports normalized records. A reusable trigger binding must reuse the current daemon and dispatch contracts, and surface their receipts through inventory.
+
+PW-27 inventory JSON uses a disclosure in the owner Home's shadow DOM. Serialize the current bridge response into an escaped read-only textarea and focus and select it on explicit activation. Closing returns focus to the disclosure button. Manual copy runs through the browser's normal selection controls and requires no clipboard capability in the iframe.
+
+The manifest names `total-recall mesh nodes` for the Mesh node inventory the collector imports. Dashboard access uses the bundled Auth session contract. The standalone source collector takes explicit adapters and has no vendored Auth dependency.

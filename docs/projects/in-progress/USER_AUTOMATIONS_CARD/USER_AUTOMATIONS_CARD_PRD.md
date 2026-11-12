@@ -25,3 +25,7 @@ Deliver an authentic, purpose-built card interface for `tr-plugin-user-automatio
 ### REQ-ACTIONS: Task Inspection & Run Trigger
 - Screen tabs: `Scheduled`, `Nodes`, `Audit`, `Run`.
 - Direct execution control for operator-initiated task runs.
+
+## Focused operator blocks — 2026-11-08
+
+Cover routine operator workflows with owner-authored blocks, including schedule inventory, run evidence, source scope and safe pending control. Each block must identify actual operations or output fields and explain the operator's next step.

@@ -53,3 +53,7 @@ Retain the card project for interface work. The ALL_AUTOMATIONS tracker owns run
 | --- | --- |
 | A-101 | Match card actions to the actual manifest and task-owner permissions. |
 | A-102 | Confirm current host rendering from real inventory and explicit incomplete states. |
+
+## Focused operator blocks — 2026-11-08
+
+The installed catalog has 4 validated page blocks and covers every declared operation. The authenticated Global Brain dashboard runner completed the `list --local --json` local read with exit 0. More focused entries are needed for schedule inventory, run evidence, source scope and safe pending control. Live provider, privileged and remote operations remain separate acceptance checks.
