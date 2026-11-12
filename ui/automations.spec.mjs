@@ -18,7 +18,7 @@ const fixture = (name = 'Refresh research') => ({
   ],
 });
 const ready = async (element) => vi.waitFor(() => expect(element.phase).toBe('ready'));
-const mount = (run = vi.fn(async () => ({ success: true, output: JSON.stringify(fixture()) })), tag = 'tr-user-automations') => {
+const mount = (run = vi.fn(async () => ({ success: true, output: JSON.stringify(fixture()) })), tag = 'tr-automations') => {
   const element = document.createElement(tag);
   element.host = { run }; document.body.append(element); return element;
 };
@@ -146,21 +146,26 @@ describe('Automations control ledger', () => {
   it('requires the authenticated bridge and makes no direct HTTP request', async () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
-    const element = document.createElement('tr-user-automations'); document.body.append(element);
+    const element = document.createElement('tr-automations'); document.body.append(element);
     await element.refresh();
     await vi.waitFor(() => expect(element.phase).toBe('error'));
     expect(element.shadowRoot.textContent).toContain('Authenticated automation bridge unavailable');
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it('registers the Home under the renamed tag', async () => {
+    const { AutomationsElement } = await import('./home.js');
+    expect(customElements.get('tr-automations')).toBe(AutomationsElement);
+  });
+
   it('integrates owner screens with the sandbox bridge and rejects unavailable write access', async () => {
     const element = mount(); await ready(element);
-    element.host.pluginId = 'user-automations';
+    element.host.pluginId = 'automations';
     element.host.screenChanged = vi.fn();
     element.host.operations = ['list', 'show', 'status'];
     window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'another-plugin', screen: 'nodes' } }));
     expect(element.screen).toBe('scheduled');
-    window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'user-automations', screen: 'run' } }));
+    window.dispatchEvent(new CustomEvent('plugin-show-screen', { detail: { pluginId: 'automations', screen: 'run' } }));
     expect(element.screen).toBe('run');
     expect(element.host.screenChanged).toHaveBeenCalledWith('run');
     await element.executeControl(0);

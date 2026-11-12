@@ -23,7 +23,7 @@ export function decodeInventory(result) {
   return data;
 }
 
-export class UserAutomationsElement extends HTMLElement {
+export class AutomationsElement extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
@@ -275,4 +275,4 @@ export class UserAutomationsElement extends HTMLElement {
   }
 }
 
-if (!customElements.get('tr-user-automations')) customElements.define('tr-user-automations', UserAutomationsElement);
+if (!customElements.get('tr-automations')) customElements.define('tr-automations', AutomationsElement);

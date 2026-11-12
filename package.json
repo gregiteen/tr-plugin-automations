@@ -1,15 +1,15 @@
 {
-  "name": "tr-plugin-user-automations",
-  "version": "1.0.4",
+  "name": "tr-plugin-automations",
+  "version": "1.1.0",
   "type": "module",
-  "description": "Automation sources, triggers, observed outcomes and coverage across the Total Recall mesh.",
+  "description": "Scheduled plugin task runner plus automation sources, triggers, observed outcomes and coverage across the Total Recall mesh.",
   "scripts": {
     "test": "vitest run",
     "ssss": "ssss"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
-    "total-recall-brain": "3.44.0",
+    "total-recall-brain": "3.45.0",
     "vitest": "^4.1.10"
   },
   "license": "MIT",
@@ -20,6 +20,8 @@
     "LICENSE",
     "inventory.mjs",
     "adapters.mjs",
+    "scheduler.mjs",
+    "cron.mjs",
     "capability/",
     "BRICK.md",
     "DESIGN.md",

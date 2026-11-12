@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-11-09T23:05:48.374Z",
+  "completedAt": "2026-11-09T23:07:21.200Z",
+  "sourceCommit": "71390787f902a9a59deccc0f83d9910c3a88bf2f",
+  "action": "refreshed",
+  "mode": "update",
+  "exitCode": 0,
+  "signal": null,
+  "error": "",
+  "stdout": "Ingesting from LangSmith…\nLangSmith is not configured for this repository.\nDocumenting page 1 of 3 · /openwiki/architecture/automations.md\nDocumenting page 2 of 3 · /openwiki/architecture/scheduler.md\nDocumenting page 3 of 3 · /openwiki/quickstart.md\nFinalizing repository wiki\n",
+  "stderr": ""
+}

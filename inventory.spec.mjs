@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { meshAutomationInventory, filterInventory, parseInventoryOutput } from './inventory.mjs';
 import { collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, SOURCES } from './adapters.mjs';
+import { readFileSync } from 'node:fs';
+const manifest = JSON.parse(readFileSync(new URL('./plugin.json', import.meta.url), 'utf8'));
 const self = { hostname: 'local', ip: '100.64.0.2', self: true, online: true };
 const config = { globalAgentDir: '/isolated', getActiveBrains: () => ({ global: { brainDir: '/isolated/brain', layer: 'global' } }) };
 const local = { automations: [], coverage: SOURCES.map(source => ({ source, status: 'ok' })) };
@@ -26,11 +28,11 @@ it('retains offline nodes with source coverage, ensures self and never invents p
 
 it('negotiates full local-only peer inventory and strips remote mutation controls', async () => {
   let request;
-  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true, brain_port: 3900 }], fetchImpl: async (url, options) => {
-    request = { url, options };
-    return { ok: true, json: async () => ({ success: true, output: JSON.stringify({ schema_version: 1, nodes: [{ self: true, ...local, automations: [{ id: 'task-queue:123', name: 'Task', source: 'task-queue', actions: [{ command: 'cancel' }] }] }] }) }) };
+  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true, brain_port: 3900 }], execPeer: async (target, command, options) => {
+    request = { target, command, options };
+    return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ self: true, ...local, automations: [{ id: 'task-queue:123', name: 'Task', source: 'task-queue', actions: [{ command: 'cancel' }] }] }] }) };
   } });
-  expect(JSON.parse(request.options.body).args).toEqual(['--local', '--json']);
+  expect(request).toEqual({ target: '100.64.0.1', command: 'total-recall automations list --local --json', options: { timeoutMs: 15000 } });
   expect(value.nodes[1].status).toBe('ok'); expect(value.nodes[1].automations[0].actions).toEqual([]);
 });
 
@@ -40,8 +42,7 @@ it.each([401, 403])('reports peer authorization failure %s', async status => {
 });
 
 it('uses legacy plugin evidence with explicitly unsupported other sources', async () => {
-  let calls = 0;
-  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { ip: 'peer', online: true }], fetchImpl: async () => ++calls === 1 ? { status: 404 } : { ok: true, json: async () => ({ plugins: [{ id: 'x', tasks: [{ command: 'run', schedule: '* * * * *' }] }] }) } });
+  const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { ip: 'peer', online: true }], fetchImpl: async () => ({ ok: true, json: async () => ({ plugins: [{ id: 'x', tasks: [{ command: 'run', schedule: '* * * * *' }] }] }) }) });
   expect(value.nodes[1].status).toBe('partial'); expect(value.nodes[1].automations).toHaveLength(1);
   expect(value.nodes[1].coverage.find(item => item.source === 'task-queue').status).toBe('unsupported');
 });
@@ -107,4 +108,34 @@ it('offers cancellation only for pending tasks on a ready host', async () => {
   expect((await adapters['task-queue']()).map((task) => task.actions.length)).toEqual([1, 0]);
   tasks.TASK_CANCELLATION_SUPPORTS_EXPECTED_STATUS = false;
   expect((await adapters['task-queue']()).map((task) => task.actions.length)).toEqual([0, 0]);
+});
+
+it('lists the dream task with its newest real outcome across local brains', async () => {
+  const task = manifest.tasks[0];
+  const event = (at, ok, exit_code) => ({ timestamp: at, payload: { kind: 'plugin.task_run', plugin_id: manifest.id, command: task.command, ok, exit_code } });
+  const adapters = await sourceAdapters({ node_id: 'local', projectRoot: '/isolated',
+    brains: [{ brainDir: '/global' }, { brainDir: '/project' }],
+    modules: {
+      'plugin-store': { listInstalledPlugins: () => [{ ...manifest, tasks: [{ ...task, last_run: '2026-11-09T03:40' }], activation: { enabled: true } }] },
+      'ssss-operation-service': { listVfsEvents: async ({ vaultRoot }) => vaultRoot.startsWith('/global')
+        ? [event('2026-11-09T03:42:00Z', false, 7), event('2026-11-07T03:42:00Z', true, 0)]
+        : [event('2026-11-08T03:42:00Z', true, 0)] },
+    } });
+  const [record] = await adapters['plugin-tasks']();
+  expect(record).toMatchObject({ node_id: 'local', plugin_id: 'automations', command: 'dream --all-brains', placement: 'per-node',
+    schedule: '40 3 * * *', last_handled_slot: '2026-11-09T03:40', last_run: { at: '2026-11-09T03:42:00Z', state: 'failed', exit_code: 7 } });
+});
+
+it('keeps dream outcomes separate for each mesh node', async () => {
+  const records = scheduledTasks([manifest], { node_id: self.ip });
+  records[0].last_run = { at: '2026-11-09T03:42:00Z', state: 'success', exit_code: 0 };
+  const remote = { ...records[0], last_run: { at: '2026-11-09T03:41:00Z', state: 'failed', exit_code: 9 } };
+  const value = await meshAutomationInventory('/unused', { ...base, local: { ...local, automations: records },
+    nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true }],
+    execPeer: async () => ({ success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1,
+      nodes: [{ self: true, ...local, automations: [remote] }] }) }),
+  });
+  expect(value.nodes.map(node => ({ node_id: node.node_id, outcome: node.automations[0].last_run.state }))).toEqual([
+    { node_id: self.ip, outcome: 'success' }, { node_id: '100.64.0.1', outcome: 'failed' },
+  ]);
 });

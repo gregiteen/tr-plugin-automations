@@ -5,7 +5,7 @@
 > **Audited commit**: 1538c69088a33cee2a6cdd0795e52fa6eee1fe40
 > **Author**: Antigravity (Google DeepMind coding agent)  
 > **Date**: 2026-11-04  
-> **Repository**: `tr-plugin-user-automations` (`/Users/gregoryiteen/github/tr-plugin-user-automations`)  
+> **Repository**: This checkout  
 
 ---
 
@@ -13,18 +13,18 @@
 
 Total Recall adheres strictly to the Unix philosophy and a plugin-first substrate model. In accordance with system design principles (Greg, 2026-10-13):
 - Total Recall Core is strictly the Grey-Matter memory vault, grey-matter VFS, and minimal event bus.
-- User Automations owns inventory and the proposed trigger-binding interface. The current daemon evaluates schedules, the task owner owns task state, and Meta Harness owns agent dispatch.
+- Automations owns inventory and the proposed trigger-binding interface. The current daemon evaluates schedules, the task owner owns task state, and Metaharness owns agent dispatch.
 - The 2026-11-05 source review covers the owner working tree, declared operations, and the existing catalog schedule. [Owner baseline and source hashes](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05)
 - **`meta-harness` is the execution substrate**: owning agent runtime adapters (`agy`, `claude`, `codex`, `hermes`, `dsh`).
 
-This audit establishes the boundaries, evaluates existing adapters, and defines how `user-automations` dispatches triggered work to `meta-harness`.
+This audit establishes the boundaries, evaluates existing adapters, and defines how Automations dispatches triggered work to Metaharness.
 
 ---
 
 ## 2. Current State Inventory
 
 ### 2.1 Existing Adapter Sources
-`tr-plugin-user-automations` currently scans 8 distinct automation sources (`adapters.mjs`):
+Automations currently scans 8 distinct automation sources (`adapters.mjs`):
 1. `plugin-tasks`: Scheduled plugin tasks and daemons.
 2. `task-queue`: Local grey-matter markdown task queue (`scheduler/queue/`).
 3. `research-queue`: Background research and gap-filling agenda.
@@ -35,7 +35,7 @@ This audit establishes the boundaries, evaluates existing adapters, and defines 
 8. `agent-platforms`: Remote and headless agent loops.
 
 ### 2.2 Architectural Gap: Agent Harness Execution Pipeline
-`user-automations` lists source records and can request cancellation of eligible local durable tasks. Its current CLI has no general trigger binding or harness dispatch action. The daily catalog task is an existing daemon schedule and needs a source-owned execution receipt to establish a successful refresh.
+`automations` lists source records and can request cancellation of eligible local durable tasks. Its current CLI has no general trigger binding or harness dispatch action. The daily catalog task is an existing daemon schedule and needs a source-owned execution receipt to establish a successful refresh.
 
 ---
 
@@ -44,7 +44,7 @@ This audit establishes the boundaries, evaluates existing adapters, and defines 
 | Responsibility | Owning Component | Interface |
 |---|---|---|
 | Memory, VFS, Context Capsule | **Total Recall Core** | `total-recall context`, `recall`, `remember` |
-| Automation inventory and proposed trigger bindings | **`tr-plugin-user-automations`** | Current `list`, `status`, `show` and local `cancel`. Trigger commands remain planned. |
+| Automation inventory and proposed trigger bindings | **Automations** | Current `list`, `status`, `show` and local `cancel`. Trigger commands remain planned. |
 | Schedule evaluation, due-slot receipts and task state | **Existing Total Recall daemon and task owner** | Daemon scheduling and task envelopes. |
 | Agent Binaries, Adapters, Preflight Gates, Execution | **`tr-plugin-meta-harness`** | `total-recall meta-harness dispatch\|runtime` |
 | Node Discovery & Remote Transport | **`tr-plugin-mesh`** | `total-recall mesh exec\|ssh` |
@@ -53,14 +53,14 @@ This audit establishes the boundaries, evaluates existing adapters, and defines 
 
 ## 4. Remediation Scope
 
-1. Implement `dispatch-agent` bridge inside `tr-plugin-user-automations`.
+1. Implement `dispatch-agent` bridge inside Automations.
 2. Support cron and interval triggers that fire autonomous agent prompts via `meta-harness`.
-3. Provide live execution telemetry back to the `<tr-user-automations-card>` component.
+3. Provide live execution telemetry back to the `<tr-automations-card>` component.
 4. Reuse the existing daemon and durable task owner. Verify schedule declaration, actual dispatch, and resulting receipt independently. [Owner audit findings A-014–A-016](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05)
 
 ### Runtime surface, data and state, integrations
 
-The current plugin provides inventory, status, record detail and local cancellation. The proposed binding must use validated SSSS operations, the existing daemon scheduler and Meta Harness's authorized dispatch contract.
+The current plugin provides inventory, status, record detail and local cancellation. The proposed binding must use validated SSSS operations, the existing daemon scheduler and Metaharness's authorized dispatch contract.
 
 ### Security and privacy, standing-rule conflicts
 

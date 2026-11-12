@@ -9,12 +9,12 @@
 ---
 
 ## 1. Web Component Topology
-Custom element `<tr-user-automations-card>` registered in `ui/card.js`.
+Custom element `<tr-automations-card>` registered in `ui/card.js`.
 
 ```
-<tr-user-automations-card>
+<tr-automations-card>
   ├── Shadow Root (mode: 'open')
-  │     ├── Header: [Title "User Automations", Version, Status Badge]
+  │     ├── Header: [Title "Automations", Version, Status Badge]
   │     ├── Navigation Tabs: [Scheduled, Nodes, Audit, Run]
   │     ├── Active Screen Surface: [Node List | Task Grid | Audit Findings]
   │     └── Action Footer: [Refresh Inventory, Filter by Node]

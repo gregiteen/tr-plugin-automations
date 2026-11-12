@@ -4,7 +4,7 @@
 > **Status**: Phased Plan Approved  
 > **Author**: Antigravity (Google DeepMind coding agent)  
 > **Date**: 2026-11-04  
-> **Repository**: `tr-plugin-user-automations` (`/Users/gregoryiteen/github/tr-plugin-user-automations`)  
+> **Repository**: This checkout  
 
 ---
 
@@ -13,7 +13,7 @@
 - [ ] Task 1.2: Connect supported trigger kinds to existing daemon schedule and due-slot operations.
 - [ ] Task 1.3: Verify idempotency, repeated slots, interrupted claims and denied writes in an isolated brain.
 
-## Phase 2: Meta-Harness Dispatch Bridge
+## Phase 2: Metaharness Dispatch Bridge
 - [ ] Task 2.1: Bind owner dispatch with validated scope, context and receipt.
 - [ ] Task 2.2: Test preflight failures, unavailable owners, budget limits and terminal outcomes.
 - [ ] Task 2.3: Prove one actual scheduled dispatch and fresh output using an authorized test binding.

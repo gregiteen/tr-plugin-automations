@@ -3,13 +3,13 @@ type: guide
 title: Quickstart
 description: A guide to understanding and navigating the OpenWiki hierarchy, with task-routing for common actions.
 tags: [wiki, guide, navigation]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-07T04:03:33.312Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-04T21:07:05.250Z" }
+generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-09T22:09:53.084Z
 ---
 
 # Quickstart
@@ -31,7 +31,7 @@ OpenWiki is organized into several domains, each serving a specific purpose. Her
 To list all automation sources, use the following command:
 
 ```bash
-total-recall user-automations list --json
+total-recall automations list --json
 ```
 
 ### Checking Automation Status
@@ -39,7 +39,7 @@ total-recall user-automations list --json
 To check the status of a specific node:
 
 ```bash
-total-recall user-automations status --node <node>
+total-recall automations status --node <node>
 ```
 
 ### Cancelling a Task
@@ -47,21 +47,21 @@ total-recall user-automations status --node <node>
 To cancel a pending local task:
 
 ```bash
-total-recall user-automations cancel <local-task-id>
+total-recall automations cancel <local-task-id>
 ```
 
 ## Installation
 
-To install the OpenWiki plugin:
+To install Automations from this checkout:
 
 ```bash
-total-recall plugin install https://github.com/gregiteen/tr-plugin-user-automations.git
+total-recall plugin install <path-to-this-checkout>
 ```
 
 For applications you ship, use the vendor command:
 
 ```bash
-total-recall plugin vendor https://github.com/gregiteen/tr-plugin-user-automations.git
+total-recall plugin vendor <path-to-this-checkout>
 ```
 
 ## Development

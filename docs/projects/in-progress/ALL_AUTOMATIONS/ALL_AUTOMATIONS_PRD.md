@@ -27,7 +27,7 @@ The current plugin presents installed plugin schedules as user automations, omit
 Greg opens Automations and sees real source coverage per node before interpreting counts. He filters by node, source, trigger or state, opens an automation’s origin and latest observed outcome, and uses only controls the source actually supports. Failed discovery identifies the affected source without erasing successful results. CLI supplies the same facts and actions. Reusable composed commands stay discoverable through Composable CLI; an explicit binding identifies an automated invocation.
 
 ## Scope and boundaries
-The audit source matrix is the minimum coverage contract. A source adapter must declare discovery, available controls and evidence freshness. OS/external provider adapters require official contract research and authenticated checks before enabling; absence remains visible. Delegate execution and scheduling to source owners and the existing daemon. Preserve namespace compatibility where practical. This project does not authorize publication, purchase or service deployment. No new scheduler, fake state, hardcoded personal host or vault copy is permitted.
+The audit source matrix is the minimum coverage contract. A source adapter must declare discovery, available controls and evidence freshness. OS/external provider adapters require official contract research and authenticated checks before enabling; absence remains visible. Delegate execution and scheduling to source owners and the existing daemon. RENAME-01 sets the namespace to `automations`. This project does not authorize publication, purchase or service deployment. No new scheduler, fake state, hardcoded personal host or vault copy is permitted.
 
 ## Completion and dependencies
 SSSS_SKILL_PROPAGATION supplies R5 and shared hook work coordination. Complete all findings and acceptance, preserve prior work, and verify full owner tests plus authenticated runtime/visual behavior before product completion. Documentation completion is a planning milestone only. No release criterion is satisfied by a manifest declaration or a successful unauthenticated request.
@@ -54,3 +54,26 @@ PW-27 requires an Auth-backed native Home, bespoke root DESIGN.md, and hand-auth
 - The installed CLI distinguishes a visible declaration, runner availability, the latest source-owned execution, and unsupported or incomplete coverage. Read each configured source and peer through its own contract.
 - An eligible local cancellation records the exact outcome from the task owner. Pending cancellation and interruption of a running task are separate promises. Confirm the owner semantics before exposing either action beyond its verified scope.
 - The portable capability runs with explicit adapters in a fresh application. Daily catalog freshness (Launch Plan R11.4) requires an actual daemon run and refreshed artifact. The card and its visual acceptance depend on proven CLI results.
+
+## A-015 — this plugin owns plugin-task scheduling (Greg, 2026-11-09)
+
+- **FR-A15-1:** Automations is a bundled default plugin shipped with Total Recall and owns all scheduling of manifest `tasks`. Core keeps no scheduler, cron parser or task runner.
+- **FR-A15-2:** a task command is split into subcommand and arguments (`cleanup --auto --json` runs `cleanup` with `--auto --json`).
+- **FR-A15-3:** timeout is the task's `timeout_ms`, else the subcommand's declared `timeout_ms`, else 60 s.
+- **FR-A15-4:** scheduling runs against the global brain (home), so run records and `plugin.task_run` events land where `list` reads them.
+- **FR-A15-5:** a failed run logs the tail of its output and alerts the operator through operator-alerts, once per task per day.
+- **FR-A15-6:** existing behavior is kept: per-node and selected-node placement, repository activation gating, one-day catch-up, sequential runs, first sighting waits for the next slot.
+
+## RENAME-01 — AUTOMATIONS identity
+
+Use `automations` for the plugin id and CLI command. Use `tr-plugin-automations` for the package name. Rename UI tags, classes, routes, help and specs. Remove the old namespace from active files. Preserve archived documents and Action Log history. Keep the gate's owned commands. Do not change core or repository and folder names. Do not commit or push.
+
+## DREAM-SCHED-01 — dream schedule
+
+Declare `Dream every brain on this node` at `40 3 * * *`, with command `dream --all-brains` and placement `per-node`. The plugin owns the schedule. Core owns dream execution. Decay runs within dream. The plugin must return the exit status and per-brain results. Unsupported core, process failure and invalid results must fail clearly. `list` must show the task and its last real outcome per node. Keep unknown outcomes explicit. Specs and `npx vitest run` must pass. Cloud fleet rollout remains outside this checkout task.
+
+## TASK-COVERAGE-01 — Plugin tasks run on every node
+
+Every installed plugin task runs on its declared placement on every enrolled node, and each run records an outcome; selected-node tasks without a node are reported as unplaced, never silently idle; peer inventory works over its normal path.
+## TASK-COVERAGE-01 — task coverage
+Report selected-node tasks without a selected node as unplaced. Preserve invalid and disabled states. Keep missing peer placement evidence unknown. Report the latest real outcome and the outcome for the latest handled slot separately. An initialization marker or unmatched slot never proves execution. Read cloud and MacBook state through read-only `total-recall mesh exec`. Record failures and stale outcomes. Repair the peer inventory credential mismatch in this plugin. Preserve auth boundaries and partial metadata coverage. Add fixture specs for each behavior and pass `npm test`. Make no remote changes, commit or push. Fleet-wide execution proof remains open.

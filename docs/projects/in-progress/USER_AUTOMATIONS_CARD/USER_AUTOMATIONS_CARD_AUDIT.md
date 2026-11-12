@@ -6,7 +6,7 @@
 > **Date**: 2026-11-05
 > **Audit Status**: Complete
 > **Audited commit**: 1538c69088a33cee2a6cdd0795e52fa6eee1fe40
-> **Audited Repository**: `/Users/gregoryiteen/github/tr-plugin-user-automations`
+> **Audited Repository**: This checkout
 
 ---
 
@@ -21,13 +21,13 @@
 ## 2. Inventory & Key Findings
 | Component | Status | Finding |
 |---|---|---|
-| Card Component | `ui/card.js` | Uses custom element `<tr-user-automations-card>`. Calls `decodeInventory(await this.invoke('list'))`. Threw syntax error / rejection because trailing `throttled-fetch` network policy logs were parsed instead of the 330KB automation payload. |
-| Manifest | `plugin.json` | Current working tree declares `user-automations` with `list`, `status`, `show` and local `cancel`. |
-| Real Automation Inventory | Verified via `user-automations list --json` | 5 mesh nodes discovered (`gregs-macbook-pro`, `chromebook`, `iphone`, `cloud`, `macmini.mesh.ultrachat.app`). 42 active scheduled tasks, plugin tasks, and launchd daemons reported. |
+| Card Component | `ui/card.js` | Current element is `<tr-automations-card>`. Calls `decodeInventory(await this.invoke('list'))`. The earlier parser rejected trailing fetch logs. |
+| Manifest | `plugin.json` | RENAME-01 sets the namespace to `automations`. |
+| Real Automation Inventory | Earlier local inventory check | 5 mesh nodes discovered (`gregs-macbook-pro`, `chromebook`, `iphone`, `cloud`, `macmini.mesh.ultrachat.app`). 42 active scheduled tasks, plugin tasks, and launchd daemons reported. |
 
 ## 3. Specific Defects & Remediation
 - **DEF-01 (Logger Collision)**: `parsePluginOutput` in Total Recall host was returning trailing `{ subsystem: 'throttled-fetch' }` line instead of the multi-node inventory JSON. Fixed by filtering logger records.
-- **DEF-02 (Canonical Identity)**: Card title aligned with repository identity: `User Automations` · v1.0.3.
+- **DEF-02 (Canonical Identity)**: RENAME-01 sets the card title to `Automations`.
 
 ## 4. Audit Conclusion & Next Steps
 

@@ -1,7 +1,8 @@
-# tr-plugin-user-automations Projects
+# Automations Projects
 
 ## In Progress
-- [USER_AUTOMATIONS_CARD](in-progress/USER_AUTOMATIONS_CARD/USER_AUTOMATIONS_CARD_PROJECT_TRACKER.md) — User Automations Scheduler Console
+- [ALL_AUTOMATIONS](in-progress/ALL_AUTOMATIONS/ALL_AUTOMATIONS_PROJECT_TRACKER.md) — Automation runtime and source coverage
+- [USER_AUTOMATIONS_CARD](in-progress/USER_AUTOMATIONS_CARD/USER_AUTOMATIONS_CARD_PROJECT_TRACKER.md) — Automations Scheduler Console
 
 ## Completed
 None.

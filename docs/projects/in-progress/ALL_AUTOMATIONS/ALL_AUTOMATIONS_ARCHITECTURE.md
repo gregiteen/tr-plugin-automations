@@ -13,6 +13,8 @@
 PW-27 promotes the existing inventory workspace into the native Home and requires the host command bridge. The selected source still owns cancellation. Scope, schedule, outcome and controls are independently indexed by semantic SSSS blocks. The browser layout inherits DESIGN.md tokens and does not contact peers without the explicit mesh read.
 Derived from completed audit A-001–A-010 and PRD R1–R8. Implementation belongs in `tr-plugin-user-automations`; Total Recall supplies generic plugin loading, auth, mesh, task and telemetry contracts. Composable CLI retains command definitions/execution. Source owners retain scheduling and mutations. SSSS_SKILL_PROPAGATION owns shared skill readiness and registry repair.
 
+Derived from completed audit A-001–A-010 and PRD R1–R8. Implementation belongs in this plugin; Total Recall supplies generic plugin loading, auth, mesh, task and telemetry contracts. Composable CLI retains command definitions/execution. Source owners retain scheduling and mutations. SSSS_SKILL_PROPAGATION owns shared skill readiness and registry repair.
+
 ## Inventory architecture
 A plugin-owned collector calls an adapter registry. Each adapter declares source ID, version/capability, discovery method, supported controls and required authority. Collectors return independent source results per node, then normalize records without collapsing errors into empty arrays. Adapter errors are bounded and cannot erase another source’s results. Enumerate known nodes through mesh, include local self exactly once, and retain offline/unsupported nodes.
 
@@ -31,7 +33,7 @@ Proposed normalized record: stable source-owned ID, node ID, source kind, displa
 First implementation establishes exact read contracts for each source and records capability failures. Generic host contracts may be extended only where necessary; no automation UI/domain controller moves into core. Existing peer plugin endpoint remains a compatibility source, not an all-source completeness signal. Additional peer inventory uses a plugin-owned CLI/adapter contract with authenticated mesh transport and explicit version negotiation.
 
 ## CLI and control boundaries
-Keep `user-automations` namespace compatible while display name becomes Automations. Specify list/status/show and filters before implementing; controls are exposed only after owner capability and authorization are verified. CLI output and UI consume the same normalized result. Validate IDs and arguments; execute bounded argument arrays, not user-concatenated shell. Preserve config:write for mutations; any generic read-effect enhancement requires authenticated scope tests. HTTP handlers must not shell out for credential resolution; host startup owns credential cache.
+Use the `automations` namespace. Specify list/status/show and filters before implementing; controls are exposed only after owner capability and authorization are verified. CLI output and UI consume the same normalized result. Validate IDs and arguments; execute bounded argument arrays, not user-concatenated shell. Preserve config:write for mutations; any generic read-effect enhancement requires authenticated scope tests. HTTP handlers must not shell out for credential resolution; host startup owns credential cache.
 
 ## State and audit
 Read inventory is derived and disposable. Existing owner state remains canonical. If plugin configuration or action history is necessary, declare validated SSSS schemas and operation/event envelopes before mutation. Use stable identity, idempotency and source authority; no second scheduler or duplicated queue. Run outcomes reference observed events rather than last handled slots.
@@ -49,7 +51,7 @@ Source-specific positive/negative fixtures and owner tests; integration checks f
 Greg clarified on 2026-10-29: do not retain old code without demonstrated value. Design from the required outcome and current contracts; existing implementation is evidence, not intended architecture. Before implementation, record retain/replace/remove decisions with verified value and tests. Replace inferior implementations instead of preserving legacy behavior. Preserve canonical data, authorization and useful external contracts independently of implementation reuse.
 
 ## UI implementation decision — 2026-10-29, automation_ui
-Replace the existing card and narrow panel rather than preserve their markup. Their fixed schedules, fake success path, token mismatch and lifecycle defects carry no verified product value. Retain only the external custom-element names and authenticated host execution contract because the installed manifest and host loader rely on them. A hand-authored Automations workspace uses four domain views: scheduled inventory, node/source coverage, observed audit outcomes, and source-advertised actions. The UI consumes backend schema_version 1, nodes[].automations and nodes[].coverage; it treats completeness and observed outcomes independently. No mutable UI store or scheduler is introduced. The card and full panel share the same purpose-built component implementation with a compact attribute, reducing behavior drift without imposing a cross-plugin template.
+Replace the existing card and narrow panel rather than preserve their markup. Their fixed schedules, fake success path, token mismatch and lifecycle defects carry no verified product value. Retain the authenticated host execution contract. RENAME-01 replaces the custom-element names. A hand-authored Automations workspace uses four domain views: scheduled inventory, node/source coverage, observed audit outcomes, and source-advertised actions. The UI consumes backend schema_version 1, nodes[].automations and nodes[].coverage; it treats completeness and observed outcomes independently. No mutable UI store or scheduler is introduced. The card and full panel share the same purpose-built component implementation with a compact attribute, reducing behavior drift without imposing a cross-plugin template.
 
 ## Root implementation decision: source hook and read authorization
 The registered global project-management source hook is a no-op; the verified local hook is a useful fail-closed implementation. Retain its small directory-check/check-audit contract and replace the global no-op and affected automation-owner hook only; preserve all other package content. Independently test failure and success. For generic plugin run authorization, retain conservative config:write execution: a plugin read declaration alone cannot prove arbitrary plugin code is safe. Add a separate explicitly declared read invocation contract only with bounded validated dispatch and scope tests; do not infer trust from a label.
@@ -78,3 +80,30 @@ Inventory adapts source records. The daemon owns scheduling and due-slot receipt
 PW-27 inventory JSON uses a disclosure in the owner Home's shadow DOM. Serialize the current bridge response into an escaped read-only textarea and focus and select it on explicit activation. Closing returns focus to the disclosure button. Manual copy runs through the browser's normal selection controls and requires no clipboard capability in the iframe.
 
 The manifest names `total-recall mesh nodes` for the Mesh node inventory the collector imports. Dashboard access uses the bundled Auth session contract. The standalone source collector takes explicit adapters and has no vendored Auth dependency.
+
+Inventory adapts source records. The daemon owns scheduling and due-slot receipts, Metaharness owns dispatch, and the task owner owns cancellation and resulting state. Preserve existing authorization on remote reads. The installed CLI binds those dependencies. The portable collector takes explicit adapters and exports normalized records. A reusable trigger binding must reuse the current daemon and dispatch contracts, and surface their receipts through inventory.
+
+## A-015 — scheduler runtime module
+
+- `scheduler.mjs` (`runDuePluginTasks`, `start`) and `cron.mjs` (`parseCron`, `cronMatches`) live in this plugin. The manifest declares `runtime.modules.scheduler` and `runtime.daemon: ["scheduler"]`.
+- Core gains one generic hook, `startPluginDaemonServices()` in `plugin-runtime.mjs`: the daemon imports every active plugin's declared `runtime.daemon` modules from the global brain and calls `start()`, keeping the returned stop function for shutdown. Core names no plugin.
+- The scheduler reaches core primitives (plugin discovery and records, runner, VFS events, logger, mesh identity) through `TR_PACKAGE_ROOT`, as `adapters.mjs` already does.
+- Manifest validation of `tasks` stays in core's generic schema check.
+
+## RENAME-01 — identity boundary
+
+Replace the old plugin namespace with `automations` in this checkout. Rename the package to `tr-plugin-automations`. Rename the UI element class to `AutomationsElement`. Register `tr-automations` and `tr-automations-card`. Use `/api/plugins/automations/run` for UI and peer reads. Preserve the gate. Archive old evidence without rewriting it. Core loading and repository names change separately.
+
+## DREAM-SCHED-01 — execution boundary
+
+Hand-author the manifest task. The existing scheduler splits `dream --all-brains` into the plugin operation and flag. The operation calls `spawnSync('total-recall', ['dream', '--all-brains', '--json'], { shell: false, ... })`. It validates structured per-brain results before reporting success. It preserves failed core exit status and returns nonzero for unsupported flags, missing results, process errors or signals. Set a declared dream timeout that allows a full run. Keep the host runner timeout above the child timeout.
+
+Inventory reads each node's source-owned `plugin.task_run` events. Select the newest matching event across brains by event time or slot. Never treat a handled slot as an outcome. Keep separate node identities. Reuse the existing mesh collector. No extra decay task or scheduler is needed.
+
+## TASK-COVERAGE-01 — Plugin tasks run on every node
+
+Verify the scheduler service on cloud and MacBook; report unplaced selected-node tasks in `list`; fix the peer inventory 401 at its auth source; reconcile handled slots with outcome events.
+## TASK-COVERAGE-01 — inventory evidence
+Read `task_nodes` through plugin-store and discovered plugin identities. Add `selected_node` and `placement_state` to task records. An absent canonical selection is unplaced. Missing peer metadata is unknown. Keep enablement separate from placement.
+Keep `last_handled_slot` as the stored marker. Include the observed slot in `last_run`. Add `last_handled_outcome` from an event with that exact slot. Report unknown when no matching event exists or the event has no boolean outcome. Do not repair canonical records during a read.
+Request full peer inventory through mesh's `execMeshCommand` with the fixed command `total-recall automations list --local --json`. Bound execution to fifteen seconds and parse versioned output. Do not interpolate a task or node into shell text. If execution fails or is unavailable, request `/api/mesh/plugins/installed` with mesh auth. Report that result as partial. Do not send a mesh-sync token to the PAT-protected plugin-run route. Do not weaken host auth or add another remote runner.

@@ -67,7 +67,7 @@
 - [ ] A-012: Repair selected-section validator prerequisite loading and prove valid/invalid scoped checks.
 
 ## Verification Log
-- 2026-10-30: Owner npm test exit 1, three assertions pass and four injected suites fail: evidence/baseline.log.
+- 2026-10-30: Owner npm test exit 1, three assertions pass and four injected suites fail: [archived baseline](../../archived/ALL_AUTOMATIONS_EVIDENCE/baseline.log).
 - 2026-10-30: Composable CLI baseline after dependency restoration: 29 pass, exit 0: evidence/composable-baseline.log.
 - Documentation gate results will be appended after sequential file validation.
 
@@ -77,7 +77,7 @@ All unchecked design-token, multi-screen, touch/accessibility, navigation-test, 
 SSSS_SKILL_PROPAGATION owns shared skill content, provisioning pin repair and preflight readiness. This tracker owns automation discovery/test repair and coordinates injected hook owner repair once, without duplicate implementation.
 
 ## Legacy requirement and finding mapping
-Original source: `/Users/gregoryiteen/github/tr-plugin-user-automations/docs/projects/archived/USER_AUTOMATIONS_CARD/` (all five historical documents retained).
+Original source: `docs/projects/archived/USER_AUTOMATIONS_CARD/` (all five historical documents retained).
 
 | Original ID / requirement | Surviving task | Status |
 |---|---|---|
@@ -98,6 +98,35 @@ Original source: `/Users/gregoryiteen/github/tr-plugin-user-automations/docs/pro
 - SSSS and preflight (A-005, R5): the old `SSSS_SKILL_PROPAGATION` project is now part of the core launch plan. Its evidence is at `total-recall/docs/projects/archived/consolidated-into-total-recall-launch-plan/SSSS_SKILL_PROPAGATION/evidence/`, including the `registry-baseline.log` the Action Log cites.
 - A-012 (validator) and A-013 (`PluginsPage` tests) are core work and moved to the launch plan as AUTO-12 and AUTO-13. Their boxes above stay as they were; the launch plan is where they close.
 - A-011 (Google callback) is owned by the auth plugin and still blocks live dashboard acceptance here.
+
+## RENAME-01 and DREAM-SCHED-01 — checkout batch
+
+- [x] Audit current files and record both findings in all five project files before code.
+- [x] RENAME-01: Rename all active plugin surfaces to `automations`. Preserve archived evidence and Action Log history.
+- [x] DREAM-SCHED-01: Add the per-node 03:40 dream task and shell-free core handler. Keep decay within dream.
+- [x] Verify manifest, rename, dream failure contracts and per-node real outcomes with specs.
+- [x] Run `npx vitest run`. Review the diff. Leave commits to the harness.
+
+Batch verification: `npx vitest run` passed 76 tests in six files on 2026-11-09. The core manifest validator returned `valid: true`, with no errors or warnings. The real dream handler returned exit 1 because installed core lacks `--all-brains`. It ran no dream cycle. This is the required compatibility failure. Fleet execution awaits the separate core change and plugin installation. The wider ALL_AUTOMATIONS project remains in progress.
+
+- [ ] DREAM-TIME: `dream --all-brains` for every brain on a node must finish inside the host's 10-minute plugin limit, or run detached and record each brain's outcome (found 2026-11-09 when the installer rejected `timeout_ms: 1860000`).
+
+## TASK-COVERAGE-01 — Plugin tasks run on every node
+- [ ] Scheduler service healthy on cloud and MacBook
+- [ ] `list` reports unplaced selected-node tasks
+- [ ] Peer inventory 401 fixed at source
+- [ ] Hermes health task placed
+- [ ] One recorded outcome per task per node
+## TASK-COVERAGE-01 — scoped checkout
+
+- [x] Diagnose cloud and MacBook through read-only mesh commands. Record evidence and limits.
+- [x] Report unplaced selected-node tasks with fixture specs.
+- [x] Reconcile handled slots with outcome events with fixture specs.
+- [x] Repair peer inventory credential use with fixture specs.
+- [x] Pass the full `npm test` command and review the checkout diff.
+- [ ] Fleet follow-up: repair remote runners, select a Hermes node, and prove one run per task per node. Remote writes are not authorized in this job.
+
+Checkout verification: final `npm test` passed 94 tests in seven files at 20:49:53 UTC on 2026-11-09. Exit 0. Duration 10.39 seconds. `total-recall git diff --check` passed. The code-quality owner reports no repository config. The new specs use injected state and create no processes or files. This closes the scoped checkout work. It does not certify fleet execution.
 
 ## Action Log
 | Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
@@ -129,3 +158,26 @@ Original source: `/Users/gregoryiteen/github/tr-plugin-user-automations/docs/pro
 | 2026-11-08T10:53Z | Codex | PW-27 verify inventory JSON selection | All 34 owner tests pass. The pinned candidate recorder passes 12 checks. The preview serves the new disclosure without a clipboard API call. | `ui/home.js`, `ui/automations.spec.mjs`, authenticated Home module GET |
 | 2026-11-08T10:59Z | Codex | PW-27 shared capability audit and plan | Record the installed Mesh node inventory, remove the unsupported Auth brick declaration and retain session verification. | [Owner audit](ALL_AUTOMATIONS_AUDIT.md) |
 | 2026-11-08T10:59Z | Codex | PW-27 verify shared capability metadata | The pinned Creator manifest, reuse and Home recorder passed all 14 checks. The preview reports the owner enabled with Mesh node discovery and Auth session verification. | `plugin.json`, `record.mjs --manifest --reuse --home`, authenticated plugins GET |
+
+| 2026-11-09T08:45Z | Claude Code | A-015: traced failed system-monitor cleanup to the core plugin-task scheduler (single-string argv, forced 60 s timeout, records written to the source checkout's brain, stale last_run). Recorded Greg's rule that scheduling belongs in this plugin. No code changed | Root cause from `plugin.task_run` event in ~/github/total-recall brain vault: "Unknown subcommand 'cleanup --auto --json'" | AUDIT A-015 |
+| 2026-11-09T08:55Z | Claude Code | A-015 done: scheduler moved into this plugin (`scheduler.mjs`, `cron.mjs`, `runtime.daemon: ["scheduler"]`, v1.1.0) with argv split, declared timeouts, global-brain records, failure tail in the log and operator alert. Bundled as a Total Recall default plugin. Core deleted `plugin-tasks.mjs`, `plugin-tasks.spec.mjs`, `plugin-cron.mjs`; core keeps only a generic `startPluginDaemonServices()` hook | Owner suite 51/51 (17 new scheduler specs). Core suite 384 files / 3007 tests green. Daemon restarted: "Plugin daemon services started: user-automations:scheduler", scheduler for /Users/gregoryiteen, first tick ran creative-search, dsh, system-monitor sample ok. `list` shows today's last_run (was 2026-10-24). Real runner with split args: `cleanup --auto --dry-run --json` exit 0, timeout 600000 ms. First real scheduled cleanup: 2026-11-10 03:30 | scheduler.spec.mjs; core vitest; daemon log; user-automations list |
+| 2026-11-09T19:29:57Z | Codex | Read task context, five project files, manifest, CLI, README, specs and runtime adapters. Read project, plugin, test and quality skills. Run context, startup check, plugin info and git-sentinel audit. Review official Node docs. Save the directive with Total Recall. | Context ready. Tree clean. Server process unverified. No service changes. | CLI outputs; scoped audit |
+| 2026-11-09T19:29:57Z | Codex | Add RENAME-01 and DREAM-SCHED-01 audit, requirements, architecture, plan and tracker tasks in order. | Documentation complete before code. Core and fleet changes remain separate. | All five project files |
+| 2026-11-09T19:30:13Z | Codex | Read core dream command, recall cloud mesh and list mesh nodes through Total Recall. | Old core ignores unknown dream flags. Add a help support check before execution. | Core dependency source; CLI help |
+| 2026-11-09T19:35:04Z | Codex | Hand-edit manifest and UI. Rename package, CLI, peer route, usage, specs and active docs. Add dream handler. Select the newest real task event. Move three old evidence files to the archive. Shorten the saved directive through Total Recall. | Rename complete. Gate retained. No core or repository name changes. No separate decay task. | Changed source; archive README |
+| 2026-11-09T19:35:28Z | Codex | Run npx vitest run. Run the real dream handler against installed core. Read quality config. Scan for the old namespace. | 75 tests pass in six files. Real handler exits 1 and explains missing --all-brains. No quality config declared. Old namespace remains only in archives and Action Log history. | Vitest and CLI output |
+| 2026-11-09T19:36:22Z | Codex | Review git-sentinel diff and audit. Inspect the runner child and manifest validator. Refresh ready task context. Try plugin-library discovery. | No conflicts or staged changes. Plugin-library ids are not installed. One guessed manifest source path was absent; plugin-loader contains the validator. No changes outside this checkout. | Owner CLI output; dependency source |
+| 2026-11-09T19:37:00Z | Codex | Add a failed-brain exit-code assertion. Add an archive index and fix the active baseline link. Update tracker task states. | Final verification pending after this source change. | CLI spec; project docs |
+| 2026-11-09T19:37:12Z | Codex | Run the core manifest validator and final npx vitest run. Recheck git-sentinel audit and active namespace matches. | Manifest valid with zero errors and warnings. All 76 tests pass in six files. No conflicts, staged changes or new commit. Old namespace matches only Action Log history outside archives. Test fixtures cleaned by the suite. | Validator, Vitest and git-sentinel output |
+| 2026-11-09T19:37:45Z | Codex | Save verified results with Total Recall. Close the scoped tracker tasks and reconcile this Action Log. | Checkout batch complete. No install, deployment, commit or push. Installed core compatibility limit remains explicit. | Project memory fact; batch verification above |
+- `2026-11-09T20:50Z` — Claude Code (Opus 5.5), Mac mini. Merged the rename and dream branch (meta-harness/route-mw9nl7k5-1-codex). The installer rejected `dream` `timeout_ms: 1860000` (limit 600000). Set 600000; added a spec that validates plugin.json with core's `validateCardContract`; opened DREAM-TIME. 77/77.
+- `2026-11-09T21:50Z` — Claude Code (Opus 5.5), Mac mini. TASK-COVERAGE-01 added from the Total Recall unused-features audit (core TOTAL_RECALL_LAUNCH_PLAN/evidence/unused-features-2026-11-09.md) and Greg's review. Audit, PRD, architecture, plan and tracker written. No code yet.
+
+| Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
+|---|---|---|---|---|
+| 2026-11-09T20:42Z | Codex / Metaharness | Read ready task context, test and quality skills, all five plan files, owner CLI help, package, manifest, adapters, inventory and scheduler. Run `total-recall git status --short`, recall, mesh nodes and plugin library. | Clean initial tree. Supplied TASK-COVERAGE-01 section is absent in this checkout. Restored its scoped requirements in all five files before source edits. Preflight was already acknowledged; did not rerun it. | Five-file TASK-COVERAGE-01 sections; CLI output |
+| 2026-11-09T20:43Z | Codex / Metaharness | Run read-only mesh exec on cloud and MacBook: version, daemon status, plugin list and local task inventory. | Cloud v3.43.3 reports PID 2194546 running; systemd unit absent. MacBook v3.44.0 reports daemon not-started. Both reject the new namespace and accept the prior installed command. Cloud has ten declarations; MacBook has twelve. No remote state changed. | [Diagnostic evidence](TASK_COVERAGE_01_EVIDENCE.md) |
+| 2026-11-09T20:44Z | Codex / Metaharness | Read installed mesh transport, plugin-store, peer routes and auth contracts. Search official Node docs. Read local inventory through the owner CLI. | Local inventory reproduces HTTP 401 on both remote nodes. Plugin incorrectly supplies a mesh token to a PAT route. Canonical placement is omitted by describePlugin. Handled slots are not matched to outcomes. No core or auth changes needed. | Audit TASK-COVERAGE-01; adapters.mjs; inventory.mjs; official Node fetch docs |
+| 2026-11-09T20:47Z | Codex / Metaharness | Edit adapters.mjs and inventory.mjs. Update inventory fixtures and add task-coverage.spec.mjs. Run full `npm test` in this checkout. | 94 tests pass in seven files, exit 0. Fixtures cover unplaced/unknown/disabled tasks, canonical selection, unmatched and exact-slot outcomes, node isolation, fixed mesh reads, transport failures and partial metadata. No real credentials, remote execution or machine state in specs. | Vitest run at 20:47:25 UTC, duration 6.60 s |
+| 2026-11-09T20:48Z | Codex / Metaharness | Read remote daemon logs through mesh exec. Read code-quality config. Review source diff and retry `total-recall git diff --check` after a transient hook input EAGAIN. | MacBook last runs are October 30, then SIGTERM and EMFILE. Cloud log reports no entries. Old MacBook logs also report missing GitHub read:org scope and a refused cloud secrets endpoint. These are outside this item and remain unchanged. Quality config is null. Diff whitespace check passes. | [Diagnostic evidence](TASK_COVERAGE_01_EVIDENCE.md); owner CLI outputs |
+| 2026-11-09T20:50Z | Codex / Metaharness | Clarify task evidence and peer transport in README. Format the changed adapter. Add diagnostic evidence and complete the tracker. Run final full `npm test` and diff whitespace check. Save a confined project fact through Total Recall. | All 94 tests pass in seven files, exit 0. Whitespace check passes. Fact indexed as fact-3ec3d6a0-5ad7-4436-aa4f-bd8ca1179159. Scoped items close after specs pass. Fleet work stays open. No install, remote write, commit or push. | Final Vitest output; Total Recall operation e8f387b7-37ff-42b8-91b5-cc9d54f300b9 |

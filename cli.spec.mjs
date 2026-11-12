@@ -1,7 +1,7 @@
-import { expect, it } from 'vitest';
-import { parseArgs, run } from './cli.mjs';
+import { expect, it, vi } from 'vitest';
+import { parseArgs, run, runDream } from './cli.mjs';
 it('supports host argv and direct arguments and exposes help without host imports', async () => {
-  expect(parseArgs(['node', 'cli', 'user-automations', 'list', '--local'])).toMatchObject({ command: 'list', localOnly: true });
+  expect(parseArgs(['node', 'cli', 'automations', 'list', '--local'])).toMatchObject({ command: 'list', localOnly: true });
   let output = ''; await run(['--help'], { write: text => { output += text; } }); expect(output).toContain('cancel <id>');
 });
 it.each([['list', '--bad'], ['list', '--source', 'wrong'], ['list', '--node'], ['show', '../path'], ['cancel', 'task-queue:00000000000000000000', '--node', 'x'], ['list', '--source', 'daemon', '--source', 'daemon']])('rejects invalid arguments %j', (...args) => expect(() => parseArgs(args)).toThrow());
@@ -9,4 +9,55 @@ it('show requires exactly one record and status preserves partial coverage', asy
   const deps = { packageRoot: '/unused', write: () => {}, inventory: async () => ({ schema_version: 1, complete: false, nodes: [{ node_id: 'n', status: 'partial', coverage: [{ source: 'daemon', status: 'error' }], automations: [] }] }) };
   await expect(run(['show', 'task-queue:00000000000000000000'], deps)).rejects.toThrow('not found');
   expect(await run(['status'], deps)).toMatchObject({ complete: false, nodes: [{ status: 'partial', counts: {} }] });
+});
+
+const supported = { status: 0, stdout: 'Usage: dream --all-brains --json', stderr: '' };
+const dreamSpawn = child => vi.fn().mockReturnValueOnce(supported).mockReturnValueOnce(child);
+it('runs all brains through core without a shell and preserves per-brain results', async () => {
+  const results = [{ brain: 'global', ok: true }, { brain: 'project', status: 'success' }];
+  const spawnSync = dreamSpawn({ status: 0, stdout: JSON.stringify({ results }) });
+  const setExitCode = vi.fn(), write = vi.fn();
+  expect(await run(['dream', '--all-brains', '--json'], { spawnSync, setExitCode, write })).toEqual({ ok: true, exit_code: 0, child_exit_code: 0, results });
+  expect(spawnSync.mock.calls.map(call => call.slice(0, 2))).toEqual([
+    ['total-recall', ['dream', '--help']], ['total-recall', ['dream', '--all-brains', '--json']],
+  ]);
+  expect(spawnSync.mock.calls[1][2]).toMatchObject({ shell: false, encoding: 'utf8', timeout: 1800000 });
+  expect(JSON.parse(write.mock.calls[0][0]).results).toEqual(results);
+  expect(setExitCode).not.toHaveBeenCalled();
+});
+it('refuses old core before it can ignore --all-brains', () => {
+  const spawn = vi.fn(() => ({ status: 0, stdout: 'dream --global --project' }));
+  expect(runDream(spawn)).toMatchObject({ ok: false, exit_code: 1, error: expect.stringContaining('does not support --all-brains') });
+  expect(spawn).toHaveBeenCalledTimes(1);
+});
+it.each([['dream'], ['dream', '--json'], ['dream', '--all-brains', '--local'], ['dream', '--all-brains', '--all-brains'], ['dream', '--all-brains', '--vault', '/x']])('rejects invalid dream arguments %j', (...args) => {
+  expect(() => parseArgs(args)).toThrow('dream requires --all-brains');
+});
+it('reports core failure status and partial brain results to the host', async () => {
+  const results = [{ brain: 'global', ok: true }, { brain: 'project', ok: false, error: 'unavailable' }];
+  const setExitCode = vi.fn();
+  const result = await run(['dream', '--all-brains'], { spawnSync: dreamSpawn({ status: 7, stdout: JSON.stringify({ results }), stderr: 'failed brain' }), setExitCode, write: () => {} });
+  expect(result).toMatchObject({ ok: false, exit_code: 7, child_exit_code: 7, results });
+  expect(setExitCode).toHaveBeenCalledWith(7);
+});
+it.each([
+  { status: 0, stdout: 'done' },
+  { status: 0, stdout: '{"results":[]}' },
+  { status: 0, stdout: '{"results":[null]}' },
+  { status: 0, stdout: '{"results":[{}]}' },
+  { status: 0, stdout: '{"results":[{"ok":false}]}' },
+  { status: 0, stdout: '{"results":[{"ok":true,"exit_code":1}]}' },
+  { status: 0, stdout: '{"ok":false,"results":[{"ok":true}]}' },
+  { status: 2, stderr: 'Unknown option --all-brains' },
+  { status: null, signal: 'SIGTERM' },
+  { status: null, error: Object.assign(Error('timed out'), { code: 'ETIMEDOUT' }) },
+])('never reports failed or missing dream results as success: %j', child => {
+  expect(runDream(dreamSpawn(child))).toMatchObject({ ok: false, exit_code: expect.any(Number) });
+});
+it('reports an unavailable core executable and help failures', () => {
+  expect(runDream(() => ({ status: null, error: Error('ENOENT') }))).toMatchObject({ ok: false, error: expect.stringContaining('ENOENT') });
+  expect(runDream(() => { throw Error('spawn failed'); })).toMatchObject({ ok: false, error: expect.stringContaining('spawn failed') });
+});
+it('reads one per-brain report among core log lines', () => {
+  expect(runDream(dreamSpawn({ status: 0, stdout: 'starting\n{"results":[{"brain":"global","ok":true}]}\n{"level":"info"}\n' }))).toMatchObject({ ok: true });
 });
