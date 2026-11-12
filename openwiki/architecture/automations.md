@@ -3,9 +3,6 @@ type: automation
 title: Automations Architecture
 description: Overview of automation sources, triggers, states, and outcomes across the Total Recall mesh.
 tags: [automation, scheduling, workflows, triggers, plugin-integration]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-09T22:09:53.084Z
 sources:
   - id: openwiki-source-1c790bd316e3cc571bf0425a
     resource: repo://adapters.mjs

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "runId": "54ff5e1f-dc7f-43f3-9764-4e521e4c32fb",
+  "mode": "update",
+  "phase": "generating",
+  "startedAt": "2026-11-12T21:01:57.241Z",
+  "language": "en",
+  "languageChanged": false,
+  "requiredRewritePages": [],
+  "initialPages": [
+    "/openwiki/architecture/automations.md",
+    "/openwiki/architecture/scheduler.md",
+    "/openwiki/quickstart.md"
+  ],
+  "sourceFingerprint": "sha256:44b4b55320156b7f66198b52a9367f7b8d6830e61bcf17ff0f481194b6557cff",
+  "targetGitHead": "8ce47e7d379f296350aa435ceedfeba1c4b29da2",
+  "actor": {
+    "producerActor": "openwiki/0.7.3",
+    "metadataModel": "deepseek/deepseek-chat"
+  },
+  "previousLastUpdate": {
+    "updatedAt": "2026-11-12T21:00:58.371Z",
+    "command": "update",
+    "gitHead": "71390787f902a9a59deccc0f83d9910c3a88bf2f",
+    "model": "deepseek/deepseek-chat",
+    "status": "interrupted",
+    "language": "en"
+  },
+  "baseGitHead": "71390787f902a9a59deccc0f83d9910c3a88bf2f",
+  "beforeContentSnapshot": "9fcbac551aa56f7ee223a973e8ad05c4c0f1ae979f9a6653c76f0a5ca46e5b2b",
+  "preparedWiki": {
+    "generatedProvenance": [
+      {
+        "page": "/openwiki/architecture/automations.md",
+        "bodyHash": "6fc840476024606bdd1fc20ebd61f4df85874263ea032db94240d6be21801e48",
+        "generated": {
+          "by": "openwiki/0.7.3",
+          "at": "2026-11-07T21:36:49.071Z"
+        }
+      },
+      {
+        "page": "/openwiki/architecture/scheduler.md",
+        "bodyHash": "60ee3d3b939e4d322bd158e668c6b64fb49a744d1bc9b61fbf4f190dedfe0224",
+        "generated": {
+          "by": "openwiki/0.7.3",
+          "at": "2026-11-07T21:36:49.071Z"
+        }
+      },
+      {
+        "page": "/openwiki/quickstart.md",
+        "bodyHash": "b1b61986ecc17262706b42da2b0c78daa4b2bbd11cef6b25e6c043064af870e0",
+        "generated": {
+          "by": "openwiki/0.7.3",
+          "at": "2026-11-07T21:36:49.071Z"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "5c24eb22-3753-4a38-bad2-21ec2b713306",
+        "path": "/openwiki/architecture/agent-runtime.md",
+        "title": "Agent Runtime",
+        "purpose": "Document the core runtime environment for agents, including initialization, execution, and lifecycle management.",
+        "seedPaths": [
+          "adapters.mjs",
+          "capability.spec.mjs",
+          "capability/"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/scheduler.md",
+          "/openwiki/concepts/capabilities.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "315703a2-718c-4af4-acb9-0362add29b3f",
+        "path": "/openwiki/architecture/scheduler.md",
+        "title": "Scheduler",
+        "purpose": "Describe the scheduling system for agent tasks, including task queuing, prioritization, and execution flow.",
+        "seedPaths": [
+          "scheduler.mjs",
+          "scheduler.spec.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/workflows/task-execution.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "a959cbf9-7de7-41d8-89dd-de6f78592df5",
+        "path": "/openwiki/concepts/capabilities.md",
+        "title": "Capabilities",
+        "purpose": "Explain the concept of agent capabilities, their registration, and how they are utilized during runtime.",
+        "seedPaths": [
+          "capability.spec.mjs",
+          "capability/"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/workflows/task-execution.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "0a299138-379e-4485-8736-79b596d59bd7",
+        "path": "/openwiki/workflows/task-execution.md",
+        "title": "Task Execution",
+        "purpose": "Outline the end-to-end workflow for task execution, from scheduling to completion, including error handling.",
+        "seedPaths": [
+          "scheduler.mjs",
+          "task-coverage.spec.mjs"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/scheduler.md",
+          "/openwiki/concepts/capabilities.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      },
+      {
+        "id": "068b11c2-dc7e-4b19-8c06-b8069fee50a0",
+        "path": "/openwiki/quickstart.md",
+        "title": "Quickstart",
+        "purpose": "Guide to navigate the OpenWiki structure and understand the repository's major systems and workflows.",
+        "seedPaths": [
+          "AGENTS.md",
+          "BRICK.md",
+          "README.md"
+        ],
+        "relatedPages": [
+          "/openwiki/architecture/agent-runtime.md",
+          "/openwiki/architecture/scheduler.md",
+          "/openwiki/concepts/capabilities.md"
+        ],
+        "instructions": [],
+        "status": "pending"
+      }
+    ],
+    "deletePages": []
+  }
+}
