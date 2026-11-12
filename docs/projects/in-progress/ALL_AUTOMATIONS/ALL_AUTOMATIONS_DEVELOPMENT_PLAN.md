@@ -90,3 +90,9 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 3. Reconcile each stored handled slot with exact-slot outcome events. Preserve the newest real outcome independently.
 4. Replace the peer credential mismatch with mesh-owned read transport and explicit partial metadata fallback. Use fixture specs for auth, failure, bounds and node isolation.
 5. Run `npm test`. Review the diff with `total-recall git`. Close only proven checkout tasks. Keep remote repair, Hermes placement and fleet execution proof open. The harness owns commits and pushes.
+
+## A-017 Receipt verification
+
+1. Confirm the installed CLI drops the existing failure output and capture the isolated suite baseline.
+2. Add an opt-in local terminal receipt to `show`. Reuse the existing event reader and reject other commands, remote use and nonterminal input. Verify dated selection and credential filtering.
+3. Run the owner suite on the Mac mini. Read the existing OpenWiki failure through the candidate's native CLI handler and record its outcome in the tracker.

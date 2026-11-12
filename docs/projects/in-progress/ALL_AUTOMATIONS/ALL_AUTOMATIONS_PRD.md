@@ -77,3 +77,7 @@ Declare `Dream every brain on this node` at `40 3 * * *`, with command `dream --
 Every installed plugin task runs on its declared placement on every enrolled node, and each run records an outcome; selected-node tasks without a node are reported as unplaced, never silently idle; peer inventory works over its normal path.
 ## TASK-COVERAGE-01 — task coverage
 Report selected-node tasks without a selected node as unplaced. Preserve invalid and disabled states. Keep missing peer placement evidence unknown. Report the latest real outcome and the outcome for the latest handled slot separately. An initialization marker or unmatched slot never proves execution. Read cloud and MacBook state through read-only `total-recall mesh exec`. Record failures and stale outcomes. Repair the peer inventory credential mismatch in this plugin. Preserve auth boundaries and partial metadata coverage. Add fixture specs for each behavior and pass `npm test`. Make no remote changes, commit or push. Fleet-wide execution proof remains open.
+
+## A-017 Local failed-run receipt
+
+Show the retained diagnostic, timeout and duration for one failed plugin task when the operator explicitly requests its receipt in a local terminal. Preserve the usual inventory and peer output. Omit diagnostic lines that carry credential labels or key material. A legacy receipt with no diagnostic must remain distinguishable from a successful run.

@@ -128,6 +128,10 @@ Batch verification: `npx vitest run` passed 76 tests in six files on 2026-11-09.
 
 Checkout verification: final `npm test` passed 94 tests in seven files at 20:49:53 UTC on 2026-11-09. Exit 0. Duration 10.39 seconds. `total-recall git diff --check` passed. The code-quality owner reports no repository config. The new specs use injected state and create no processes or files. This closes the scoped checkout work. It does not certify fleet execution.
 
+## A-017 Scheduled failure receipt readback
+
+- [x] Expose the selected failed task receipt in the local terminal and verify the existing OpenWiki receipt.
+
 ## Action Log
 | Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
 |---|---|---|---|---|
@@ -181,3 +185,6 @@ Checkout verification: final `npm test` passed 94 tests in seven files at 20:49:
 | 2026-11-09T20:47Z | Codex / Metaharness | Edit adapters.mjs and inventory.mjs. Update inventory fixtures and add task-coverage.spec.mjs. Run full `npm test` in this checkout. | 94 tests pass in seven files, exit 0. Fixtures cover unplaced/unknown/disabled tasks, canonical selection, unmatched and exact-slot outcomes, node isolation, fixed mesh reads, transport failures and partial metadata. No real credentials, remote execution or machine state in specs. | Vitest run at 20:47:25 UTC, duration 6.60 s |
 | 2026-11-09T20:48Z | Codex / Metaharness | Read remote daemon logs through mesh exec. Read code-quality config. Review source diff and retry `total-recall git diff --check` after a transient hook input EAGAIN. | MacBook last runs are October 30, then SIGTERM and EMFILE. Cloud log reports no entries. Old MacBook logs also report missing GitHub read:org scope and a refused cloud secrets endpoint. These are outside this item and remain unchanged. Quality config is null. Diff whitespace check passes. | [Diagnostic evidence](TASK_COVERAGE_01_EVIDENCE.md); owner CLI outputs |
 | 2026-11-09T20:50Z | Codex / Metaharness | Clarify task evidence and peer transport in README. Format the changed adapter. Add diagnostic evidence and complete the tracker. Run final full `npm test` and diff whitespace check. Save a confined project fact through Total Recall. | All 94 tests pass in seven files, exit 0. Whitespace check passes. Fact indexed as fact-3ec3d6a0-5ad7-4436-aa4f-bd8ca1179159. Scoped items close after specs pass. Fleet work stays open. No install, remote write, commit or push. | Final Vitest output; Total Recall operation e8f387b7-37ff-42b8-91b5-cc9d54f300b9 |
+
+| 2026-11-09T19:17Z | Codex | Audited the installed scheduler, SSSS event and CLI projection. Opened A-017 in sequence and saved project memory facts-e93d978c. | Baseline 51/51 at 5ea5397. The Nov 9 noon refresh failed. The existing show operation exposes exit status only. | [A-017 audit](ALL_AUTOMATIONS_AUDIT.md#a-017-scheduled-failure-receipt-readback) |
+| 2026-11-09T19:22Z | Codex | Verified the local terminal receipt through the native host child runner and ran the full Mac mini owner suite. | 53/53 passed. The noon run exited 1 after 185.55 s without timing out. Its 2 KB output tail excluded the Total Recall row. Manifest contract passed. The two native Home migration checks fail identically at the untouched base. | A-017; candidate `cli.spec.mjs` and `inventory.spec.mjs` |

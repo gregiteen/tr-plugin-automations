@@ -61,3 +61,10 @@ it('reports an unavailable core executable and help failures', () => {
 it('reads one per-brain report among core log lines', () => {
   expect(runDream(dreamSpawn({ status: 0, stdout: 'starting\n{"results":[{"brain":"global","ok":true}]}\n{"level":"info"}\n' }))).toMatchObject({ ok: true });
 });
+it('requires a local terminal for a failed plugin task receipt', async () => {
+  const id = 'plugin-tasks:00000000000000000000';
+  expect(() => parseArgs(['list', '--local', '--receipt'])).toThrow('requires show');
+  expect(() => parseArgs(['show', id, '--receipt'])).toThrow('requires show');
+  expect(parseArgs(['show', id, '--local', '--receipt'])).toMatchObject({ receipt: true });
+  await expect(run(['show', id, '--local', '--receipt'])).rejects.toThrow('requires a local terminal');
+});
