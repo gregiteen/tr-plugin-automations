@@ -84,8 +84,8 @@ describe('runDuePluginTasks', () => {
     ({ writeFixturePlugin } = await import(path.join(PACKAGE_ROOT, 'src/core/testing/plugin-fixture.mjs')));
   });
 
-  const pluginDir = () => path.join(root, '.agent', 'skills', 'total-recall', 'plugins', 'ticker');
-  const recordPath = () => path.join(root, '.agent', 'skills', 'total-recall', 'memory-vault', 'system', 'plugins', 'ticker.md');
+  const pluginDir = () => path.join(root, 'home-agent', 'skills', 'total-recall', 'plugins', 'ticker');
+  const recordPath = () => path.join(root, 'home-agent', 'skills', 'total-recall', 'memory-vault', 'system', 'plugins', 'ticker.md');
   let writeFixturePlugin;
   const writeManifest = (tasks) => writeFixturePlugin(pluginDir(), {
     id: 'ticker', name: 'Ticker', version: '1.0.0', description: 'Scheduled task fixture',
@@ -139,7 +139,7 @@ describe('runDuePluginTasks', () => {
     expect(alerts).toHaveLength(1);
     expect(alerts[0]).toMatchObject({ command: 'tick --deep --json', slot: '2026-09-22T12:10' });
     const { listVfsEvents } = await import(path.join(PACKAGE_ROOT, 'src/core/ssss-operation-service.mjs'));
-    const events = await listVfsEvents({ vaultRoot: path.join(root, '.agent', 'skills', 'total-recall', 'memory-vault') });
+    const events = await listVfsEvents({ vaultRoot: path.join(root, 'home-agent', 'skills', 'total-recall', 'memory-vault') });
     const run_ = events.map((e) => e.payload).find((p) => p?.kind === 'plugin.task_run');
     expect(run_).toMatchObject({ plugin_id: 'ticker', ok: false, exit_code: 1 });
     expect(run_.output_tail).toMatch(/Unknown subcommand/);

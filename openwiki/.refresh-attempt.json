@@ -1,12 +1,12 @@
 {
-  "startedAt": "2026-11-12T21:47:00.591Z",
-  "completedAt": "2026-11-12T21:52:01.816Z",
-  "sourceCommit": "e77c9fb80a258fadd5c1438ee7c147951def903a",
-  "action": "partial",
+  "startedAt": "2026-11-12T22:18:29.559Z",
+  "completedAt": "2026-11-12T22:23:14.908Z",
+  "sourceCommit": "fddb92c22eca91096da0a109c85955ee9964d39c",
+  "action": "refreshed",
   "mode": "update",
-  "exitCode": 1,
-  "signal": "SIGTERM",
+  "exitCode": 0,
+  "signal": null,
   "error": "",
-  "stdout": "",
+  "stdout": "Ingesting from LangSmith…\nLangSmith is not configured for this repository.\nResuming repository wiki planning\nDocumenting page 1 of 3 · /openwiki/architecture/automations.md\nDocumenting page 2 of 3 · /openwiki/architecture/scheduler.md\nDocumenting page 3 of 3 · /openwiki/quickstart.md\nFinalizing repository wiki\n",
   "stderr": ""
 }
