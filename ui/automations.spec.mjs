@@ -39,6 +39,35 @@ describe('Automations control ledger', () => {
     expect(element.host.run).toHaveBeenLastCalledWith('list', []);
   });
 
+  it('shows queue depth in the status line and highlights the warning only when reported', async () => {
+    const plain = mount(); await ready(plain);
+    expect(plain.shadowRoot.querySelector('.queue-depth')).toBeNull();
+    document.body.replaceChildren();
+    const calm = mount(vi.fn(async () => ({ ...fixture(), pendingCount: 3, queueDepthThreshold: 100, queueDepthWarning: false }))); await ready(calm);
+    const depth = calm.shadowRoot.querySelector('.status-line .queue-depth');
+    expect(depth.textContent).toBe('Queue depth 3 / 100');
+    expect(depth.classList.contains('bad')).toBe(false);
+    document.body.replaceChildren();
+    const hot = mount(vi.fn(async () => ({ ...fixture(), pendingCount: 101, queueDepthThreshold: 100, queueDepthWarning: true }))); await ready(hot);
+    const warning = hot.shadowRoot.querySelector('.status-line .queue-depth');
+    expect(warning.textContent).toBe('Queue depth warning · 101 / 100');
+    expect(warning.classList.contains('bad')).toBe(true);
+  });
+
+  it.each([
+    [{ pendingCount: 0, queueDepthThreshold: 100 }, 'Queue depth 0 / 100', false],
+    [{ pendingCount: 3 }, 'Queue depth 3 / — threshold not reported', false],
+    [{ queueDepthThreshold: 100 }, 'Queue depth — pending not reported / 100', false],
+    [{ queueDepthWarning: true }, 'Queue depth warning · — pending not reported / — threshold not reported', true],
+    [{ pendingCount: 101, queueDepthThreshold: 100, queueDepthWarning: 'true' }, 'Queue depth 101 / 100', false],
+  ])('preserves optional queue metadata without inventing values or warnings: %j', async (metadata, text, warned) => {
+    const element = mount(vi.fn(async () => ({ ...fixture(), ...metadata }))); await ready(element);
+    const depth = element.shadowRoot.querySelector('.status-line .queue-depth');
+    expect(depth.textContent).toBe(text);
+    expect(depth.classList.contains('bad')).toBe(warned);
+    expect(depth.dataset.queueWarning).toBe(String(warned));
+  });
+
   it('shows explicit node and source failures without invented tasks', async () => {
     const element = mount(); await ready(element); element.selectScreen('nodes');
     expect(element.shadowRoot.textContent).toContain('Remote node');
