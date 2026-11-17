@@ -39,6 +39,21 @@ describe('Automations control ledger', () => {
     expect(element.host.run).toHaveBeenLastCalledWith('list', []);
   });
 
+  it('shows queue depth in the status line and highlights the warning only when reported', async () => {
+    const plain = mount(); await ready(plain);
+    expect(plain.shadowRoot.querySelector('.queue-depth')).toBeNull();
+    document.body.replaceChildren();
+    const calm = mount(vi.fn(async () => ({ ...fixture(), pendingCount: 3, queueDepthThreshold: 100, queueDepthWarning: false }))); await ready(calm);
+    const depth = calm.shadowRoot.querySelector('.status-line .queue-depth');
+    expect(depth.textContent).toBe('Queue depth 3 / 100');
+    expect(depth.classList.contains('bad')).toBe(false);
+    document.body.replaceChildren();
+    const hot = mount(vi.fn(async () => ({ ...fixture(), pendingCount: 101, queueDepthThreshold: 100, queueDepthWarning: true }))); await ready(hot);
+    const warning = hot.shadowRoot.querySelector('.status-line .queue-depth');
+    expect(warning.textContent).toBe('Queue depth warning · 101 / 100');
+    expect(warning.classList.contains('bad')).toBe(true);
+  });
+
   it('shows explicit node and source failures without invented tasks', async () => {
     const element = mount(); await ready(element); element.selectScreen('nodes');
     expect(element.shadowRoot.textContent).toContain('Remote node');
