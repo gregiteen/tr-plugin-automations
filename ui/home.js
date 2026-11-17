@@ -255,8 +255,9 @@ export class AutomationsElement extends HTMLElement {
     const pending = this.inventory?.pendingCount;
     const threshold = this.inventory?.queueDepthThreshold;
     const queueWarning = this.inventory?.queueDepthWarning === true;
-    const queueDepth = this.phase === 'ready' && Number.isFinite(pending)
-      ? `<small class="queue-depth${queueWarning ? ' bad' : ''}" data-queue-warning="${queueWarning}">${queueWarning ? 'Queue depth warning · ' : 'Queue depth '}${escape(pending)} / ${Number.isFinite(threshold) ? escape(threshold) : '— threshold not reported'}</small>` : '';
+    const hasQueueDepth = Number.isFinite(pending) || Number.isFinite(threshold) || queueWarning;
+    const queueDepth = this.phase === 'ready' && hasQueueDepth
+      ? `<small class="queue-depth${queueWarning ? ' bad' : ''}" data-queue-warning="${queueWarning}">${queueWarning ? 'Queue depth warning · ' : 'Queue depth '}${Number.isFinite(pending) ? escape(pending) : '— pending not reported'} / ${Number.isFinite(threshold) ? escape(threshold) : '— threshold not reported'}</small>` : '';
     const inventoryJson = this.showInventoryJson ? `
       <label for="inventory-json-value">Inventory JSON</label>
       <p id="inventory-json-help" class="note">Copy the selection with your browser’s Copy command or Ctrl+C / ⌘C.</p>

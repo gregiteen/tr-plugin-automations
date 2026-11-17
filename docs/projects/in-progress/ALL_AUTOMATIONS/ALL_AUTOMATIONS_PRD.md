@@ -81,3 +81,7 @@ Report selected-node tasks without a selected node as unplaced. Preserve invalid
 ## A-017 Local failed-run receipt
 
 Show the retained diagnostic, timeout and duration for one failed plugin task when the operator explicitly requests its receipt in a local terminal. Preserve the usual inventory and peer output. Omit diagnostic lines that carry credential labels or key material. A legacy receipt with no diagnostic must remain distinguishable from a successful run.
+
+## QUEUE-STATUS-01 — Home queue depth
+
+Show inventory-owned `pendingCount / queueDepthThreshold` in the status line when queue metadata is available, including zero. Highlight only an explicit `queueDepthWarning: true`, even with missing counts. Mark unavailable values as not reported; omit the queue line when all queue metadata is absent. Run `npm test` and verify every test passes. Work only in this checkout; the harness owns commits.

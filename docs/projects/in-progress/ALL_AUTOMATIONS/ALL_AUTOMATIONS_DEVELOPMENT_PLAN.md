@@ -96,3 +96,9 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 1. Confirm the installed CLI drops the existing failure output and capture the isolated suite baseline.
 2. Add an opt-in local terminal receipt to `show`. Reuse the existing event reader and reject other commands, remote use and nonterminal input. Verify dated selection and credential filtering.
 3. Run the owner suite on the Mac mini. Read the existing OpenWiki failure through the candidate's native CLI handler and record its outcome in the tracker.
+
+## QUEUE-STATUS-01 — checkout verification
+
+1. Preserve existing queue rendering and extend its guard to partial metadata and standalone warnings.
+2. Verify zero, absent threshold/count, absent metadata and strict boolean warning behavior in the existing DOM suite.
+3. Run full `npm test` in place, join the process, inspect actual results and review `total-recall git diff --check`. Leave commits to the harness.

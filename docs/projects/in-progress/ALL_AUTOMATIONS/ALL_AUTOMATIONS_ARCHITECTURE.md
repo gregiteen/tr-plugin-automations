@@ -111,3 +111,7 @@ Request full peer inventory through mesh's `execMeshCommand` with the fixed comm
 ## A-017 Receipt boundary
 
 Reuse the existing SSSS event reader and automation ID. Bind the receipt lookup to the requested ID and require local terminal input in the existing read-only `show` operation. Keep receipt data out of default inventory, peer collection and browser commands. Resolve the most recent dated event across both existing brain scopes.
+
+## QUEUE-STATUS-01 — optional queue metadata
+
+`ui/home.js` reads queue fields directly from `this.inventory` during ready-state rendering. Render if either number is finite or the warning is explicitly true. Keep the existing escaped text, live status region and `.queue-depth.bad` styling. Do not infer the warning from the numeric ratio or alter the inventory owner.

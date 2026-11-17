@@ -142,3 +142,7 @@ Retain the scheduler and its placement rule. Replace the peer credential mismatc
 ## A-017 Scheduled failure receipt readback
 
 The Nov 9 noon OpenWiki task exited 1 on the Mac mini. The wiki checkpoint remained in planning, and the daemon warning kept only three unrelated skipped rows. `scheduler.mjs` stores a bounded `output_tail`, timeout and duration in the existing `plugin.task_run` event. `adapters.mjs` reads that event and retains only the time, state and exit code. The installed `show --local` confirmed the missing detail. Owner baseline `5ea5397` passed 51 tests in five files. [Node.js child process output and close behavior](https://nodejs.org/api/child_process.html)
+
+## QUEUE-STATUS-01 — scoped audit, 2026-11-17
+
+The checkout already renders finite `pendingCount / queueDepthThreshold` in the Home status line and highlights an explicit `queueDepthWarning: true`. Its pending-count guard hides a reported warning or threshold when the count is absent. Preserve optional metadata and show missing values explicitly. This UI-only change needs no integration changes. Verify the full in-place `npm test` result; do not commit.

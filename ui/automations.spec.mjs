@@ -54,6 +54,20 @@ describe('Automations control ledger', () => {
     expect(warning.classList.contains('bad')).toBe(true);
   });
 
+  it.each([
+    [{ pendingCount: 0, queueDepthThreshold: 100 }, 'Queue depth 0 / 100', false],
+    [{ pendingCount: 3 }, 'Queue depth 3 / — threshold not reported', false],
+    [{ queueDepthThreshold: 100 }, 'Queue depth — pending not reported / 100', false],
+    [{ queueDepthWarning: true }, 'Queue depth warning · — pending not reported / — threshold not reported', true],
+    [{ pendingCount: 101, queueDepthThreshold: 100, queueDepthWarning: 'true' }, 'Queue depth 101 / 100', false],
+  ])('preserves optional queue metadata without inventing values or warnings: %j', async (metadata, text, warned) => {
+    const element = mount(vi.fn(async () => ({ ...fixture(), ...metadata }))); await ready(element);
+    const depth = element.shadowRoot.querySelector('.status-line .queue-depth');
+    expect(depth.textContent).toBe(text);
+    expect(depth.classList.contains('bad')).toBe(warned);
+    expect(depth.dataset.queueWarning).toBe(String(warned));
+  });
+
   it('shows explicit node and source failures without invented tasks', async () => {
     const element = mount(); await ready(element); element.selectScreen('nodes');
     expect(element.shadowRoot.textContent).toContain('Remote node');
