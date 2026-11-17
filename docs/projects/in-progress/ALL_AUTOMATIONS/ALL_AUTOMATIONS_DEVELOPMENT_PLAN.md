@@ -91,6 +91,12 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 4. Replace the peer credential mismatch with mesh-owned read transport and explicit partial metadata fallback. Use fixture specs for auth, failure, bounds and node isolation.
 5. Run `npm test`. Review the diff with `total-recall git`. Close only proven checkout tasks. Keep remote repair, Hermes placement and fleet execution proof open. The harness owns commits and pushes.
 
+## QUEUE-DEPTH-01 — checkout steps
+
+1. Inspect the current CLI and inventory contracts; confirm the existing implementation against the request.
+2. Add regression specs for both commands, both record sources, empty queues, and counts of 100 and 101.
+3. Run `npm test` in this checkout, inspect the actual result and exit status, and record verification. Leave all changes uncommitted for the harness.
+
 ## A-017 Receipt verification
 
 1. Confirm the installed CLI drops the existing failure output and capture the isolated suite baseline.

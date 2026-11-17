@@ -139,6 +139,10 @@ The supplied task context names this item. The checkout has no matching section 
 - Cloud also reports a file-watcher limit error. Remote startup, upgrades, task placement and execution are outside this checkout job. Do not change remote state.
 Retain the scheduler and its placement rule. Replace the peer credential mismatch in this plugin. Keep core and auth unchanged. Review used mesh transport and auth contracts in installed source. Review the official [Node fetch documentation](https://nodejs.org/api/globals.html#fetch) for HTTP error handling. Specs must use fixtures only.
 
+## QUEUE-DEPTH-01 — checkout verification, 2026-11-17
+
+At `876d0bc`, `cli.mjs` already calculates queue depth for both `list` and `status`, preferring `inventory.records` and falling back to node automations. The suite passes 96 tests but has no queue-depth regression coverage. Verify both commands, both record sources, empty queues and the strict 100/101 boundary in this checkout; leave commits to the harness.
+
 ## A-017 Scheduled failure receipt readback
 
 The Nov 9 noon OpenWiki task exited 1 on the Mac mini. The wiki checkpoint remained in planning, and the daemon warning kept only three unrelated skipped rows. `scheduler.mjs` stores a bounded `output_tail`, timeout and duration in the existing `plugin.task_run` event. `adapters.mjs` reads that event and retains only the time, state and exit code. The installed `show --local` confirmed the missing detail. Owner baseline `5ea5397` passed 51 tests in five files. [Node.js child process output and close behavior](https://nodejs.org/api/child_process.html)

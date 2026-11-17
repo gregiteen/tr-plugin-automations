@@ -108,6 +108,10 @@ Read `task_nodes` through plugin-store and discovered plugin identities. Add `se
 Keep `last_handled_slot` as the stored marker. Include the observed slot in `last_run`. Add `last_handled_outcome` from an event with that exact slot. Report unknown when no matching event exists or the event has no boolean outcome. Do not repair canonical records during a read.
 Request full peer inventory through mesh's `execMeshCommand` with the fixed command `total-recall automations list --local --json`. Bound execution to fifteen seconds and parse versioned output. Do not interpolate a task or node into shell text. If execution fails or is unavailable, request `/api/mesh/plugins/installed` with mesh auth. Report that result as partial. Do not send a mesh-sync token to the PAT-protected plugin-run route. Do not weaken host auth or add another remote runner.
 
+## QUEUE-DEPTH-01 — summary projection
+
+Keep the shared summary calculation after inventory filtering and before the status projection removes automations. Prefer a records array, including an empty array; otherwise flatten node automations. Retain the existing implementation and exercise it through the exported CLI runner with fixture inventories.
+
 ## A-017 Receipt boundary
 
 Reuse the existing SSSS event reader and automation ID. Bind the receipt lookup to the requested ID and require local terminal input in the existing read-only `show` operation. Keep receipt data out of default inventory, peer collection and browser commands. Resolve the most recent dated event across both existing brain scopes.

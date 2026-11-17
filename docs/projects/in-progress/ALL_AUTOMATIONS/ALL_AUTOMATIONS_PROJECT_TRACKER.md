@@ -132,9 +132,16 @@ Checkout verification: final `npm test` passed 94 tests in seven files at 20:49:
 
 - [x] Expose the selected failed task receipt in the local terminal and verify the existing OpenWiki receipt.
 
+## QUEUE-DEPTH-01 — checkout verification
+
+Complete: the existing `cli.mjs:121-127` meets the request. Regression coverage verifies both commands, both record sources, mixed states, empty records, node aggregation and the strict 100/101 boundary. Final `npm test` passed all 100 tests in 7 files, exit 0, at 2026-11-17T06:24:25Z. The harness owns commits; all changes remain in this checkout.
+
 ## Action Log
+
 | Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
 |---|---|---|---|---|
+| 2026-11-17T06:24Z | Codex / Metaharness | Read ready Total Recall context, skills and owner CLI help; inspect CLI and inventory; add queue-depth regression specs; run final `npm test`; inspect source and diff. | 100 tests pass in 7 files, exit 0 (2.31 s). Initial `rg` discovery was blocked by the hook; used direct named-file reads instead. No CLI implementation change was needed. | `cli.mjs:121-127`, `cli.spec.mjs`, final Vitest output |
+| 2026-11-17T06:24Z | Codex / Metaharness | Run `total-recall git unmerged`. | Reports four existing unmerged harness branches and this uncommitted worktree. Left all branch and commit state unchanged as requested; harness owns integration. | Git plugin output |
 | 2026-10-30T03:34:47Z | Codex | Owner npm test before scoped changes | Exit 1; three own assertions pass, four injected suites fail | evidence/baseline.log |
 | 2026-10-30T03:40:56Z | Codex | Core focused baseline after declared dependency restoration | 47 pass, one provisioning failure; shared dependency tracked | ../SSSS_SKILL_PROPAGATION/evidence/registry-baseline.log |
 | 2026-10-30T03:48:02Z | Codex | Refresh context and preflight; inspect interrupted processes | ready:true; gate passes in core; no owned jobs remain | CLI outputs; audit §8 |

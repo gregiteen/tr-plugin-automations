@@ -11,6 +11,31 @@ it('show requires exactly one record and status preserves partial coverage', asy
   expect(await run(['status'], deps)).toMatchObject({ complete: false, nodes: [{ status: 'partial', counts: {} }] });
 });
 
+it.each(['list', 'status'])('%s reports queue depth from records or node automations', async command => {
+  for (const [pendingCount, queueDepthWarning] of [[0, false], [100, false], [101, true]]) {
+    const records = [
+      ...Array.from({ length: pendingCount }, (_, index) => ({ state: index % 2 ? 'pending' : 'queued' })),
+      ...['running', 'completed', 'failed', 'cancelled'].map(state => ({ state })),
+    ];
+    for (const inventory of [
+      { nodes: [{ automations: records.slice(0, 50) }, { automations: records.slice(50) }] },
+      { records, nodes: [{ automations: [{ state: 'pending' }] }] },
+    ]) {
+      const write = vi.fn();
+      const result = await run([command], { packageRoot: '/unused', write, inventory: async () => inventory });
+      const expected = { pendingCount, queueDepthThreshold: 100, queueDepthWarning };
+      expect(result).toMatchObject(expected);
+      expect(JSON.parse(write.mock.calls[0][0])).toMatchObject(expected);
+    }
+  }
+});
+
+it.each(['list', 'status'])('%s preserves an explicitly empty records array', async command => {
+  const inventory = { records: [], nodes: [{ automations: [{ state: 'pending' }, { state: 'queued' }] }] };
+  expect(await run([command], { packageRoot: '/unused', write: () => {}, inventory: async () => inventory }))
+    .toMatchObject({ pendingCount: 0, queueDepthThreshold: 100, queueDepthWarning: false });
+});
+
 const supported = { status: 0, stdout: 'Usage: dream --all-brains --json', stderr: '' };
 const dreamSpawn = child => vi.fn().mockReturnValueOnce(supported).mockReturnValueOnce(child);
 it('runs all brains through core without a shell and preserves per-brain results', async () => {
