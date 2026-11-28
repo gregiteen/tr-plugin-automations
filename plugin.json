@@ -79,6 +79,33 @@
         "effect": "write",
         "output": "json",
         "args": []
+      },
+      {
+        "name": "place",
+        "description": "Choose the mesh node that runs a plugin's selected-node scheduled tasks, or leave them unplaced",
+        "timeout_ms": 25000,
+        "effect": "write",
+        "output": "json",
+        "args": [
+          {
+            "name": "node",
+            "flag": "--node",
+            "type": "string",
+            "label": "Mesh hostname, or self"
+          },
+          {
+            "name": "task",
+            "flag": "--task",
+            "type": "string",
+            "label": "One task command (default: every selected-node task)"
+          },
+          {
+            "name": "off",
+            "flag": "--off",
+            "type": "boolean",
+            "label": "Remove the placement"
+          }
+        ]
       }
     ]
   },
