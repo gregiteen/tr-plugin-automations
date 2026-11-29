@@ -34,3 +34,19 @@ it('passes the installer validation from Total Recall core', async () => {
   const { validatePluginManifest } = await import('total-recall-brain/src/core/plugin-loader.mjs');
   expect(validatePluginManifest(manifest)).toMatchObject({ valid: true, errors: [] });
 });
+it('ships every local module that a shipped module imports', () => {
+  const { files } = read('./package.json');
+  const shipped = file => files.some(entry => entry === file || (entry.endsWith('/') && file.startsWith(entry)));
+  const seen = new Set(), queue = files.filter(file => file.endsWith('.mjs') || file.endsWith('.js'));
+  while (queue.length) {
+    const file = queue.shift();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    for (const [, spec] of source.matchAll(/(?:import|export)\s[^'"]*?from\s+['"](\.{1,2}\/[^'"]+)['"]|import\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g).map(m => [m[0], m[1] || m[2]])) {
+      const target = new URL(spec, new URL(file, import.meta.url)).pathname.slice(new URL('./', import.meta.url).pathname.length);
+      expect(shipped(target), `${file} imports ${target}, which package.json "files" leaves out`).toBe(true);
+      queue.push(target);
+    }
+  }
+});
