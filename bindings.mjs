@@ -49,14 +49,24 @@ export function asTasks(bindings) {
 
 async function loadCommandOwner(packageRoot, cwd) {
   const core = name => import(pathToFileURL(path.join(packageRoot, 'src', 'core', name + '.mjs')).href);
-  const [loader, activation] = await Promise.all([core('plugin-loader'), core('plugin-state')]);
-  const plugin = loader.getPlugin('composable-cli', cwd);
+  const [loader, activation, locator, dispatch, commands] = await Promise.all([
+    core('plugin-loader'), core('plugin-state'), core('brain-locate'),
+    core('composed-command-resolution'), core('cli-commands'),
+  ]);
+  const projectRoot = locator.detectProjectBrain(cwd)?.projectRoot ?? cwd;
+  const plugin = loader.getPlugin('composable-cli', projectRoot);
   if (!plugin?.valid || !activation.pluginExecutionEnabled(plugin, { projectRoot: cwd })) {
     throw new Error('Composable CLI must be installed and enabled in the command workspace');
   }
   const owner = name => import(pathToFileURL(path.join(plugin.dir, 'src', name + '.mjs')).href);
   const [resolution, registry] = await Promise.all([owner('resolve'), owner('registry')]);
-  return { ...resolution, ...registry };
+  const cliPath = name => {
+    if (Object.hasOwn(commands.CLI_COMMANDS, name) || ['secret', 'secrets', 'analytics'].includes(name)) return null;
+    if (loader.discoverPlugins(projectRoot).some(({ valid, manifest }) => valid && manifest.cli?.handler &&
+        [manifest.cli.command, manifest.cli.alias].includes(name))) return null;
+    return dispatch.resolveComposedCommand(name, dispatch.composedCommandDirectories(cwd));
+  };
+  return { ...resolution, ...registry, cliPath };
 }
 
 async function approvedCommand(root, cwd, name, loadOwner) {
@@ -67,6 +77,10 @@ async function approvedCommand(root, cwd, name, loadOwner) {
     throw new Error('No registered Composable CLI command named ' + name + ' in this workspace');
   }
   const source = fs.realpathSync(resolved.path);
+  const dispatched = owner.cliPath(name);
+  if (!dispatched || fs.realpathSync(dispatched) !== source) {
+    throw new Error('The Total Recall CLI resolves ' + name + ' to a different operation in this workspace');
+  }
   const record = owner.readRegistry(name, path.dirname(source));
   if (record?.name !== name || record.scope !== resolved.scope || !['read', 'write'].includes(record.risk)) {
     throw new Error('Scheduling requires a registered read or write command with matching scope');

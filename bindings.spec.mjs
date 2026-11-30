@@ -6,7 +6,7 @@ import path from 'node:path';
 import { asTasks, manageBinding, readBindings } from './bindings.mjs';
 import { parseArgs } from './cli.mjs';
 
-let home, cwd, source, record, spawn, options;
+let home, cwd, source, record, spawn, options, dispatched;
 const schedule = () => manageBinding('/runtime', { command: 'schedule', name: 'refresh', schedule: '0 9 * * 1' }, options);
 
 beforeEach(() => {
@@ -14,6 +14,7 @@ beforeEach(() => {
   cwd = path.join(home, 'project with spaces');
   fs.mkdirSync(cwd);
   source = path.join(cwd, 'refresh.mjs');
+  dispatched = source;
   fs.writeFileSync(source, 'export default function refresh() {}');
   record = { name: 'refresh', scope: 'project', risk: 'write',
     code_sha256: createHash('sha256').update(fs.readFileSync(source)).digest('hex') };
@@ -23,6 +24,7 @@ beforeEach(() => {
     loadOwner: async () => ({
       detectShadow: () => {},
       resolveCommand: () => ({ path: source, scope: 'project' }),
+      cliPath: () => dispatched,
       readRegistry: () => record,
     }),
   };
@@ -66,6 +68,13 @@ it('refuses changed source, gated commands, and malformed cron without executing
   await expect(schedule()).rejects.toThrow(/registered read or write/);
   await expect(manageBinding('/runtime', { command: 'schedule', name: 'refresh', schedule: ',0 9 * * 1' }, options))
     .rejects.toThrow(/Invalid cron field/);
+  expect(spawn).not.toHaveBeenCalled();
+});
+
+it('refuses to run when the CLI stops dispatching to the registered command', async () => {
+  const binding = await schedule();
+  dispatched = null;
+  await expect(manageBinding('/runtime', { command: 'run', name: binding.id }, options)).rejects.toThrow(/different operation/);
   expect(spawn).not.toHaveBeenCalled();
 });
 
