@@ -165,10 +165,9 @@ describe('runDuePluginTasks', () => {
   it('runs nothing for a plugin switched off, and resumes when it is on again', async () => {
     const plugin = () => realCore.discoverPlugins(root).find((p) => p.id === 'ticker');
     await realCore.patchPluginRecord(plugin(), { task_runs: { 'tick --deep --json': '2026-01-01T12:00' } });
-    const { setPluginActive } = await import(path.join(PACKAGE_ROOT, 'src/core/plugin-activation.mjs'));
-    await setPluginActive('ticker', false, { projectRoot: root });
+    await realCore.patchPluginRecord(plugin(), { runtime_enabled: false });
     expect(await run(new Date(2026, 0, 1, 12, 10))).toEqual([]);
-    await setPluginActive('ticker', true, { projectRoot: root });
+    await realCore.patchPluginRecord(plugin(), { runtime_enabled: true });
     expect(await run(new Date(2026, 0, 1, 12, 10))).toHaveLength(1);
   });
 });

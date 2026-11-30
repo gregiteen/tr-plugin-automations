@@ -145,7 +145,7 @@ it('lists the dream task with its newest real outcome across local brains', asyn
   const task = manifest.tasks[0];
   const event = (at, ok, exit_code) => ({ timestamp: at, payload: { kind: 'plugin.task_run', plugin_id: manifest.id, command: task.command, ok, exit_code } });
   const adapters = await sourceAdapters({ node_id: 'local', projectRoot: '/isolated',
-    brains: [{ brainDir: '/global' }, { brainDir: '/project' }],
+    home: '/isolated', brains: [{ brainDir: '/global' }, { brainDir: '/project' }],
     modules: {
       'plugin-store': { listInstalledPlugins: () => [{ ...manifest, tasks: [{ ...task, last_run: '2026-11-09T03:40' }], activation: { enabled: true } }] },
       'ssss-operation-service': { listVfsEvents: async ({ vaultRoot }) => vaultRoot.startsWith('/global')
