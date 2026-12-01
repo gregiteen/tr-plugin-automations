@@ -244,3 +244,15 @@ Goal: document the local workflow and capture evidence for the supported path.
 - 2026-12-01T20:55:12Z — Codex verified the scheduled-maintenance refresh to SSSS 0.14.8 in the manifest, lockfile and installed engine. The full test suite and plugin compliance passed. This dependency-only commit keeps the current plugin version.
 
 - 2026-12-01T21:03:44Z — Codex. Fleet status at 21:00Z showed seven supported sources healthy on each reachable node. A read-only Metaharness audit confirmed there is no manifest-task rerun CLI and no manual command writes its cron receipt. The Mini SSSS repair verified 69 of 72 stale receipts. The three remaining receipts belong to excluded checkouts.
+
+- 2026-12-01T21:12:20Z — Owner and scaffold evidence
+- Codex verified SSSS 0.14.8 on all 34 audited owner main branches and all 37 Mini shared consumer manifests. The owner gate commands passed. Mesh and OKF needed their locked development trees restored on the Mini. The Mini independently verified 69 repaired scaffold receipts and skipped three excluded checkout paths. Released the pin updates through the owners’ main branches and committed the automatically refreshed CLI-first instructions in 24 owners.
+- Codex ran `total-recall git unmerged` in each audited owner. These 13 existing branches and worktrees hold work outside the audited main branches:
+  - 2 branches or worktrees hold work not in the default branch: ~/github/tr-plugin-ai-models: branch meta-harness/route-mwkarb3q-1-claude (+1); branch meta-harness/route-mwkarb3q-2-codex (+2).
+  - 2 branches or worktrees hold work not in the default branch: ~/github/tr-plugin-auth: branch codex/auth-credential-maintenance-candidate (+2); branch meta-harness/route-mx2ebm7c-1-codex (+1).
+  - 4 branches or worktrees hold work not in the default branch: ~/github/tr-plugin-automations: branch meta-harness/route-mwkart9j-1-claude (+1); branch meta-harness/route-mwkart9j-2-codex (+2); branch meta-harness/route-mwkazs7v-1-claude (+1); branch meta-harness/route-mwkazs7v-2-codex (+2).
+  - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-design: branch wip/sweep-2026-12-01 (+1).
+  - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-domains: worktree ~/Documents/Codex/2026-11-20/task/domains-billing-review (5 uncommitted).
+  - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-embeddings: branch wip/sweep-2026-12-01 (+1).
+  - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-meta-harness: branch meta-harness/route-mwvu17bz-1-dsh (+1, not pushed).
+  - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-skill-manager: branch fix/skip-missing-skill-root (+2).
