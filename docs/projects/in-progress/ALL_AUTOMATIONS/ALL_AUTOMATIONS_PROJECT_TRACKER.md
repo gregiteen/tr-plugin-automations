@@ -242,3 +242,5 @@ Goal: document the local workflow and capture evidence for the supported path.
 - 2026-12-01T20:40Z | Codex | Reproduced the failed Jobs binding by ID. | The approved source belongs to Portfolio Site. The original receipt reports no registered command in the bound workspace. Manual readback alternated between a missing registration and changed approval. The owning workspace is excluded from this repair.
 
 - 2026-12-01T20:55:12Z — Codex verified the scheduled-maintenance refresh to SSSS 0.14.8 in the manifest, lockfile and installed engine. The full test suite and plugin compliance passed. This dependency-only commit keeps the current plugin version.
+
+- 2026-12-01T21:03:44Z — Codex. Fleet status at 21:00Z showed seven supported sources healthy on each reachable node. A read-only Metaharness audit confirmed there is no manifest-task rerun CLI and no manual command writes its cron receipt. The Mini SSSS repair verified 69 of 72 stale receipts. The three remaining receipts belong to excluded checkouts.
