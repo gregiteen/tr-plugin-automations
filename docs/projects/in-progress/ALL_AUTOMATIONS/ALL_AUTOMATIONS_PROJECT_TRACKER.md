@@ -222,7 +222,9 @@ Goal: document the local workflow and capture evidence for the supported path.
 
 - [x] Reproduce the fleet read timeout and identify the late source filter and unsupported provider projection.
 - [x] Scope collectors and peer requests, verify source isolation, and expose the owner’s managed process status.
-- [ ] Verify the installed candidate on each reachable peer and recheck the main brain’s fleet view.
+- [x] Verify the installed 1.4.2 candidate on each reachable peer and recheck the main brain’s fleet view.
+- [ ] Verify Linux user timer coverage from the Mini after the session-bus repair.
 
 - `2026-11-30T23:56Z` | Codex | Audited the installed Mini read and the source. Full read recovered on isolated retry, but concurrent filtered requests reached the same full inventory path. Confirmed the MetaHarness process manager exposes real records. The launch plan carries the full fleet and native wake acceptance requirements.
 - `2026-11-30T23:59Z` | Codex | Ran both configured owner checks against the isolated 1.4.2 candidate. All 123 tests passed across nine suites and plugin compliance reported zero findings. A live local candidate read returned two locally owned terminal records through the installed MetaHarness owner. The rollout will include the already-running Mini scheduler and Dream changes to preserve that behavior on the candidate.
+- `2026-12-01T00:02Z` | Codex | Verified identical 1.4.2 installs on the Mini, MacBook and cloud. All eight concurrent source queries returned within 19.02 seconds, and the unfiltered inventory completed in 12.03 seconds. Four locally owned MetaHarness process records projected from the three nodes. The SSH probe proved the cloud could read user timers with systemd's local user bus.

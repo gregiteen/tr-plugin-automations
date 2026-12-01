@@ -1,12 +1,29 @@
 import { describe, expect, it } from 'vitest';
 import { meshAutomationInventory, filterInventory, parseInventoryOutput } from './inventory.mjs';
-import { collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, SOURCES } from './adapters.mjs';
+import { collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, operatingSystem, SOURCES } from './adapters.mjs';
 import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync(new URL('./plugin.json', import.meta.url), 'utf8'));
 const self = { hostname: 'local', ip: '100.64.0.2', self: true, online: true };
 const config = { globalAgentDir: '/isolated', getActiveBrains: () => ({ global: { brainDir: '/isolated/brain', layer: 'global' } }) };
 const local = { automations: [], coverage: SOURCES.map(source => ({ source, status: 'ok' })) };
 const base = { self, nodes: [self], local, mesh: { listEnrichedMeshNodes: () => [self] }, peerUrl: (ip, route, port) => `http://${ip}:${port}${route}`, fetchImpl: async () => { throw Error('unexpected fetch'); }, authorization: 'Bearer fixture' };
+
+it.each([
+  [{}, ['--user', '--machine=@.host']],
+  [{ XDG_RUNTIME_DIR: '/existing/user/runtime' }, ['--user']],
+])('reads user timers in Linux with session environment %j', async (env, expectedScope) => {
+  const userCalls = [];
+  const result = await operatingSystem({
+    env, node_id: 'linux', platform: 'linux',
+    runCommand: async (file, argv) => {
+      if (file !== 'systemctl' || !argv.includes('--user')) return '';
+      userCalls.push(argv.slice(0, expectedScope.length));
+      return argv.includes('list-unit-files') ? 'cleanup.timer enabled enabled' : 'cleanup.timer loaded active waiting';
+    },
+  });
+  expect(userCalls).toEqual([expectedScope, expectedScope]);
+  expect(result).toMatchObject({ status: 'ok', records: [{ origin: 'systemd:user:cleanup.timer', state: 'active' }] });
+});
 
 it('keeps handled slots separate from execution evidence and preserves disabled state', () => {
   const [record] = scheduledTasks([{ id: 'x', activation: { enabled: false }, tasks: [{ command: 'run', schedule: '* * * * *', last_run: 'slot' }] }], { node_id: 'n' });

@@ -126,8 +126,10 @@ export async function operatingSystem(ctx) {
       } }));
     }
   } else if (ctx.platform === 'linux') {
-    for (const scope of ['system', 'user']) {
-      const scopeArgs = scope === 'user' ? ['--user'] : [];
+    const env = ctx.env || process.env;
+    const userScope = env.DBUS_SESSION_BUS_ADDRESS || env.XDG_RUNTIME_DIR
+      ? ['--user'] : ['--user', '--machine=@.host'];
+    for (const [scope, scopeArgs] of [['system', []], ['user', userScope]]) {
       try {
         const [installed, loaded] = await Promise.all([
           run('systemctl', [...scopeArgs, 'list-unit-files', '--type=timer', '--no-legend', '--no-pager']),
