@@ -1,0 +1,13 @@
+# COMPOSED_COMMAND_AUTOMATIONS — Architecture
+
+> **Project Prefix**: `COMPOSED_COMMAND_AUTOMATIONS`
+> **Kanban State**: 🏗️ In Progress
+> **Author**: Codex
+> **Date**: 2026-11-29
+> **Based on audit**: [COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md](COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md) (Complete)
+
+## Ownership and data
+
+Composable CLI remains the command authoring and dispatch surface. Automations stores one validated local definition per workspace command. Its existing daemon adds those bindings to the same plugin task loop and VFS receipt path as manifest tasks. Execution re-resolves the registered command and verifies the approved source digest in the original working directory. The child is the existing Total Recall CLI invoked with arguments only. Interactive, unregistered or risk-gated command forms require a separate execution path.
+
+The binding has one identity per workspace and command. Atomic replacement isolates changes to the named binding. A removed or stale binding cannot silently run another command. The CLI and daemon share the same runner. Existing manifest tasks and peer inventory contracts remain supported.
