@@ -17,7 +17,7 @@ it('declares the Automations identity and keeps the owned-command gate', () => {
   expect(HELP).toContain('Usage: total-recall automations');
 });
 it('schedules one dream task per node and keeps decay within dream', () => {
-  expect(manifest.tasks).toEqual([{ intent: 'Dream every brain on this node', schedule: '0,20,40 3-6 * * *', command: 'dream --all-brains --scheduled', placement: 'per-node' }]);
+  expect(manifest.tasks).toEqual([{ intent: 'Dream every brain on this node', schedule: '0,10,20,30,40,50 3-6 * * *', command: 'dream --all-brains --scheduled', placement: 'per-node' }]);
   const task = manifest.tasks[0];
   expect(splitTaskCommand(task.command)).toEqual({ subcommand: 'dream', args: ['--all-brains', '--scheduled'] });
   expect(parseArgs(['node', 'handler', 'automations', 'dream', '--all-brains', '--scheduled'])).toEqual({ command: 'dream', scheduled: true });

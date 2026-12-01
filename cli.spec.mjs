@@ -114,6 +114,15 @@ it('returns the nightly cycle as failed after its per-brain recovery attempt als
   expect(await advanceDreamCycle(options)).toMatchObject({ ok: true, status: 'in-progress', remaining: 1 });
   expect(await advanceDreamCycle(options)).toMatchObject({ ok: false, status: 'failed', failed: [{ brain: '/fixture/repo', error: 'fixture still unavailable' }] });
 });
+it('preserves successful checkpoints and recovers exhausted legacy attempts after a worker upgrade', async () => {
+  const targets = [{ brainDir: '/first', root: '/first' }, { brainDir: '/second', root: '/second' }];
+  let state = { records: { '/first': { ok: true, attempts: 1 }, '/second': { ok: false, attempts: 2, error: 'timed out' } } };
+  const store = { read: () => structuredClone(state), write: value => { state = structuredClone(value); } };
+  const run = vi.fn(async () => ({ ok: true }));
+  expect(await advanceDreamCycle({ targets, store, run })).toMatchObject({ status: 'success', succeeded: 2, remaining: 0 });
+  expect(run).toHaveBeenCalledExactlyOnceWith(targets[1], 90_000);
+  expect(state.records['/first'].attempts).toBe(1);
+});
 it('requires a local terminal for a failed plugin task receipt', async () => {
   const id = 'plugin-tasks:00000000000000000000';
   expect(() => parseArgs(['list', '--local', '--receipt'])).toThrow('requires show');

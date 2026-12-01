@@ -202,6 +202,12 @@ describe('runDuePluginTasks', () => {
     expect(calls).toHaveLength(2);
     expect(alerts).toEqual([]);
   });
+  it('records a handled review with its explicit request and zero exit code', async () => {
+    await run(new Date(2026, 8, 22, 12, 1));
+    nextResult = { ok: true, exitCode: 0, stdout: '{"status":"review","reviewSummary":"Review the package scope."}' };
+    const [review] = await run(new Date(2026, 8, 22, 12, 12));
+    expect(review).toMatchObject({ ok: true, exitCode: 0, needsReview: true, reviewSummary: 'Review the package scope.' });
+  });
 
   it('records its deadline when a child emitted idle and closed with exit zero', async () => {
     await run(new Date(2026, 8, 22, 12, 5));

@@ -197,7 +197,8 @@ export async function runDuePluginTasks(options) {
       const { result, attempts, first } = await runTask(core, plugin, { subcommand, args, cwd: projectRoot, timeoutMs: taskTimeoutMs(task, plugin.manifest) });
       const response = responseBody(result);
       const declaredStatus = response?.status;
-      const review = result.exitCode === 2 && declaredStatus === 'review';
+      const review = !result.timedOut && declaredStatus === 'review' && (result.ok || result.exitCode === 2);
+      const reviewSummary = review && typeof response.reviewSummary === 'string' ? response.reviewSummary.slice(0, 300) : null;
       const inProgress = result.ok && ['in-progress', 'idle'].includes(declaredStatus);
       const ok = !result.timedOut && (result.ok || review);
       const exitCode = result.timedOut ? TASK_TIMEOUT_EXIT_CODE : result.exitCode;
@@ -216,6 +217,7 @@ export async function runDuePluginTasks(options) {
         : result.output;
       const entry = { plugin: plugin.id, command: task.command, slot, ok, exitCode, timedOut: !!result.timedOut, tail: ok ? '' : outputTail(output) };
       if (review) entry.needsReview = true;
+      if (reviewSummary) entry.reviewSummary = reviewSummary;
       if (inProgress) entry.outcome = declaredStatus;
       if (attempts > 1) entry.attempts = attempts;
       results.push(entry);
@@ -236,6 +238,7 @@ export async function runDuePluginTasks(options) {
             duration_ms: result.durationMs,
             output_tail: String(output || '').slice(-TAIL_BYTES),
             outcome: inProgress ? declaredStatus : review ? 'review' : ok ? 'success' : 'failed',
+            ...(reviewSummary && { review_summary: reviewSummary }),
             attempts,
             ...(first ? { first_attempt: { exit_code: first.exitCode, output_tail: String(first.output || '').slice(-TAIL_BYTES) } } : {}),
             ...(previousIncident && !incident ? { recovered_from: previousIncident.firstSlot } : {}),

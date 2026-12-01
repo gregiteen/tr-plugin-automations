@@ -263,3 +263,7 @@ Goal: document the local workflow and capture evidence for the supported path.
 - Codex verified at 21:39Z that seven sources on the Mini, MacBook and cloud were healthy. Managed agent-platform coverage remains partial. The Mini monitor passed at 21:36Z and Telegram was idle with exit 0 at 21:38Z. Docs refresh, Git maintenance and harness maintenance passed their direct live runs. The daily cron receipts remain from before the repairs. The Jobs composed binding still points to the excluded Portfolio Site workspace.
 
 - 2026-12-01T21:43:12Z — Codex verified the finished SSSS rollout from each live plugin inventory. All 108 engine declarations are 0.14.8. The Mini verified 37 direct installs, the MacBook verified 35 and the cloud verified 34. Cloud Deploy and Domains declare 0.14.8 and have no direct dependency tree. Cloud DSH fast-forwarded to owner main and its headless health check passed. The cloud Plugin Manager installed from owner Git and completed its inventory compile. Both declared and resolved 0.14.8.
+
+- 2026-12-01T21:47Z — Codex. Followed the saved Dream checkpoint to per-brain ingestion and surface compile logs. The Automations worker owns continuation and the Core cycle owns per-brain work.
+
+- 2026-12-01T22:01Z — Codex. Automations 1.4.9 passed 140 tests. Covered checkpoint migration, overnight continuation, cancellation provenance, and successful scheduled commands that return a review request.

@@ -216,7 +216,7 @@ it('cancels only an exact current local task via owner and refuses stale or arbi
     listTasks: () => [{ slug: 'task', status }],
     getTask: () => ({ slug: 'task', status }),
     async cancelTask(queueDir, slug, args) {
-      expect([queueDir, slug, args]).toEqual(['/isolated', 'task', { expectedStatus: 'pending' }]);
+      expect([queueDir, slug, args]).toEqual(['/isolated', 'task', { expectedStatus: 'pending', reason: 'Task cancelled by automations cancel' }]);
       status = 'cancelled';
       return { success: true };
     },
@@ -263,7 +263,7 @@ it('lists the dream task with its newest real outcome across local brains', asyn
     } });
   const [record] = await adapters['plugin-tasks']();
   expect(record).toMatchObject({ node_id: 'local', plugin_id: 'automations', command: 'dream --all-brains --scheduled', placement: 'per-node',
-    schedule: '0,20,40 3-6 * * *', last_handled_slot: '2026-11-09T03:40', last_run: { at: '2026-11-09T03:42:00Z', state: 'failed', exit_code: 7 } });
+    schedule: '0,10,20,30,40,50 3-6 * * *', last_handled_slot: '2026-11-09T03:40', last_run: { at: '2026-11-09T03:42:00Z', state: 'failed', exit_code: 7 } });
 });
 
 it('keeps dream outcomes separate for each mesh node', async () => {

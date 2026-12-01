@@ -135,3 +135,7 @@ Validate requested sources through the existing source allowlist at the CLI and 
 Without session bus environment, use systemd's local-machine user-bus selector for the invoking user. Use the ordinary user scope from a configured session and retain partial coverage for unavailable managers.
 
 In a full read, drain operating-system subprocesses before the synchronous plugin-task scan. Other collectors can proceed concurrently. Use an abort signal for subprocess deadlines so a deadline cannot silently look like a successful empty result.
+
+### Scheduled Dream completion
+
+Keep one serial leased Dream worker and checkpoint each outcome. Use Core’s scheduled maintenance path for local compilation and included-plan decay. Refresh legacy failures after the worker upgrade and preserve successful checkpoints.

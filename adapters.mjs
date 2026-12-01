@@ -211,6 +211,7 @@ export async function sourceAdapters(ctx) {
       const outcome = event => ({ at: event.at || event.slot || null, slot: event.slot || null,
         state: event.timed_out ? 'failed' : ['review', 'in-progress', 'idle'].includes(event.outcome) ? event.outcome : event.ok === true ? 'success' : event.ok === false ? 'failed' : 'unknown',
         exit_code: event.timed_out ? TASK_TIMEOUT_EXIT_CODE : event.exit_code ?? null,
+        ...(typeof event.review_summary === 'string' ? { review_summary: text(event.review_summary) } : {}),
         ...(Number.isInteger(event.attempts) ? { attempts: event.attempts } : {}),
         ...(event.recovered_from ? { recovered_from: event.recovered_from } : {}),
       });
@@ -327,7 +328,7 @@ export async function cancelAutomation(packageRoot, id, options = {}) {
     if (!task) continue;
     if (task.status !== 'pending') throw new Error('Task is no longer pending');
     if (!await canCancelPending(tasks, queueDir)) throw new Error('This host cannot safely cancel a pending task');
-    const result = await tasks.cancelTask(queueDir, task.slug, { expectedStatus: 'pending' });
+    const result = await tasks.cancelTask(queueDir, task.slug, { expectedStatus: 'pending', reason: 'Task cancelled by automations cancel' });
     if (!result.success) throw new Error(result.error || 'Task cancellation failed');
     if (tasks.getTask(queueDir, task.slug)?.status !== 'cancelled') throw new Error('Task owner did not confirm cancellation');
     return { success: true, id, state: 'cancelled' };

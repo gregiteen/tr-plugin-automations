@@ -106,3 +106,7 @@ A request for one automation source reads only that source on each node. Each pe
 Linux inventory must read the current user's timers from an authenticated mesh session when the user's local systemd manager is available.
 
 A full read preserves operating-system records available in a source-only read. A subprocess abort remains visible in coverage.
+
+### Scheduled Dream completion
+
+Carry the same Dream cycle forward through bounded scheduled slices until it reaches a terminal outcome. Report per-brain failures and avoid repeating daemon-owned session ingest.

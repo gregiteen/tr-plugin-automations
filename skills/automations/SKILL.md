@@ -37,6 +37,10 @@ A failed composed command reports its exit code, signal or runner error.
 `stderr_tail` contains up to 1,000 characters of redacted child stderr when
 available. Scheduled failures carry the same diagnostics in the local receipt.
 
+Scheduled Dream jobs checkpoint per-brain results and resume after each bounded
+slice. A handled review outcome can carry the owner's review summary even when
+the job exits successfully.
+
 A routine failed run is recorded before escalation. When the owner returns
 `error.retryable: true`, the scheduler attempts one safe replay. Other routine
 failures get their next scheduled run before one escalation per incident.
