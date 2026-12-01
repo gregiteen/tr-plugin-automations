@@ -174,9 +174,21 @@ describe('runDuePluginTasks', () => {
     expect(review).toMatchObject({ ok: true, needsReview: true });
     nextResult = { ok: false, exitCode: null, timedOut: true, stdout: '{"error":{"retryable":true}}' };
     const [timeout] = await run(new Date(2026, 8, 22, 12, 22));
-    expect(timeout).toMatchObject({ ok: false, timedOut: true });
+    expect(timeout).toMatchObject({ ok: false, exitCode: 124, timedOut: true });
     expect(calls).toHaveLength(2);
     expect(alerts).toEqual([]);
+  });
+
+  it('records its deadline when a child emitted idle and closed with exit zero', async () => {
+    await run(new Date(2026, 8, 22, 12, 5));
+    nextResult = { ok: false, exitCode: 0, timedOut: true, stdout: '{"ok":true,"status":"idle"}' };
+    const [timeout] = await run(new Date(2026, 8, 22, 12, 12));
+    expect(timeout).toMatchObject({ ok: false, exitCode: 124, timedOut: true });
+    const { listVfsEvents } = await import(path.join(PACKAGE_ROOT, 'src/core/ssss-operation-service.mjs'));
+    const events = await listVfsEvents({ vaultRoot: path.join(root, 'home-agent', 'skills', 'total-recall', 'memory-vault') });
+    expect(events.map(event => event.payload)).toContainEqual(expect.objectContaining({
+      kind: 'plugin.task_run', ok: false, outcome: 'failed', exit_code: 124, child_exit_code: 0, timed_out: true,
+    }));
   });
 
   it('runs a selected-node task only on the configured mesh node', async () => {

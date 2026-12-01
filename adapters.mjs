@@ -7,6 +7,7 @@ import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { collectSources } from './capability/index.mjs';
 import { asTasks, readBindings } from './bindings.mjs';
+import { TASK_TIMEOUT_EXIT_CODE } from './scheduler.mjs';
 
 const exec = promisify(execFile);
 export const SOURCES = Object.freeze(['plugin-tasks', 'task-queue', 'research-queue', 'daemon', 'workflows', 'composed-commands', 'operating-system', 'agent-platforms']);
@@ -27,6 +28,9 @@ function failureReceipt(event) {
     .join('\n');
   return {
     timed_out: Boolean(event.timed_out),
+    ...(event.timed_out
+      ? { child_exit_code: Object.hasOwn(event, 'child_exit_code') ? event.child_exit_code : event.exit_code ?? null }
+      : {}),
     duration_ms: Number.isFinite(event.duration_ms) ? event.duration_ms : null,
     output_tail: output || null,
   };
@@ -208,8 +212,8 @@ export async function sourceAdapters(ctx) {
       }
       const eventTime = event => Date.parse(event.at || event.slot || '') || 0;
       const outcome = event => ({ at: event.at || event.slot || null, slot: event.slot || null,
-        state: ['review', 'in-progress', 'idle'].includes(event.outcome) ? event.outcome : event.ok === true ? 'success' : event.ok === false ? 'failed' : 'unknown',
-        exit_code: event.exit_code ?? null,
+        state: event.timed_out ? 'failed' : ['review', 'in-progress', 'idle'].includes(event.outcome) ? event.outcome : event.ok === true ? 'success' : event.ok === false ? 'failed' : 'unknown',
+        exit_code: event.timed_out ? TASK_TIMEOUT_EXIT_CODE : event.exit_code ?? null,
         ...(Number.isInteger(event.attempts) ? { attempts: event.attempts } : {}),
         ...(event.recovered_from ? { recovered_from: event.recovered_from } : {}),
       });

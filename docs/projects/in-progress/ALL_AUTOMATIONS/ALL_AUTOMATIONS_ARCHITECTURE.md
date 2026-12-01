@@ -1,5 +1,11 @@
 # ALL_AUTOMATIONS — Architecture
 
+## Scheduled timeout follow-up
+
+The scheduler writes the effective exit code to the existing VFS event and retains the child exit code on timeout. Inventory uses the stored timeout flag to normalize earlier events and exposes the child status in the local failure receipt. The single-record CLI scopes collection to the source encoded in the ID.
+
+Collect peer results concurrently and drain the SSH and metadata transports before the local synchronous VFS scan. Return records in the original node order. Budget both phases in the inventory command deadline.
+
 > **Project Prefix**: `ALL_AUTOMATIONS`
 > **Kanban State**: 🏗️ In Progress
 > **Author**: Codex

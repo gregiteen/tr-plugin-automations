@@ -1,5 +1,12 @@
 # ALL_AUTOMATIONS — Development Plan
 
+## Scheduled timeout follow-up
+
+1. Cover the runner reporting a timeout after emitting successful JSON and returning child exit 0.
+2. Record and project timeout exit 124 while preserving the child exit code.
+3. Test source-scoped record lookup and read the existing Mini receipt with the released plugin.
+4. Test peer collection ordering and compare repeated fleet reads with authenticated cloud and MacBook node-local reads.
+
 > **Project Prefix**: `ALL_AUTOMATIONS`
 > **Kanban State**: 🏗️ In Progress
 > **Author**: Codex

@@ -1,5 +1,15 @@
 # ALL_AUTOMATIONS — Audit
 
+## Scheduled timeout follow-up (2026-12-01)
+
+| Finding | Priority | Evidence | Disposition |
+| --- | --- | --- | --- |
+| A-027 | P1 | The Mini's 19:20:48Z Telegram receipt contains an `idle` JSON body, a 30-second runner timeout and child exit 0. The scheduler copies that exit code into a failed task outcome. Later idle slots are recorded independently. | Persist the timeout as exit 124 and keep the child's exit code in the local failure receipt. Apply the same rule when reading earlier timeout receipts. |
+| A-028 | P2 | A local single-record lookup exceeded its 25-second CLI budget while the VFS event list and, without an explicit source, unrelated sources were included. | Query only the ID's source. Retain the terminal requirement for failure receipts. |
+| A-029 | P1 | The 20:17:23Z fleet inventory reported cloud HTTP 503 while an authenticated mesh command returned all 93 cloud records. The fleet collector holds open SSH child pipes while its own synchronous VFS scan runs. The MacBook independently reports remote daemon placement and no local daemon. | Drain peer results before starting the local scan. Retain the metadata fallback and the MacBook's actual placement. |
+
+The fix uses the existing runner and VFS events. It introduces no external service or data migration. The full quality gate was occupied by a live process during baseline reproduction.
+
 > **Project Prefix**: `ALL_AUTOMATIONS`
 > **Kanban State**: 🏗️ In Progress
 > **Author**: Codex

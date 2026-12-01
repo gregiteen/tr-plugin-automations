@@ -56,6 +56,14 @@ it('does not assign an older success to a newer handled marker', async () => {
   expect(record.last_handled_slot).toBe(marker);
 });
 
+it('normalizes a historical runner timeout that retained exit zero', async () => {
+  const record = await outcomes([[event(marker, false, '2026-11-09T17:00:00Z', {
+    exit_code: 0, timed_out: true, outcome: 'failed',
+  })]]);
+  expect(record.last_run).toMatchObject({ state: 'failed', exit_code: 124 });
+  expect(record.last_handled_outcome).toMatchObject({ state: 'failed', exit_code: 124 });
+});
+
 it('matches an exact handled slot across brains and keeps a newer real outcome separate', async () => {
   const record = await outcomes([
     [event(marker, false, '2026-11-09T17:01:00Z'), event('2026-11-09T11:00', true, '2026-11-09T18:01:00Z')],

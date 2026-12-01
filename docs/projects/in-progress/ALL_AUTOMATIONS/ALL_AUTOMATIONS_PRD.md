@@ -1,5 +1,12 @@
 # ALL_AUTOMATIONS — Product Requirements
 
+## Scheduled timeout follow-up
+
+- Record a task deadline as a failure with effective exit code 124. Preserve the child exit code in its local failure receipt.
+- Apply the same rule to historical events. Preserve successful and idle outcomes for completed tasks.
+- Resolve a single automation's source from its ID. Keep local failure receipts terminal-only.
+- Preserve authenticated peer inventory through a slow local scan and report remote source failures independently.
+
 > **Project Prefix**: `ALL_AUTOMATIONS`
 > **Kanban State**: 🏗️ In Progress
 > **Author**: Codex

@@ -1,7 +1,7 @@
 ---
 name: automations
 description: "Run scheduled plugin tasks and inspect automation sources, triggers, observed outcomes and coverage across the mesh."
-version: 1.4.4
+version: 1.4.7
 repo_scoped: false
 ---
 
@@ -38,6 +38,9 @@ A routine failed run is recorded before escalation. When the owner returns
 failures get their next scheduled run before one escalation per incident.
 Failed monitoring commands can page immediately. A verified success closes the
 incident. Inspect the outcome and failure receipt with `automations show`.
+The scheduler records a timeout as exit 124. A local terminal can use
+`automations show <plugin-task-id> --local --receipt` to read the child's exit
+code and the redacted failure details.
 
 `dream --all-brains --scheduled` advances the saved nightly cycle in bounded
 slices. Completed brains are checkpointed and each failed brain gets one retry.

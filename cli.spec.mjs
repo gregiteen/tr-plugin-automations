@@ -121,3 +121,17 @@ it('requires a local terminal for a failed plugin task receipt', async () => {
   expect(parseArgs(['show', id, '--local', '--receipt'])).toMatchObject({ receipt: true });
   await expect(run(['show', id, '--local', '--receipt'])).rejects.toThrow('requires a local terminal');
 });
+
+it('reads only the source named by a single automation ID', async () => {
+  const id = 'plugin-tasks:00000000000000000000';
+  const automation = { id, source: 'plugin-tasks' };
+  const result = await run(['show', id, '--local'], {
+    packageRoot: '/fixture', write: () => {},
+    inventory: async (root, options) => {
+      expect(root).toBe('/fixture');
+      expect(options).toMatchObject({ localOnly: true, source: 'plugin-tasks' });
+      return { nodes: [{ automations: [automation] }] };
+    },
+  });
+  expect(result.automation).toEqual(automation);
+});

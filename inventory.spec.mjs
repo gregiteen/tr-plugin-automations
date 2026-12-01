@@ -87,6 +87,22 @@ it('queries only the requested source on each node and keeps scoped offline cove
   await expect(meshAutomationInventory('/unused', { ...base, source: 'task-queue; unexpected' })).rejects.toThrow('Unknown source');
 });
 
+it('settles authenticated peer streams before scanning local plugin events', async () => {
+  const peer = { hostname: 'peer', ip: '100.64.0.1', online: true };
+  const calls = [];
+  const value = await meshAutomationInventory('/unused', {
+    ...base, local: null, source: 'plugin-tasks', config, nodes: [self, peer],
+    adapters: { 'plugin-tasks': async () => { calls.push('local scan'); return []; } },
+    execPeer: async () => {
+      await new Promise(resolve => setImmediate(resolve));
+      calls.push('peer settled');
+      return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ ...local, self: true }] }) };
+    },
+  });
+  expect(calls).toEqual(['peer settled', 'local scan']);
+  expect(value.nodes.map(node => [node.hostname, node.status])).toEqual([['local', 'ok'], ['peer', 'ok']]);
+});
+
 it('projects only locally owned MetaHarness process status and timing', async () => {
   const processManager = { listAgents: () => [
     { id: 'agent-live', harness: 'codex', status: 'running', startedAt: '2026-11-30T20:00:00Z', task: 'private prompt', cwd: '/private' },
