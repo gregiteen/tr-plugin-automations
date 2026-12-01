@@ -116,3 +116,5 @@ Exercise the timed-slice boundary, restart from a committed receipt, verify per-
 Pass the validated source filter through local collection and the fixed Mesh read command. Start peer and local collection together so local inventory does not consume the transport time budget. Verify that scoped reads never start unrelated collectors and that mixed-version and offline peers preserve coverage. Exercise the MetaHarness process projection with terminal and live states, disabled or missing ownership, and withheld prompt and path fields. Compare installed fleet reads under concurrent calls on the Mini.
 
 Exercise Linux timer discovery with and without a session bus environment. Verify installed user-timer records via the Mini's fleet inventory and check the cloud deployment endpoint.
+
+Test collection order when the OS probe succeeds or fails, and verify deadline errors. After deployment, compare the actual Linux operating-system record identifiers in a full and source-only fleet read.

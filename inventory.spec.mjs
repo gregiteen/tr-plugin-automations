@@ -1,12 +1,37 @@
 import { describe, expect, it } from 'vitest';
 import { meshAutomationInventory, filterInventory, parseInventoryOutput } from './inventory.mjs';
-import { collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, operatingSystem, SOURCES } from './adapters.mjs';
+import { boundedCommand, collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, operatingSystem, SOURCES } from './adapters.mjs';
 import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync(new URL('./plugin.json', import.meta.url), 'utf8'));
 const self = { hostname: 'local', ip: '100.64.0.2', self: true, online: true };
 const config = { globalAgentDir: '/isolated', getActiveBrains: () => ({ global: { brainDir: '/isolated/brain', layer: 'global' } }) };
 const local = { automations: [], coverage: SOURCES.map(source => ({ source, status: 'ok' })) };
 const base = { self, nodes: [self], local, mesh: { listEnrichedMeshNodes: () => [self] }, peerUrl: (ip, route, port) => `http://${ip}:${port}${route}`, fetchImpl: async () => { throw Error('unexpected fetch'); }, authorization: 'Bearer fixture' };
+
+it.each([false, true])('settles OS collection before the plugin scan (OS failure: %s)', async fail => {
+  const events = [];
+  const result = await collectLocalAutomations('/unused', {
+    config,
+    adapters: {
+      'operating-system': async () => {
+        events.push('OS started');
+        await Promise.resolve();
+        events.push('OS settled');
+        if (fail) throw new Error('OS unavailable');
+        return [{ id: 'timer' }];
+      },
+      'plugin-tasks': async () => { events.push('plugin scan'); return [{ id: 'plugin task' }]; },
+    },
+  });
+  expect(events).toEqual(['OS started', 'OS settled', 'plugin scan']);
+  expect(result.automations).toContainEqual({ id: 'plugin task' });
+  expect(result.coverage.find(row => row.source === 'operating-system')?.status).toBe(fail ? 'error' : 'ok');
+});
+
+it('reports a scheduler command deadline as an error', async () => {
+  await expect(boundedCommand(process.execPath, ['-e', 'setTimeout(() => {}, 10_000)'], { timeout: 30 }))
+    .rejects.toMatchObject({ code: 'ETIMEDOUT' });
+});
 
 it.each([
   [{}, ['--user', '--machine=@.host']],

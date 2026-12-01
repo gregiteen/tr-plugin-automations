@@ -97,3 +97,5 @@ Run the scheduled Dream cycle across all local brains within the host limit per 
 A request for one automation source reads only that source on each node. Each peer reports the requested source's coverage and fresh records, or its failure or offline status. The agent-platforms source exposes locally owned MetaHarness managed process identity, harness, state and timestamps without task text, output or file paths. Coverage identifies any agent activity outside that provider contract.
 
 Linux inventory must read the current user's timers from an authenticated mesh session when the user's local systemd manager is available.
+
+A full read preserves operating-system records available in a source-only read. A subprocess abort remains visible in coverage.

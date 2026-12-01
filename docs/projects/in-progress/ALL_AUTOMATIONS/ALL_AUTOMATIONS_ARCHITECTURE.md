@@ -127,3 +127,5 @@ The scheduled Dream command discovers targets via Core and checkpoints a daily c
 Validate requested sources through the existing source allowlist at the CLI and inventory boundaries. Use a scoped local and peer collection, and keep the unfiltered transport and response intact. Resolve managed process state from the active MetaHarness runtime module and project only read-only status metadata. Remote mirrors are excluded to keep each peer authoritative for its own records.
 
 Without session bus environment, use systemd's local-machine user-bus selector for the invoking user. Use the ordinary user scope from a configured session and retain partial coverage for unavailable managers.
+
+In a full read, drain operating-system subprocesses before the synchronous plugin-task scan. Other collectors can proceed concurrently. Use an abort signal for subprocess deadlines so a deadline cannot silently look like a successful empty result.

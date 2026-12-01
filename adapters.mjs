@@ -90,9 +90,19 @@ export function scheduledTasks(plugins = [], ctx = { node_id: 'local' }) {
   }));
 }
 
-export async function boundedCommand(file, args, options = {}) {
-  try { const result = await exec(file, args, { timeout: 4000, maxBuffer: 2 * 1024 * 1024, encoding: 'utf8', windowsHide: true, ...options }); return result.stdout; }
-  catch (error) { const failure = new Error(error.code === 'ENOENT' ? `${file} is unavailable` : `${file} inventory failed (${error.killed ? 'timeout' : error.code || 'error'})`); failure.code = error.code; throw failure; }
+export async function boundedCommand(file, args, { timeout = 4000, signal, ...options } = {}) {
+  const deadline = timeout > 0 ? AbortSignal.timeout(timeout) : undefined;
+  const abort = deadline && signal ? AbortSignal.any([deadline, signal]) : deadline || signal;
+  try {
+    const result = await exec(file, args, { maxBuffer: 2 * 1024 * 1024, encoding: 'utf8', windowsHide: true, ...options, signal: abort });
+    return result.stdout;
+  } catch (error) {
+    const timeoutExpired = error.code === 'ABORT_ERR' && abort?.reason === deadline?.reason && deadline?.aborted;
+    const failure = new Error(error.code === 'ENOENT' ? `${file} is unavailable`
+      : `${file} inventory failed (${timeoutExpired ? 'timeout' : error.code || 'error'})`);
+    failure.code = timeoutExpired ? 'ETIMEDOUT' : error.code;
+    throw failure;
+  }
 }
 
 /** Read only scheduler facts; never return commands, environments or secret-bearing arguments. */
@@ -288,7 +298,21 @@ export async function sourceAdapters(ctx) {
 export async function collectLocalAutomations(packageRoot, options = {}) {
   const sources = inventorySources(options.source);
   const ctx = await createContext(packageRoot, options), checked_at = new Date().toISOString();
-  const adapters = options.adapters || await sourceAdapters(ctx);
+  let adapters = options.adapters || await sourceAdapters(ctx);
+  const osInventory = adapters['operating-system'];
+  const pluginTasks = adapters['plugin-tasks'];
+  if (!options.source && osInventory && pluginTasks) {
+    // The plugin catalog scan can block the event loop while command output is pending.
+    const osResult = Promise.resolve().then(osInventory);
+    adapters = {
+      ...adapters,
+      'operating-system': () => osResult,
+      'plugin-tasks': async () => {
+        await osResult.catch(() => {});
+        return pluginTasks();
+      },
+    };
+  }
   return { node_id: ctx.node_id, ...await collectSources({ sources, adapters, checkedAt: checked_at }) };
 }
 
