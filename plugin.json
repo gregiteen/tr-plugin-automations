@@ -139,8 +139,8 @@
   "tasks": [
     {
       "intent": "Dream every brain on this node",
-      "schedule": "40 3 * * *",
-      "command": "dream --all-brains",
+      "schedule": "0,20,40 3-6 * * *",
+      "command": "dream --all-brains --scheduled",
       "placement": "per-node"
     }
   ],

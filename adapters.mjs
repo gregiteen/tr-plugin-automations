@@ -160,11 +160,15 @@ export async function sourceAdapters(ctx) {
       }
       const eventTime = event => Date.parse(event.at || event.slot || '') || 0;
       const outcome = event => ({ at: event.at || event.slot || null, slot: event.slot || null,
-        state: event.ok === true ? 'success' : event.ok === false ? 'failed' : 'unknown', exit_code: event.exit_code ?? null });
+        state: ['review', 'in-progress', 'idle'].includes(event.outcome) ? event.outcome : event.ok === true ? 'success' : event.ok === false ? 'failed' : 'unknown',
+        exit_code: event.exit_code ?? null,
+        ...(Number.isInteger(event.attempts) ? { attempts: event.attempts } : {}),
+        ...(event.recovered_from ? { recovered_from: event.recovered_from } : {}),
+      });
       for (const record of records) {
         const matching = payloads.filter(event => event.plugin_id === record.plugin_id && event.command === record.command)
           .sort((a, b) => eventTime(a) - eventTime(b));
-        const last = matching.at(-1);
+        const last = matching.findLast(event => event.outcome !== 'idle');
         if (last) {
           record.last_run = outcome(last);
           // The failure receipt is shown only for the record the operator asked about.

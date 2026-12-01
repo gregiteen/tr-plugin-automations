@@ -32,6 +32,15 @@ the registered command from its workspace, and use `automations show` to check
 the execution receipt. To run an existing manifest task manually, invoke its
 owning plugin's CLI and the task's declared `command` arguments.
 
+A routine failed run is recorded before escalation. When the owner returns
+`error.retryable: true`, the scheduler attempts one safe replay. Other routine
+failures get their next scheduled run before one escalation per incident.
+Failed monitoring commands can page immediately. A verified success closes the
+incident. Inspect the outcome and failure receipt with `automations show`.
+
+`dream --all-brains --scheduled` advances the saved nightly cycle in bounded
+slices. Completed brains are checkpointed and each failed brain gets one retry.
+
 ## Owned Raw Commands
 
 This plugin owns: `(crontab\s+-l\b|launchctl\s+list\b)`.
