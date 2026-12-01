@@ -23,8 +23,8 @@ beforeEach(() => {
     home, cwd, spawn, now: () => new Date('2026-11-30T03:00:00Z'),
     loadOwner: async () => ({
       detectShadow: () => {},
-      resolveCommand: () => ({ path: source, scope: 'project' }),
-      cliPath: () => dispatched,
+      // Core's provider-aware dispatch resolution: null when a built-in or plugin takes the name.
+      resolveCommand: () => (dispatched ? { path: dispatched, scope: 'project' } : null),
       readRegistry: () => record,
     }),
   };
@@ -74,7 +74,7 @@ it('refuses changed source, gated commands, and malformed cron without executing
 it('refuses to run when the CLI stops dispatching to the registered command', async () => {
   const binding = await schedule();
   dispatched = null;
-  await expect(manageBinding('/runtime', { command: 'run', name: binding.id }, options)).rejects.toThrow(/different operation/);
+  await expect(manageBinding('/runtime', { command: 'run', name: binding.id }, options)).rejects.toThrow(/No registered Composable CLI command/);
   expect(spawn).not.toHaveBeenCalled();
 });
 
