@@ -195,7 +195,8 @@ export async function runDuePluginTasks(options) {
 
       const { subcommand, args } = splitTaskCommand(task.command);
       const { result, attempts, first } = await runTask(core, plugin, { subcommand, args, cwd: projectRoot, timeoutMs: taskTimeoutMs(task, plugin.manifest) });
-      const declaredStatus = responseBody(result)?.status;
+      const response = responseBody(result);
+      const declaredStatus = response?.status;
       const review = result.exitCode === 2 && declaredStatus === 'review';
       const inProgress = result.ok && ['in-progress', 'idle'].includes(declaredStatus);
       const ok = !result.timedOut && (result.ok || review);
@@ -210,7 +211,10 @@ export async function runDuePluginTasks(options) {
       else delete incidents[task.command];
       runs[task.command] = slot;
       changed = true;
-      const entry = { plugin: plugin.id, command: task.command, slot, ok, exitCode, timedOut: !!result.timedOut, tail: ok ? '' : outputTail(result.output) };
+      const output = task.binding_id && typeof response?.error === 'string'
+        ? [response.error, response.stderr_tail].filter(Boolean).join('\n')
+        : result.output;
+      const entry = { plugin: plugin.id, command: task.command, slot, ok, exitCode, timedOut: !!result.timedOut, tail: ok ? '' : outputTail(output) };
       if (review) entry.needsReview = true;
       if (inProgress) entry.outcome = declaredStatus;
       if (attempts > 1) entry.attempts = attempts;
@@ -230,7 +234,7 @@ export async function runDuePluginTasks(options) {
             ...(result.timedOut ? { child_exit_code: result.exitCode ?? null } : {}),
             timed_out: !!result.timedOut,
             duration_ms: result.durationMs,
-            output_tail: String(result.output || '').slice(-TAIL_BYTES),
+            output_tail: String(output || '').slice(-TAIL_BYTES),
             outcome: inProgress ? declaredStatus : review ? 'review' : ok ? 'success' : 'failed',
             attempts,
             ...(first ? { first_attempt: { exit_code: first.exitCode, output_tail: String(first.output || '').slice(-TAIL_BYTES) } } : {}),

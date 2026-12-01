@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { asTasks, manageBinding, readBindings } from './bindings.mjs';
 import { parseArgs } from './cli.mjs';
 
@@ -57,6 +58,36 @@ it('passes scheduled arguments literally and requires a new schedule to update t
   expect(spawn).toHaveBeenCalledWith(process.execPath, ['/runtime/bin/total-recall.mjs', 'refresh', ...argv],
     expect.objectContaining({ cwd, shell: false }));
   await expect(manageBinding('/runtime', { ...request, args: ['--yes'] }, options)).rejects.toThrow(/risk-confirming/);
+});
+
+it('reports the redacted, bounded stderr tail and exit code of a real child', async () => {
+  const runtime = path.join(home, 'runtime');
+  const bin = path.join(runtime, 'bin');
+  fs.mkdirSync(bin, { recursive: true });
+  fs.writeFileSync(path.join(bin, 'total-recall.mjs'), `
+    console.error('x'.repeat(2000));
+    console.error('Password: test-value');
+    console.error('Publisher could not reach its host');
+    process.exitCode = 7;
+  `);
+  const binding = await schedule();
+  const result = await manageBinding(runtime, { command: 'run', name: binding.id }, { ...options, spawn: spawnSync });
+  expect(result).toMatchObject({ ok: false, exit_code: 7, error: 'Composed command exited with code 7' });
+  expect(result.stderr_tail).toHaveLength(1000);
+  expect(result.stderr_tail).toMatch(/\[credential diagnostic omitted\]\nPublisher could not reach its host$/);
+  expect(result.stderr_tail).not.toContain('test-value');
+});
+
+it.each([
+  [{ status: 3 }, 3, 'Composed command exited with code 3'],
+  [{ status: null, signal: 'SIGTERM' }, 1, 'Composed command terminated by SIGTERM'],
+  [{ status: null, error: { code: 'ETIMEDOUT' } }, 1, 'Composed command timed out after 110000 ms'],
+  [{ status: null, error: { code: 'ENOENT' } }, 1, 'Composed command runner failed (ENOENT)'],
+])('reports the reason when the failed child emitted no stderr (%j)', async (child, exitCode, error) => {
+  const binding = await schedule();
+  spawn.mockReturnValue(child);
+  expect(await manageBinding('/runtime', { command: 'run', name: binding.id }, options))
+    .toMatchObject({ ok: false, exit_code: exitCode, error, stderr_tail: null });
 });
 
 it('refuses changed source, gated commands, and malformed cron without executing', async () => {

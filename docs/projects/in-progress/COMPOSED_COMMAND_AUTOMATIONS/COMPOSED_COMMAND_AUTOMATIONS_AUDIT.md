@@ -22,3 +22,7 @@ Automations' existing CLI (`cli.mjs`) inventories tasks and places selected mani
 ## State and release boundaries
 
 Bindings are node-local configuration and must contain no credentials. Execution stays on the workspace node because local authored commands and source files live there. Retain the existing host's manifest-task behavior and VFS run events. Local integration validation precedes any shared install or release. No cloud deployment is needed for this local workspace.
+
+## Jobs market brief incident
+
+The December 1 08:30 local receipt for `plugin-tasks:287dfcdae91edbce5900` failed before launch with “No registered Composable CLI command named jobs-market-brief in this workspace.” Running the binding by ID from the daemon's home directory reproduces it. Direct lookup from the workspace succeeds, then fails when given Automations' global `TR_PLUGIN_STATE_DIR`. Composable CLI applies the inherited path to its store. The separate 21:46 on-demand failure reached the child and lost its stderr. Subsequent on-demand runs exited 0. The original child error text is unavailable.

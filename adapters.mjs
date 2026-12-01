@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { collectSources } from './capability/index.mjs';
 import { asTasks, readBindings } from './bindings.mjs';
 import { TASK_TIMEOUT_EXIT_CODE } from './scheduler.mjs';
+import { redactCredentialDiagnostics } from './diagnostics.mjs';
 
 const exec = promisify(execFile);
 export const SOURCES = Object.freeze(['plugin-tasks', 'task-queue', 'research-queue', 'daemon', 'workflows', 'composed-commands', 'operating-system', 'agent-platforms']);
@@ -20,12 +21,8 @@ export const coreModule = (root, name) => import(pathToFileURL(path.join(root, '
 const digest = text => crypto.createHash('sha256').update(text).digest('hex').slice(0, 20);
 export const recordId = (node, source, key) => `${source}:${digest(`${node}\0${key}`)}`;
 const text = (value, max = 240) => typeof value === 'string' ? value.slice(0, max) : '';
-const credentialLine = /\b(?:authorization|bearer|password|token|credential|secret|api[-_ ]?key)\b|(?:_KEY|_TOKEN|_SECRET|_PASSWORD)\b|\b(?:sk[-_]|gh[pousr]_|github_pat_|eyJ)[a-z0-9_-]{12,}/i;
-
 function failureReceipt(event) {
-  const output = text(event.output_tail, 2000).split('\n')
-    .map(line => credentialLine.test(line) ? '[credential diagnostic omitted]' : line)
-    .join('\n');
+  const output = redactCredentialDiagnostics(text(event.output_tail, 2000));
   return {
     timed_out: Boolean(event.timed_out),
     ...(event.timed_out

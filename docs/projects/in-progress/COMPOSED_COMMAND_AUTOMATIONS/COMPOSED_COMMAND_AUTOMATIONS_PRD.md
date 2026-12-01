@@ -13,3 +13,4 @@
 - Run the same binding on demand and unschedule it without removing the command.
 - Preserve command scope, verify approved definition and risk at runtime, and fail closed on removal, shadowing or definition changes.
 - Wire the iiiii handbook command through the same user-facing path without a new plugin or alternate scheduler.
+- Report the exit, signal or spawn error for a failed child and retain a bounded, redacted stderr tail in the run result and scheduled receipt when available.

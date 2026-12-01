@@ -1,7 +1,7 @@
 ---
 name: automations
 description: "Run scheduled plugin tasks and inspect automation sources, triggers, observed outcomes and coverage across the mesh."
-version: 1.4.7
+version: 1.4.8
 repo_scoped: false
 ---
 
@@ -32,6 +32,10 @@ Register reusable procedures through `total-recall composable-cli create`. Bind
 the registered command from its workspace, and use `automations show` to check
 the execution receipt. To run an existing manifest task manually, invoke its
 owning plugin's CLI and the task's declared `command` arguments.
+
+A failed composed command reports its exit code, signal or runner error.
+`stderr_tail` contains up to 1,000 characters of redacted child stderr when
+available. Scheduled failures carry the same diagnostics in the local receipt.
 
 A routine failed run is recorded before escalation. When the owner returns
 `error.retryable: true`, the scheduler attempts one safe replay. Other routine

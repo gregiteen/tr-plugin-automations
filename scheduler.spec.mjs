@@ -167,6 +167,30 @@ describe('runDuePluginTasks', () => {
     expect(alerts).toEqual([]);
   });
 
+  it('records both the exit reason and stderr for a bound command failure', async () => {
+    const plugin = { id: 'automations', valid: true, manifest: { tasks: [{ command: 'unused', schedule: '0 0 * * *' }] } };
+    const output = JSON.stringify({
+      error: 'Composed command exited with code 7',
+      stderr_tail: '[credential diagnostic omitted]\nPublisher process failed',
+    });
+    const events = [];
+    const [entry] = await run(new Date(2026, 8, 22, 12, 12), {
+      bindings: () => [{ name: 'publisher', id: 'binding-test', schedule: '*/10 * * * *', createdAt: new Date(2026, 8, 22, 12, 5) }],
+      core: {
+        ...core(),
+        discoverPlugins: () => [plugin],
+        pluginExecutionEnabled: () => true,
+        readPluginRecord: () => ({}),
+        patchPluginRecord: async () => {},
+        vaultForPluginsDir: () => root,
+        appendVfsEvent: async (_, event) => { events.push(event); },
+        runPluginCommand: async () => ({ ok: false, exitCode: 7, stdout: output, output }),
+      },
+    });
+    expect(entry).toMatchObject({ exitCode: 7, tail: 'Composed command exited with code 7 | [credential diagnostic omitted] | Publisher process failed' });
+    expect(events[0].output_tail).toBe('Composed command exited with code 7\n[credential diagnostic omitted]\nPublisher process failed');
+  });
+
   it('records an explicit review outcome and avoids retrying a timed-out command', async () => {
     await run(new Date(2026, 8, 22, 12, 5));
     nextResult = { ok: false, exitCode: 2, stdout: '{"status":"review"}' };
