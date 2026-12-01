@@ -81,3 +81,17 @@ Report selected-node tasks without a selected node as unplaced. Preserve invalid
 ## A-017 Local failed-run receipt
 
 Show the retained diagnostic, timeout and duration for one failed plugin task when the operator explicitly requests its receipt in a local terminal. Preserve the usual inventory and peer output. Omit diagnostic lines that carry credential labels or key material. A legacy receipt with no diagnostic must remain distinguishable from a successful run.
+
+## DOCS-QS-01 — Quick-start acceptance
+
+Link the owner explanation to a repeatable first workflow and a useful next workflow. Describe prerequisites, output, and the boundary between local reads, writes, and provider use. The evidence must say which behavior was actually exercised. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
+
+## Routine failure recovery before escalation
+
+Persist the result of each scheduled run. A routine first failure should get its next scheduled attempt without interrupting the operator. Escalate an ongoing failure once with the affected node and task. A confirmed success closes the incident. Existing direct critical alerts stay immediate. Additional execution requires either a declared read effect or an explicit safe recovery contract.
+
+Run the scheduled Dream cycle across all local brains within the host limit per invocation. Keep evidence for each brain and retry one failure before marking the nightly cycle failed.
+
+## Targeted fleet readback
+
+A request for one automation source reads only that source on each node. Each peer reports the requested source's coverage and fresh records, or its failure or offline status. The agent-platforms source exposes locally owned MetaHarness managed process identity, harness, state and timestamps without task text, output or file paths. Coverage identifies any agent activity outside that provider contract.

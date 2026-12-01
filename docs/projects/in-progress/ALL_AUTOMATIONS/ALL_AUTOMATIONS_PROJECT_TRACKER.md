@@ -132,6 +132,17 @@ Checkout verification: final `npm test` passed 94 tests in seven files at 20:49:
 
 - [x] Expose the selected failed task receipt in the local terminal and verify the existing OpenWiki receipt.
 
+## ✅ Phase 5: Quick-start walkthrough
+
+Goal: document the local workflow and capture evidence for the supported path.
+
+- [x] DOCS-QS-01. Add an owner guide with command syntax, safe first run, expected result, and effect boundaries. [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
+- [x] Capture actual CLI or owner-fixture output and link it from the guide. [captured output](../../../evidence/quickstart-cli.png).
+
+### Verification log
+
+- 2026-11-21 — `node node_modules/vitest/vitest.mjs run cli.spec.mjs`. Thirty-three CLI tests passed with injected inventory and subprocess fixtures (exit 0).
+
 ## Action Log
 | Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
 |---|---|---|---|---|
@@ -188,3 +199,30 @@ Checkout verification: final `npm test` passed 94 tests in seven files at 20:49:
 
 | 2026-11-09T19:17Z | Codex | Audited the installed scheduler, SSSS event and CLI projection. Opened A-017 in sequence and saved project memory facts-e93d978c. | Baseline 51/51 at 5ea5397. The Nov 9 noon refresh failed. The existing show operation exposes exit status only. | [A-017 audit](ALL_AUTOMATIONS_AUDIT.md#a-017-scheduled-failure-receipt-readback) |
 | 2026-11-09T19:22Z | Codex | Verified the local terminal receipt through the native host child runner and ran the full Mac mini owner suite. | 53/53 passed. The noon run exited 1 after 185.55 s without timing out. Its 2 KB output tail excluded the Total Recall row. Manifest contract passed. The two native Home migration checks fail identically at the untouched base. | A-017; candidate `cli.spec.mjs` and `inventory.spec.mjs` |
+| 2026-11-21T07:54:30Z | Codex | DOCS-QS-01 owner README, guide, local command, and linked capture | Thirty-three CLI tests passed with injected inventory and subprocess fixtures (exit 0). | [Quick start and screenshot](../../../QUICKSTART.md#local-verification) · [captured output](../../../evidence/quickstart-cli.png) |
+
+### 2026-11-30 routine failure recovery
+
+- [x] Correlate scheduled failures, alerts, and actual task receipts.
+- [ ] Verify per-task incident handling and alert delivery once recovery attempts fail.
+- [ ] Verify the installed daemon and keep unresolved owner failures visible.
+
+- `2026-11-30T18:18Z` | Codex | Read scheduler and installed receipts. Verified Mac mini Git current, cloud Git behind, Suno retained last good index, and automatic agent responder absent from the installed alert plugin.
+
+- [x] Confirm 74 Dream targets and the competing inner and outer timeouts.
+- [ ] Deliver resumable bounded slices and verify scheduled progress.
+
+- [x] Full owner gate passed after adding bounded Dream slices and routine incident escalation.
+- [x] The Mini daemon was reloaded and logged the start of the linked Automations scheduler. Manual checkpoint readback uses the global brain and records the timed-out global attempt.
+- [ ] Verify a full cycle with the Core performance correction and observe the next scheduled retry and escalation outcomes.
+
+- `2026-11-30T18:43:44Z` | Codex | First live probe checkpointed timeouts in project scope. Switched the scheduled CLI to the global checkpoint used by the daemon, retested and verified the live failure receipt. The full nightly cycle remains open.
+
+### November 30 fleet inventory repair
+
+- [x] Reproduce the fleet read timeout and identify the late source filter and unsupported provider projection.
+- [x] Scope collectors and peer requests, verify source isolation, and expose the owner’s managed process status.
+- [ ] Verify the installed candidate on each reachable peer and recheck the main brain’s fleet view.
+
+- `2026-11-30T23:56Z` | Codex | Audited the installed Mini read and the source. Full read recovered on isolated retry, but concurrent filtered requests reached the same full inventory path. Confirmed the MetaHarness process manager exposes real records. The launch plan carries the full fleet and native wake acceptance requirements.
+- `2026-11-30T23:59Z` | Codex | Ran both configured owner checks against the isolated 1.4.2 candidate. All 123 tests passed across nine suites and plugin compliance reported zero findings. A live local candidate read returned two locally owned terminal records through the installed MetaHarness owner. The rollout will include the already-running Mini scheduler and Dream changes to preserve that behavior on the candidate.

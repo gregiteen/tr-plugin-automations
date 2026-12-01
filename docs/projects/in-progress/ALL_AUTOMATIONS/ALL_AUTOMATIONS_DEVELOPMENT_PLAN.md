@@ -96,3 +96,21 @@ Reproduce the focused PluginsPage failures, update tests to exercise current con
 1. Confirm the installed CLI drops the existing failure output and capture the isolated suite baseline.
 2. Add an opt-in local terminal receipt to `show`. Reuse the existing event reader and reject other commands, remote use and nonterminal input. Verify dated selection and credential filtering.
 3. Run the owner suite on the Mac mini. Read the existing OpenWiki failure through the candidate's native CLI handler and record its outcome in the tracker.
+
+## DOCS-QS-01 — Quick-start verification plan
+
+1. Read the manifest, command help, and owner implementation.
+2. Run the selected local CLI or isolated fixture and record its output and exit status.
+3. Link the quick start and one shared capture, then verify all added relative links and whitespace. The [Quick start and screenshot](../../../QUICKSTART.md#local-verification) carries the outcome.
+
+## 2026-11-30 incident work
+
+1. Persist failure streak and event evidence. Verify first failure, repeat, recovery, and failed delivery.
+2. Verify the host scheduler on the Mac mini. Record separate evidence for the source and installed daemon.
+3. Follow up on owner-specific failures using their existing commands and retain pending incidents until checked.
+
+Exercise the timed-slice boundary, restart from a committed receipt, verify per-brain retry, and verify that an incomplete cycle remains visible.
+
+## Fleet inventory repair
+
+Pass the validated source filter through local collection and the fixed Mesh read command. Start peer and local collection together so local inventory does not consume the transport time budget. Verify that scoped reads never start unrelated collectors and that mixed-version and offline peers preserve coverage. Exercise the MetaHarness process projection with terminal and live states, disabled or missing ownership, and withheld prompt and path fields. Compare installed fleet reads under concurrent calls on the Mini.

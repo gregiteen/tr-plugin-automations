@@ -142,3 +142,21 @@ Retain the scheduler and its placement rule. Replace the peer credential mismatc
 ## A-017 Scheduled failure receipt readback
 
 The Nov 9 noon OpenWiki task exited 1 on the Mac mini. The wiki checkpoint remained in planning, and the daemon warning kept only three unrelated skipped rows. `scheduler.mjs` stores a bounded `output_tail`, timeout and duration in the existing `plugin.task_run` event. `adapters.mjs` reads that event and retains only the time, state and exit code. The installed `show --local` confirmed the missing detail. Owner baseline `5ea5397` passed 51 tests in five files. [Node.js child process output and close behavior](https://nodejs.org/api/child_process.html)
+
+## DOCS-QS-01 — Local quick-start evidence (2026-11-21)
+
+The owner README is the explanation entry point. Its generated or previously modified pages are outside this documentation pass. The installed `total-recall automations --help` command succeeded. Focused baseline using `node node_modules/vitest/vitest.mjs run cli.spec.mjs`. Thirty-three CLI tests passed with injected inventory and subprocess fixtures (exit 0).
+
+The owner CLI fixture injects inventory sources and subprocess results. It does not inspect a live task queue or mesh.
+
+Disposition: preserve the observed boundary and publish it alongside the runnable quick start. See [Quick start and screenshot](../../../QUICKSTART.md#local-verification) and [captured output](../../../evidence/quickstart-cli.png).
+
+## 2026-11-30 scheduled failure audit
+
+Audit status: Complete for failure delivery. The scheduler calls Operator Alerts on the first failure and records only the result and handled slot. The alarm ID changes by date and has no recovery state. The Mini's disk cleanup recovered on a later scheduled run. Git was current at the follow-up check on the Mini while the cloud remained behind. OpenWiki had 33 deferrals, Dream timed out, and the Suno refresh retained its last successful index after an upstream HTTP 500. The installed alert plugin has no responder command. The owner's development responder runs after delivery and would add agent traffic to an existing usage incident.
+
+The Dream dry run enumerated 74 local brains. The inner wrapper permits 30 minutes, but the plugin runner terminates the outer scheduled command at 10 minutes. The prior job had no durable per-brain progress.
+
+## Fleet readback and agent activity audit
+
+Audit status: Complete for the observed command path. A full fleet read exceeded its 25-second deadline. Eight concurrent filtered reads also timed out. A single full retry returned six sources on every reachable node, operating-system coverage complete on both Macs and partial on cloud, and agent-platforms unsupported everywhere. `cli.mjs` applies `--source` after local collection and the full peer request. Each macOS operating-system collection runs `plutil` for all discovered LaunchAgents and LaunchDaemons. MetaHarness exposes live and terminal managed process records through its declared `process-manager` module. Its CLI confirmed four local terminal records. Existing process records can include task text, output, and absolute paths, which the fleet projection must exclude.

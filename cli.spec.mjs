@@ -1,5 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { parseArgs, run, runDream } from './cli.mjs';
+import { advanceDreamCycle } from './dream-schedule.mjs';
 it('supports host argv and direct arguments and exposes help without host imports', async () => {
   expect(parseArgs(['node', 'cli', 'automations', 'list', '--local'])).toMatchObject({ command: 'list', localOnly: true });
   let output = ''; await run(['--help'], { write: text => { output += text; } }); expect(output).toContain('cancel <id>');
@@ -85,6 +86,33 @@ it('reports an unavailable core executable and help failures', () => {
 });
 it('reads one per-brain report among core log lines', () => {
   expect(runDream(dreamSpawn({ status: 0, stdout: 'starting\n{"results":[{"brain":"global","ok":true}]}\n{"level":"info"}\n' }))).toMatchObject({ ok: true });
+});
+
+it('checkpoints completed brains, retries an individual failure, and finishes the same cycle on a later slot', async () => {
+  let state = null;
+  let now = new Date(2026, 10, 30, 3).getTime();
+  const targets = Array.from({ length: 6 }, (_, index) => ({ brainDir: `/fixture/brain-${index}`, root: `/fixture/repo-${index}` }));
+  const store = { read: () => structuredClone(state), write: value => { state = structuredClone(value); } };
+  const work = vi.fn(async brain => {
+    now += 85_000;
+    return brain === targets[0] && work.mock.calls.length === 1 ? { ok: false, error: 'fixture failed' } : { ok: true };
+  });
+  const step = () => advanceDreamCycle({ targets, store, run: work, clock: () => now });
+  expect(await step()).toMatchObject({ status: 'in-progress', remaining: 3 });
+  expect(work.mock.calls.map(([brain]) => brain)).toEqual(targets.slice(0, 4));
+  expect(await step()).toMatchObject({ status: 'success', remaining: 0 });
+  expect(work.mock.calls.map(([brain]) => brain)).toEqual([...targets, targets[0]]);
+  expect(await step()).toMatchObject({ status: 'idle' });
+  expect(work).toHaveBeenCalledTimes(7);
+});
+
+it('returns the nightly cycle as failed after its per-brain recovery attempt also fails', async () => {
+  let state = null;
+  const targets = [{ brainDir: '/fixture/brain', root: '/fixture/repo' }];
+  const options = { targets, store: { read: () => structuredClone(state), write: value => { state = structuredClone(value); } },
+    run: async () => ({ ok: false, error: 'fixture still unavailable' }) };
+  expect(await advanceDreamCycle(options)).toMatchObject({ ok: true, status: 'in-progress', remaining: 1 });
+  expect(await advanceDreamCycle(options)).toMatchObject({ ok: false, status: 'failed', failed: [{ brain: '/fixture/repo', error: 'fixture still unavailable' }] });
 });
 it('requires a local terminal for a failed plugin task receipt', async () => {
   const id = 'plugin-tasks:00000000000000000000';

@@ -111,3 +111,17 @@ Request full peer inventory through mesh's `execMeshCommand` with the fixed comm
 ## A-017 Receipt boundary
 
 Reuse the existing SSSS event reader and automation ID. Bind the receipt lookup to the requested ID and require local terminal input in the existing read-only `show` operation. Keep receipt data out of default inventory, peer collection and browser commands. Resolve the most recent dated event across both existing brain scopes.
+
+## DOCS-QS-01 — Workflow evidence boundary
+
+The owner README links to authored documentation under `docs/`. The quick start describes local execution separately from configured runtime behavior. The owner CLI fixture injects inventory sources and subprocess results. It does not inspect a live task queue or mesh. The capture is stored once and linked from the [Quick start and screenshot](../../../QUICKSTART.md#local-verification).
+
+## Scheduled failure lifecycle
+
+Use `plugin.task_run` events for individual outcomes and a small per-command incident map in the plugin record. Advance from first failure to escalation on a later failed slot. Use a stable incident key across dates. Closing on a successful run restores eligibility for future escalation. Use the existing alert owner and send only bounded operational details.
+
+The scheduled Dream command discovers targets via Core and checkpoints a daily cycle in Automations-owned SSSS state. The current slot advances bounded slices and rereads the newest checkpoint. A separate child enforces each brain's deadline. Manual all-brain Dream remains available.
+
+## Fleet query and managed process ownership
+
+Validate requested sources through the existing source allowlist at the CLI and inventory boundaries. Use a scoped local and peer collection, and keep the unfiltered transport and response intact. Resolve managed process state from the active MetaHarness runtime module and project only read-only status metadata. Remote mirrors are excluded to keep each peer authoritative for its own records.

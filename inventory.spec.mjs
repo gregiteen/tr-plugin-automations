@@ -20,6 +20,57 @@ it('retains failed source coverage without erasing successful records', async ()
   expect(value.coverage.find(item => item.source === 'workflows').status).toBe('unsupported');
 });
 
+it('queries only the requested source on each node and keeps scoped offline coverage', async () => {
+  const peer = { hostname: 'peer', ip: '100.64.0.1', online: true };
+  const offline = { hostname: 'offline', ip: '100.64.0.3', online: false };
+  const source = 'task-queue';
+  const calls = [];
+  const value = await meshAutomationInventory('/unused', {
+    ...base, local: null, source, config, nodes: [self, peer, offline],
+    adapters: {
+      'operating-system': async () => { calls.push('unrelated'); return []; },
+      [source]: async () => [{ id: 'local-queue', source, name: 'Local task' }],
+    },
+    execPeer: async (node, command) => {
+      calls.push([node, command]);
+      const automations = [{ id: 'peer-queue', source, name: 'Peer task' },
+        { id: 'peer-os', source: 'operating-system', name: 'Peer timer' }];
+      return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ ...local, self: true, automations }] }) };
+    },
+  });
+  expect(calls).toEqual([[peer.ip, 'total-recall automations list --local --json --source task-queue']]);
+  expect(value.nodes.map(node => node.automations.map(record => record.id))).toEqual([['local-queue'], ['peer-queue'], []]);
+  expect(value.nodes.map(node => node.coverage.map(({ source, status }) => [source, status])))
+    .toEqual([[[source, 'ok']], [[source, 'ok']], [[source, 'offline']]]);
+  await expect(meshAutomationInventory('/unused', { ...base, source: 'task-queue; unexpected' })).rejects.toThrow('Unknown source');
+});
+
+it('projects only locally owned MetaHarness process status and timing', async () => {
+  const processManager = { listAgents: () => [
+    { id: 'agent-live', harness: 'codex', status: 'running', startedAt: '2026-11-30T20:00:00Z', task: 'private prompt', cwd: '/private' },
+    { id: 'agent-done', harness: 'claude', status: 'failed', endedAt: '2026-11-30T21:00:00Z', exitCode: 1, result: 'private output' },
+    { id: 'agent-mirror', harness: 'codex', status: 'completed', remote: true },
+  ] };
+  const plugin = { manifest: { runtime: { modules: { 'process-manager': 'owner.mjs' } } } };
+  const result = await collectLocalAutomations('/unused', {
+    config, source: 'agent-platforms',
+    modules: {
+      'plugin-loader': { getPlugin: () => plugin },
+      'plugin-state': { pluginActivation: () => ({ enabled: true }) },
+      'plugin-runtime': { loadPluginModule: async (id, module, options) => {
+        expect([id, module, options.activeRequired]).toEqual(['meta-harness', 'process-manager', true]);
+        return processManager;
+      } },
+    },
+  });
+  expect(result.coverage).toMatchObject([{ source: 'agent-platforms', status: 'partial' }]);
+  expect(result.automations).toMatchObject([
+    { harness: 'codex', state: 'running', started_at: '2026-11-30T20:00:00.000Z', last_run: null },
+    { harness: 'claude', state: 'failed', last_run: { at: '2026-11-30T21:00:00.000Z', state: 'failed', exit_code: 1 } },
+  ]);
+  expect(JSON.stringify(result)).not.toContain('private');
+});
+
 it('shows only the requested failed receipt and prefers newer evidence across brains', async () => {
   const receiptId = recordId('n', 'plugin-tasks', 'example:refresh');
   const event = (command, timestamp, output_tail) => ({
@@ -153,8 +204,8 @@ it('lists the dream task with its newest real outcome across local brains', asyn
         : [event('2026-11-08T03:42:00Z', true, 0)] },
     } });
   const [record] = await adapters['plugin-tasks']();
-  expect(record).toMatchObject({ node_id: 'local', plugin_id: 'automations', command: 'dream --all-brains', placement: 'per-node',
-    schedule: '40 3 * * *', last_handled_slot: '2026-11-09T03:40', last_run: { at: '2026-11-09T03:42:00Z', state: 'failed', exit_code: 7 } });
+  expect(record).toMatchObject({ node_id: 'local', plugin_id: 'automations', command: 'dream --all-brains --scheduled', placement: 'per-node',
+    schedule: '0,20,40 3-6 * * *', last_handled_slot: '2026-11-09T03:40', last_run: { at: '2026-11-09T03:42:00Z', state: 'failed', exit_code: 7 } });
 });
 
 it('keeps dream outcomes separate for each mesh node', async () => {

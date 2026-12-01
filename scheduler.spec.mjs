@@ -94,7 +94,7 @@ describe('runDuePluginTasks', () => {
   }, { fs, path });
   const core = () => ({
     ...realCore,
-    runPluginCommand: async (plugin, opts) => { calls.push({ id: plugin.id, ...opts }); return nextResult; },
+    runPluginCommand: async (plugin, opts) => { calls.push({ id: plugin.id, ...opts }); return Array.isArray(nextResult) ? nextResult.shift() : nextResult; },
     getMeshSelf: () => null,
   });
   const run = (now, extra = {}) => runDuePluginTasks({
@@ -131,18 +131,52 @@ describe('runDuePluginTasks', () => {
     expect(realCore.readPluginRecord(plugin).task_runs).toEqual({ 'tick --deep --json': '2026-09-22T12:10' });
   });
 
-  it('records a failed run with its output tail and alerts the operator', async () => {
+  it('records each failure, escalates one persistent incident, and opens a new incident after recovery', async () => {
     await run(new Date(2026, 8, 22, 12, 5));
     nextResult = { ok: false, exitCode: 1, output: "Unknown subcommand 'tick'\n", durationMs: 52 };
-    const [result] = await run(new Date(2026, 8, 22, 12, 12));
-    expect(result).toMatchObject({ ok: false, exitCode: 1, tail: "Unknown subcommand 'tick'", alert: { sent: true } });
+    const [first] = await run(new Date(2026, 8, 22, 12, 12));
+    expect(first).toMatchObject({ ok: false, exitCode: 1, tail: "Unknown subcommand 'tick'" });
+    expect(first.alert).toBeUndefined();
+    const [result] = await run(new Date(2026, 8, 22, 12, 22));
+    expect(result.alert).toEqual({ sent: true, error: null });
+    await run(new Date(2026, 8, 22, 12, 32));
     expect(alerts).toHaveLength(1);
-    expect(alerts[0]).toMatchObject({ command: 'tick --deep --json', slot: '2026-09-22T12:10' });
+    expect(alerts[0]).toMatchObject({ command: 'tick --deep --json', slot: '2026-09-22T12:20', incident: { firstSlot: '2026-09-22T12:10', failures: 2 } });
+    const failure = nextResult;
+    nextResult = { ok: true, exitCode: 0 };
+    await run(new Date(2026, 8, 22, 12, 42));
+    nextResult = failure;
+    await run(new Date(2026, 8, 22, 12, 52));
+    await run(new Date(2026, 8, 22, 13, 2));
+    expect(alerts.at(-1).incident.firstSlot).toBe('2026-09-22T12:50');
+    expect(alerts).toHaveLength(2);
     const { listVfsEvents } = await import(path.join(PACKAGE_ROOT, 'src/core/ssss-operation-service.mjs'));
     const events = await listVfsEvents({ vaultRoot: path.join(root, 'home-agent', 'skills', 'total-recall', 'memory-vault') });
     const run_ = events.map((e) => e.payload).find((p) => p?.kind === 'plugin.task_run');
     expect(run_).toMatchObject({ plugin_id: 'ticker', ok: false, exit_code: 1 });
     expect(run_.output_tail).toMatch(/Unknown subcommand/);
+    expect(events.map(event => event.payload)).toContainEqual(expect.objectContaining({ outcome: 'success', recovered_from: '2026-09-22T12:10' }));
+  });
+
+  it('retries one owner-declared transient failure and leaves a verified recovery unpaged', async () => {
+    await run(new Date(2026, 8, 22, 12, 5));
+    nextResult = [{ ok: false, exitCode: 1, stdout: JSON.stringify({ error: { retryable: true } }) }, { ok: true, exitCode: 0 }];
+    const [result] = await run(new Date(2026, 8, 22, 12, 12));
+    expect(result).toMatchObject({ ok: true, attempts: 2 });
+    expect(calls).toHaveLength(2);
+    expect(alerts).toEqual([]);
+  });
+
+  it('records an explicit review outcome and avoids retrying a timed-out command', async () => {
+    await run(new Date(2026, 8, 22, 12, 5));
+    nextResult = { ok: false, exitCode: 2, stdout: '{"status":"review"}' };
+    const [review] = await run(new Date(2026, 8, 22, 12, 12));
+    expect(review).toMatchObject({ ok: true, needsReview: true });
+    nextResult = { ok: false, exitCode: null, timedOut: true, stdout: '{"error":{"retryable":true}}' };
+    const [timeout] = await run(new Date(2026, 8, 22, 12, 22));
+    expect(timeout).toMatchObject({ ok: false, timedOut: true });
+    expect(calls).toHaveLength(2);
+    expect(alerts).toEqual([]);
   });
 
   it('runs a selected-node task only on the configured mesh node', async () => {
