@@ -26,3 +26,5 @@ Bindings are node-local configuration and must contain no credentials. Execution
 ## Jobs market brief incident
 
 The December 1 08:30 local receipt for `plugin-tasks:287dfcdae91edbce5900` failed before launch with “No registered Composable CLI command named jobs-market-brief in this workspace.” Running the binding by ID from the daemon's home directory reproduces it. Direct lookup from the workspace succeeds, then fails when given Automations' global `TR_PLUGIN_STATE_DIR`. Composable CLI applies the inherited path to its store. The separate 21:46 on-demand failure reached the child and lost its stderr. Subsequent on-demand runs exited 0. The original child error text is unavailable.
+
+At 21:59:35Z the released runner reproduced a child failure and captured `[runner] killed after 30000 ms` from the nested `mesh ssh cloud` call. Mesh grants that operation an unbounded session at a terminal and the 30-second plugin default when Automations captures output. The Jobs workstation wrapper already uses `mesh exec` for scripted cloud commands.
