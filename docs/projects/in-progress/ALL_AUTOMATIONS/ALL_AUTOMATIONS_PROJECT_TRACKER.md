@@ -256,3 +256,5 @@ Goal: document the local workflow and capture evidence for the supported path.
   - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-embeddings: branch wip/sweep-2026-12-01 (+1).
   - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-meta-harness: branch meta-harness/route-mwvu17bz-1-dsh (+1, not pushed).
   - 1 branch or worktree hold work not in the default branch: ~/github/tr-plugin-skill-manager: branch fix/skip-missing-skill-root (+2).
+
+- 2026-12-01T21:19:21Z — Codex verified installed SSSS 0.14.8 in 37 of 37 Mini consumers and 35 of 35 MacBook consumers, including every matching declaration. Cloud DSH still declares 0.14.5. Its linked checkout is five commits behind with local changes in `cli.mjs` and `plugin.json`, so the owner fast-forward refused. A separate cloud rollout job is completing the remaining eligible installs.
