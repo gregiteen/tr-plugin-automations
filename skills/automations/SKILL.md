@@ -28,9 +28,11 @@ total-recall automations run <command-or-binding-id>
 total-recall automations unschedule <command-or-binding-id>
 ```
 
-Register reusable procedures through `total-recall composable-cli create`. Bind
-the registered command from its workspace, and use `automations show` to check
-the execution receipt. To run an existing manifest task manually, invoke its
+Do not create a plugin for a single automation. When an existing plugin can own
+the work, handle the automation through that plugin. Register reusable
+procedures through `total-recall composable-cli create`. Bind the registered
+command from its workspace, and use `automations show` to check the execution
+receipt. To run an existing manifest task manually, invoke its
 owning plugin's CLI and the task's declared `command` arguments.
 
 A failed composed command reports its exit code, signal or runner error.
