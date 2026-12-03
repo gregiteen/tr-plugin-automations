@@ -57,3 +57,15 @@ Retain the card project for interface work. The ALL_AUTOMATIONS tracker owns run
 ## Focused operator blocks — 2026-11-08
 
 The installed catalog has 4 validated page blocks and covers every declared operation. The authenticated Global Brain dashboard runner completed the `list --local --json` local read with exit 0. More focused entries are needed for schedule inventory, run evidence, source scope and safe pending control. Live provider, privileged and remote operations remain separate acceptance checks.
+
+## Operation coverage gap — 2026-12-03
+
+A lesson review flagged an unresolved session finding. `node <plugin skill>/scripts/record.mjs . --home --json` at `0125992` reports 12 passes and one failure: `Operation coverage: schedule, run, unschedule, place`. `total-recall plugin chunks coverage --plugin automations --json` reports the same four names under `operations.missing` with 7 page blocks. The four operations joined the manifest after the 2026-11-08 block set, and no block was authored with them. The 2026-11-08 statement that every declared operation is covered was true for that manifest and is no longer current.
+
+| ID | Finding | Evidence | Disposition |
+| --- | --- | --- | --- |
+| A-103 | `schedule`, `run` and `unschedule` have no page block. | `record.mjs --home`, `bindings.mjs` reply shapes | P1, author one block for the composed-command schedule workflow. |
+| A-104 | `place` has no page block. | `record.mjs --home`, `place.mjs` reply shape | P1, author one block for selected-node task placement. |
+| A-105 | No repository test fails when a declared operation lacks a page block. | `manifest.spec.mjs` | P2, add a coverage assertion beside the manifest tests. |
+
+Verified output fields, read from the executable paths: `schedule` returns `ok`, `id`, `name`, `schedule` and `timezone`. `run` returns `ok`, `id`, `name` and `exit_code`, plus `error` and `stderr_tail` on failure. `unschedule` returns `ok`, `id`, `name` and `removed`. `place` returns `ok`, `plugin`, `node`, `off`, `changed` and, for each task, `command`, `schedule`, `before` and `after`.

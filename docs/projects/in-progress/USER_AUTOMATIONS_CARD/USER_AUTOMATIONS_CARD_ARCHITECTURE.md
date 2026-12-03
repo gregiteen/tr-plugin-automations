@@ -29,3 +29,7 @@ Custom element `<tr-automations-card>` registered in `ui/card.js`.
 ## Focused operator blocks — 2026-11-08
 
 Store focused SSSS blocks in `ui/chunks` and reuse the owner commands, selected-brain access policy and existing design. Bind only verified output pointers. Keep privileged and sensitive controls behind existing safeguards.
+
+## Operation coverage — 2026-12-03
+
+Add `ui/chunks/composed-command-schedule.md` (operations `schedule`, `run`, `unschedule`, `show`) and `ui/chunks/task-placement.md` (operations `place`, `list`). Both use the `ledger-note` and `ledger-label` components from `DESIGN.md` and the `automations` panel. Mutations stay behind the host's declared write effect and typed arguments. `manifest.spec.mjs` reads the block frontmatter and compares page-block operations with the manifest's subcommands.

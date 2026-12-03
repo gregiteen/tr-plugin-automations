@@ -24,3 +24,9 @@
 ## Focused operator blocks — 2026-11-08
 
 Author distinct blocks for schedule inventory, run evidence, source scope and safe pending control. Validate them through the installed owner and run the package's existing tests. Exercise safe installed workflows and record separate evidence for any unavailable provider path.
+
+## Operation coverage — 2026-12-03
+
+1. Hand-author the two blocks with pointers verified against `bindings.mjs` and `place.mjs`.
+2. Add the coverage assertion to `manifest.spec.mjs`.
+3. Verify with `record.mjs . --home --json` (zero failures) and the focused manifest spec on the Mac mini.

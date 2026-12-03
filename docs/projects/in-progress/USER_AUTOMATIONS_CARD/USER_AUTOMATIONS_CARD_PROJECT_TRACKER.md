@@ -42,3 +42,14 @@
 | --- | --- | --- | --- |
 | 2026-11-08T23:05Z | Codex | Audited authenticated dashboard read and installed chunk catalog | 4 blocks, no missing operations or catalog diagnostics. The local read returned exit 0. |
 | 2026-11-08T23:16Z | Codex | Validated 6 blocks, verified package contents and exercised the installed dashboard runner | Installed local list and status returned exit 0 with structured source coverage and observed states. Every declared operation remains covered with zero catalog diagnostics. |
+
+## Operation coverage — 2026-12-03
+
+- [x] A-103: author the composed-command schedule block.
+- [x] A-104: author the task placement block.
+- [x] A-105: add the operation coverage test.
+
+| Timestamp (UTC) | Agent | Action | Outcome |
+| --- | --- | --- | --- |
+| 2026-12-03T17:49Z | Claude (Metaharness dispatch) | Reproduced the lesson-review finding at `0125992` | `record.mjs . --home --json` exit 1: 12 pass, 1 fail, `Operation coverage: schedule, run, unschedule, place`. Installed chunk coverage reports the same four missing operations. |
+| 2026-12-03T17:51Z | Claude (Metaharness dispatch) | Authored `ui/chunks/composed-command-schedule.md` and `ui/chunks/task-placement.md` by hand, with pointers read from `bindings.mjs` and `place.mjs`, and added the page-block coverage assertion to `manifest.spec.mjs` | `record.mjs . --home` exit 0: 15 pass, 0 fail, `All declared operations have page blocks`. The one warning is the existing `validator not found` contract note. Both blocks pass `total-recall plugin chunks validate`. Focused `manifest.spec.mjs` passed 5 of 5 and the full suite passed 141 of 141 on the Mac mini, leaving no files behind. No version change and no release. The rendered Home and the installed catalog were not rechecked; installed coverage updates when this change reaches the linked checkout. |

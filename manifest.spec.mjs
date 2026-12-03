@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { HELP, parseArgs } from './cli.mjs';
 import { splitTaskCommand, taskTimeoutMs, taskRunsOnNode, cronMatches, parseCron } from './scheduler.mjs';
@@ -49,4 +49,13 @@ it('ships every local module that a shipped module imports', () => {
       queue.push(target);
     }
   }
+});
+it('names every declared operation in a page block', () => {
+  const directory = new URL('./ui/chunks/', import.meta.url);
+  const list = (source, field) => (new RegExp(`^${field}: \\[(.*)\\]$`, 'm').exec(source)?.[1] ?? '').split(',').map(entry => entry.trim()).filter(Boolean);
+  const blocks = readdirSync(directory).filter(file => file.endsWith('.md')).map(file => readFileSync(new URL(file, directory), 'utf8'));
+  const declared = manifest.cli.subcommands.map(command => command.name);
+  const covered = new Set(blocks.filter(block => list(block, 'surfaces').includes('page')).flatMap(block => list(block, 'operations')));
+  expect([...covered].filter(name => !declared.includes(name))).toEqual([]);
+  expect(declared.filter(name => !covered.has(name))).toEqual([]);
 });
