@@ -30,7 +30,7 @@ Proposed normalized record: stable source-owned ID, node ID, source kind, displa
 | Adapter | Read owner | Mutation/runner owner |
 |---|---|---|
 | Plugin schedules/history | plugin-store and plugin task telemetry | plugin scheduler/owner CLI |
-| Durable tasks/research | task-envelope/research owner | task/research owner CLI and daemon |
+| Durable tasks | task-envelope | task owner CLI and daemon |
 | Maintenance/watchers | owner configuration/status contracts | existing daemon and watcher owners |
 | Workflow/trigger bindings | validated SSSS reader | actual supported workflow host; otherwise unsupported |
 | Composed/group bindings | Composable CLI/group metadata | existing composed/group owner |
@@ -139,3 +139,7 @@ In a full read, drain operating-system subprocesses before the synchronous plugi
 ### Scheduled Dream completion
 
 Keep one serial leased Dream worker and checkpoint each outcome. Use Core’s scheduled maintenance path for local compilation and included-plan decay. Refresh legacy failures after the worker upgrade and preserve successful checkpoints.
+
+## Research inventory retirement for Core decision `decisions-16e1bc75`
+
+Remove the Core research module import path from the adapter registry. The existing source list continues to drive lookup, help, local coverage and fallback coverage. Strip the retired rows from version 1 peer records and coverage before validating supported rows, so older peers can still report their other sources. Keep strict source validation for local results and reject unknown peer sources other than the retired source. The portable collector continues to take explicit adapters.

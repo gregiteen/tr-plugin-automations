@@ -3,20 +3,6 @@
   "pageVersion": "sha256:955d30665db9ae981c776408ff0c235bed57fcc94f79bce02728814bdfaec6aa",
   "claims": [
     {
-      "id": "claim_c217385f3f7044e08c7baeb0dca179fc",
-      "statement": "Automations orchestrates tasks across seven integration points: plugin tasks, durable task queue, research queue, daemon maintenance, workflow triggers, composed commands, and operating system automation definitions.",
-      "evidence": [
-        {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:66c2bea6a194d1457afa46b85e75a715f63f9638bd87512b44dcc608534f64d7"
-        },
-        {
-          "resource": "repo://adapters.mjs",
-          "version": "repo-file-v1:sha256:09bd3ca4b111ec4d70643c99646961b6e13e281c873909f42a4def234d006211"
-        }
-      ]
-    },
-    {
       "id": "claim_482dd2829c1a4fc5a097ce30bc9779f9",
       "statement": "Plugins declare tasks with schedules in their manifests; Total Recall handles task orchestration while delegating scheduling to plugins, with no central scheduler in core. Tasks run in per-node, selected-node, or mesh-wide placements.",
       "evidence": [

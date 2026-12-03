@@ -16,18 +16,18 @@ verified:
 
 # Automations Architecture
 
-The Automations system in **Total Recall** provides a unified framework for managing and monitoring automated tasks across the mesh. It integrates with various sources, including plugin schedules, durable tasks, research queues, daemon maintenance, and operating system automation definitions.
+The Automations system in **Total Recall** provides a unified framework for managing and monitoring automated tasks across the mesh. It integrates with various sources, including plugin schedules, durable tasks, daemon maintenance, and operating system automation definitions.
 
 ## Key Responsibilities
 
 1. **Inventory Management**: Collects and reports on automation sources across the mesh, including:
    - Plugin schedules
    - Durable tasks
-   - Research queue work
    - Daemon maintenance and watchers
    - SSSS workflow and trigger declarations
    - Composed commands
    - Operating system automation declarations (e.g., launchd, systemd, crontab)
+   - Locally managed agent processes
 
    Example:
    ```bash
@@ -97,7 +97,6 @@ The Automations system in **Total Recall** provides a unified framework for mana
 Automations integrates with the following sources via adapters:
 - **Plugin Tasks**: Tasks declared in plugin manifests.
 - **Task Queue**: Local durable tasks.
-- **Research Queue**: Research-related tasks.
 - **Daemon**: Maintenance and watchers.
 - **Workflows**: SSSS workflow and trigger declarations.
 - **Composed Commands**: Reusable commands.
@@ -109,7 +108,6 @@ Example adapter usage:
 export const SOURCES = Object.freeze([
   'plugin-tasks',
   'task-queue',
-  'research-queue',
   'daemon',
   'workflows',
   'composed-commands',

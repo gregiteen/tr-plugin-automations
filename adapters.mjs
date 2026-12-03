@@ -11,7 +11,7 @@ import { TASK_TIMEOUT_EXIT_CODE } from './scheduler.mjs';
 import { redactCredentialDiagnostics } from './diagnostics.mjs';
 
 const exec = promisify(execFile);
-export const SOURCES = Object.freeze(['plugin-tasks', 'task-queue', 'research-queue', 'daemon', 'workflows', 'composed-commands', 'operating-system', 'agent-platforms']);
+export const SOURCES = Object.freeze(['plugin-tasks', 'task-queue', 'daemon', 'workflows', 'composed-commands', 'operating-system', 'agent-platforms']);
 export function inventorySources(source) {
   if (source === undefined) return SOURCES;
   if (!SOURCES.includes(source)) throw new Error('Unknown source');
@@ -241,23 +241,6 @@ export async function sourceAdapters(ctx) {
         });
       }));
       return queues.flat();
-    },
-    'research-queue': async () => {
-      const research = await load('research-queue');
-      const records = [];
-      for (const brain of ctx.brains) {
-        let offset = 0;
-        while (true) {
-          const page = research.listQueue({ brainDir: brain.brainDir, limit: 500, offset });
-          if (!Array.isArray(page.items)) throw new Error('Invalid research queue response');
-          records.push(...page.items.map(task => automation(ctx, 'research-queue', `${brain.layer}:${task.id}`, { name: text(task.topic), origin: `research:${brain.layer}:${task.id}`, trigger: { kind: 'queue', summary: task.research_phase || 'Research queue' }, enabled: ['pending', 'in_progress'].includes(task.status), state: task.status, last_run: task.completed_at ? { at: task.completed_at, state: task.status, exit_code: null } : null })));
-          offset += page.items.length;
-          if (offset >= page.total) break;
-          if (!page.items.length) throw new Error('Research pagination made no progress');
-          if (records.length >= 10000) return { records, status: 'partial', error: 'Research queue exceeded 10000 records' };
-        }
-      }
-      return records;
     },
     daemon: async () => {
       const [health, update] = await Promise.all([load('startup-health'), load('automatic-brain-updates')]);

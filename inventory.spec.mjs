@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { meshAutomationInventory, filterInventory, parseInventoryOutput } from './inventory.mjs';
 import { boundedCommand, collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, operatingSystem, SOURCES } from './adapters.mjs';
+import { HELP, parseArgs } from './cli.mjs';
 import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync(new URL('./plugin.json', import.meta.url), 'utf8'));
 const self = { hostname: 'local', ip: '100.64.0.2', self: true, online: true };
@@ -166,14 +167,21 @@ it('retains offline nodes with source coverage, ensures self and never invents p
   expect(value.nodes[1].automations).toEqual([]); expect(value.nodes[1].coverage).toHaveLength(SOURCES.length);
 });
 
-it('negotiates full local-only peer inventory and strips remote mutation controls', async () => {
+it('preserves supported peer coverage while stripping retired rows and remote mutation controls', async () => {
   let request;
+  const automations = [
+    { id: 'task-queue:123', name: 'Task', source: 'task-queue', actions: [{ command: 'cancel' }] },
+    { id: 'research-queue:456', name: 'Research', source: 'research-queue' },
+  ];
+  const coverage = [...local.coverage, { source: 'research-queue', status: 'ok' }];
   const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true, brain_port: 3900 }], execPeer: async (target, command, options) => {
     request = { target, command, options };
-    return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ self: true, ...local, automations: [{ id: 'task-queue:123', name: 'Task', source: 'task-queue', actions: [{ command: 'cancel' }] }] }] }) };
+    return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ self: true, automations, coverage }] }) };
   } });
   expect(request).toEqual({ target: '100.64.0.1', command: 'total-recall automations list --local --json', options: { timeoutMs: 15000 } });
-  expect(value.nodes[1].status).toBe('ok'); expect(value.nodes[1].automations[0].actions).toEqual([]);
+  expect(value.nodes[1].status).toBe('ok');
+  expect(value.nodes[1].coverage).toEqual(local.coverage);
+  expect(value.nodes[1].automations).toEqual([{ ...automations[0], node_id: '100.64.0.1', actions: [] }]);
 });
 
 it.each([401, 403])('reports peer authorization failure %s', async status => {
@@ -200,11 +208,16 @@ it('strictly parses bounded output and rejects unknown node filters', () => {
   expect(() => filterInventory({ nodes: [] }, { node: 'missing' })).toThrow('Unknown node');
 });
 
-it('paginates research through its owning API and excludes payloads', async () => {
-  const calls = [];
-  const adapters = await sourceAdapters({ packageRoot: '/unused', node_id: 'n', brains: [{ layer: 'global', brainDir: '/isolated' }], modules: { 'research-queue': { listQueue: ({ offset }) => { calls.push(offset); return { total: 2, items: [{ id: `r${offset}`, topic: 'Topic', payload: 'secret', status: 'pending' }] }; } } } });
-  const records = await adapters['research-queue']();
-  expect(calls).toEqual([0, 1]); expect(records).toHaveLength(2); expect(JSON.stringify(records)).not.toContain('secret');
+it('excludes the retired research queue from adapters, coverage and CLI discovery', async () => {
+  const expected = ['plugin-tasks', 'task-queue', 'daemon', 'workflows', 'composed-commands', 'operating-system', 'agent-platforms'];
+  expect(Object.keys(await sourceAdapters({}))).toEqual(expected);
+  expect(HELP.split('\n')).toContain(`Sources: ${expected.join(', ')}`);
+  expect(() => parseArgs(['list', '--source', 'research-queue'])).toThrow('Unknown source');
+
+  const options = { config, adapters: {} };
+  const inventory = await collectLocalAutomations('/unused', options);
+  expect(inventory.coverage.map(({ source }) => source)).toEqual(expected);
+  await expect(collectLocalAutomations('/unused', { ...options, source: 'research-queue' })).rejects.toThrow('Unknown source');
 });
 
 it('cancels only an exact current local task via owner and refuses stale or arbitrary ids', async () => {

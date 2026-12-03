@@ -129,3 +129,10 @@ Test collection order when the OS probe succeeds or fails, and verify deadline e
 ### Scheduled Dream completion
 
 Exercise legacy checkpoint migration, later-slot completion and terminal failure. Verify the installed schedule reports the state and the parent keeps a bounded wall deadline.
+
+## Research inventory retirement for Core decision `decisions-16e1bc75`
+
+1. Remove the research collector and source registry entry. Update the README and relevant OpenWiki inventory references.
+2. Exclude older peers' retired rows before validation. Replace the paging spec with a regression for the surviving adapters, local coverage, help and rejection of the retired source. Exercise mixed-version peer coverage in the existing peer spec.
+3. Bump the package, both lockfile root versions and the plugin manifest from `1.4.9` to `1.4.10` without regenerating dependency pins.
+4. Run focused inventory, CLI, capability and manifest specs on the Mini. Check the checkout CLI, version alignment and scoped diff. Record the evidence and leave the commit to the harness.

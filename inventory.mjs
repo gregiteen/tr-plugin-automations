@@ -13,8 +13,16 @@ export function parseInventoryOutput(output) {
     return values[0];
   }
 }
-function verifyLocalResult(value) {
+function verifyLocalResult(value, { fromPeer = false } = {}) {
   if (!value || !Array.isArray(value.automations) || !Array.isArray(value.coverage)) throw new Error('Invalid local inventory');
+  if (fromPeer) {
+    // Peers on older Automations versions still report the retired source.
+    value = {
+      ...value,
+      automations: value.automations.filter(record => record?.source !== 'research-queue'),
+      coverage: value.coverage.filter(row => row?.source !== 'research-queue'),
+    };
+  }
   if (value.automations.length > 10000 * SOURCES.length) throw new Error('Peer inventory exceeds record limit');
   const statuses = new Set(['ok', 'partial', 'unsupported', 'disabled', 'error', 'unauthorized', 'offline']);
   for (const coverage of value.coverage) if (!SOURCES.includes(coverage.source) || !statuses.has(coverage.status)) throw new Error('Invalid peer coverage');
@@ -62,7 +70,7 @@ export async function meshAutomationInventory(packageRoot, options = {}) {
           if (result.success && result.exitCode === 0) {
             const inventory = parseInventoryOutput(result.stdout);
             if (inventory.schema_version !== 1 || !Array.isArray(inventory.nodes) || inventory.nodes.length !== 1 || inventory.nodes[0].self !== true) throw new Error('Unsupported peer inventory');
-            return nodeResult(base, verifyLocalResult(inventory.nodes[0]), sources);
+            return nodeResult(base, verifyLocalResult(inventory.nodes[0], { fromPeer: true }), sources);
           }
         } catch { /* Retain metadata through its separate mesh-auth contract below. */ }
       }

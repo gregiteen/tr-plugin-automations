@@ -21,7 +21,7 @@ The current plugin presents installed plugin schedules as user automations, omit
 ## Requirements and acceptance
 | Requirement | Audit basis | Acceptance |
 |---|---|---|
-| R1 Complete source coverage | A-001, A-008 | Inventory plugin tasks, daemon maintenance/watchers, queue/research, workflow/trigger bindings, OS and configured platform sources through owner adapters; return source coverage for every node. Unsupported, disabled and failed sources are visible. |
+| R1 Complete source coverage | A-001, A-008 | Inventory plugin tasks, daemon maintenance/watchers, durable tasks, workflow/trigger bindings, composed commands, OS and configured platform sources through owner adapters; return source coverage for every node. Unsupported, disabled and failed sources are visible. |
 | R2 Truthful operational state | A-002, A-008 | No fixed tasks or fabricated success. Keep declaration, enabled state, runner availability, last handled slot and observed execution outcome distinct. Unknown is explicit. |
 | R3 CLI and authorization parity | A-003, A-009 | Working help, structured list/filter/detail/status contracts, invalid-input failures and owner-delegated supported controls. Every UI action maps to an authorized CLI operation; read access does not grant mutation. |
 | R4 Reliable baseline | A-004 | Real plugin suite passes with intended discovery; injected hook evaluation failure is diagnosed/fixed in its owning source and verified independently. |
@@ -110,3 +110,7 @@ A full read preserves operating-system records available in a source-only read. 
 ### Scheduled Dream completion
 
 Carry the same Dream cycle forward through bounded scheduled slices until it reaches a terminal outcome. Report per-brain failures and avoid repeating daemon-owned session ingest.
+
+## Research inventory retirement for Core decision `decisions-16e1bc75`
+
+Remove `research-queue` from discovery, help, filters, records and coverage. Preserve the seven supported inventory sources, including across mixed-version peer reads. The Automations release candidate for Core adoption is `1.4.10`, with existing dependency pins preserved.

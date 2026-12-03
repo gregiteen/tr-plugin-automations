@@ -178,3 +178,11 @@ A follow-up against 1.4.3 found 59 cloud operating-system records in a focused r
 ### Scheduled Dream completion
 
 The saved Mini Dream cycle had two successes, eighteen brain timeouts and one ENOSPC compile failure with 75 eligible brains. Logs show each worker rereads machine-wide transcripts and reaches surface compile before timing out. The twelve overnight opportunities were insufficient to finish the backlog.
+
+## Research inventory retirement for Core decision `decisions-16e1bc75`
+
+The `1.4.9` owner at `09c9c37` loads Core's `research-queue` module and pages `listQueue` for each brain. Its source registry also drives CLI help, source validation and local and mesh coverage. OpenWiki and the README describe that projection. The owner must remove this integration so Core can adopt the updated projection.
+
+The mesh validator currently rejects an entire peer response if any record or coverage row has an unknown source. Removing the source from the registry alone would discard supported records from older peers. Limit compatibility handling to retired research-queue rows in peer responses.
+
+The managed Mini checkout started clean, with the existing Total Recall `3.52.19` and SSSS `0.14.8` pins present. The focused baseline `npm test -- inventory.spec.mjs cli.spec.mjs capability.spec.mjs manifest.spec.mjs` passed 66 tests in four files (exit 0). The scoped audit is complete.
