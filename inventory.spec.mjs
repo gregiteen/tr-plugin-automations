@@ -250,6 +250,28 @@ it('offers cancellation only for pending tasks on a ready host', async () => {
   expect((await adapters['task-queue']()).map((task) => task.actions.length)).toEqual([0, 0]);
 });
 
+it.each([self.ip, undefined])('accepts the local action ID produced by inventory (Mesh address: %s)', async ip => {
+  const task = { slug: 'pending', intent: 'Pending local task', status: 'pending' };
+  const tasks = {
+    TASK_CANCELLATION_SUPPORTS_EXPECTED_STATUS: true,
+    supportsPendingTaskCancellation: () => true,
+    resolveQueueDir: () => '/isolated',
+    listTasks: () => [task],
+    getTask: () => task,
+    async cancelTask() {
+      task.status = 'cancelled';
+      return { success: true };
+    },
+  };
+  const options = { config, mesh: { getMeshSelf: () => ({ ...self, ip }) }, modules: { 'task-envelope': tasks } };
+  const inventory = await meshAutomationInventory('/unused', { ...options, localOnly: true, source: 'task-queue' });
+  const [record] = inventory.nodes[0].automations;
+  expect(record.node_id).toBe(ip || self.hostname);
+  await expect(cancelAutomation('/unused', record.actions[0].args[0], options)).resolves.toEqual({
+    success: true, id: record.id, state: 'cancelled',
+  });
+});
+
 it('lists the dream task with its newest real outcome across local brains', async () => {
   const task = manifest.tasks[0];
   const event = (at, ok, exit_code) => ({ timestamp: at, payload: { kind: 'plugin.task_run', plugin_id: manifest.id, command: task.command, ok, exit_code } });

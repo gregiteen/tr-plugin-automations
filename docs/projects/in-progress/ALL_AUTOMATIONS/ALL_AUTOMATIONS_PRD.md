@@ -1,5 +1,19 @@
 # ALL_AUTOMATIONS — Product Requirements
 
+## Current surface acceptance
+
+The native Automations Home fulfills the inherited card journeys. Use the same owner data and effects through the terminal, authenticated peer transport and Home bridge. Continue to expose incomplete coverage per source and node. Preserve the portable collector contract for applications supplying their own adapters.
+
+**A-030 / R2, R6, R10.** After a source action completes, report the outcome of its inventory readback independently. A rejected or malformed readback must leave inventory unavailable and report that the refresh failed. A superseded or disconnected readback must produce no late confirmation. A rejected source action must still report its own failure and must not be called again automatically.
+
+**A-031 / R3, R8, R10.** A pending local task's advertised cancellation ID must resolve to the same task through the CLI when Mesh supplies an address or the node uses its hostname fallback. The owner must reject stale, foreign and claimed IDs without changing those tasks.
+
+**A-032 / R4.** The shipped Automations skill declares the owner's manifest version so the configured compliance check accepts the package.
+
+**A-033 / R1, R2, R8.** The installed plugin-task adapter must return declarations, placement and observed outcomes within its normal runner deadline, or report a bounded, diagnosed source failure. Verify both source-only and full local inventory against the same installed source.
+
+**A-034 / R6.** The Home blocks must cover scheduled-command binding, on-demand execution, unscheduling and task placement. Verify each binding against its declared operation, scope and result.
+
 ## Scheduled timeout follow-up
 
 - Record a task deadline as a failure with effective exit code 124. Preserve the child exit code in its local failure receipt.

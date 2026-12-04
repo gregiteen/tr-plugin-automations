@@ -1,5 +1,5 @@
 import os from 'node:os';
-import { collectLocalAutomations, coreModule, inventorySources, SOURCES, scheduledTasks } from './adapters.mjs';
+import { collectLocalAutomations, coreModule, inventorySources, localAutomationNodeId, SOURCES, scheduledTasks } from './adapters.mjs';
 export { scheduledTasks } from './adapters.mjs';
 
 const MAX_PEER_BYTES = 4 * 1024 * 1024;
@@ -39,7 +39,7 @@ export async function meshAutomationInventory(packageRoot, options = {}) {
   const checked_at = new Date().toISOString();
   const mesh = options.mesh || await coreModule(packageRoot, 'mesh');
   const self = options.self || mesh.getMeshSelf?.() || { hostname: os.hostname(), self: true };
-  const selfId = self.ip || self.hostname || os.hostname();
+  const selfId = localAutomationNodeId(self);
   let nodes = options.localOnly ? [{ ...self, self: true }] : options.nodes || mesh.listEnrichedMeshNodes();
   if (!nodes.some(node => node.self || (node.ip && node.ip === self.ip))) nodes = [{ ...self, self: true }, ...nodes];
   nodes = [...new Map(nodes.map(node => [node.ip || node.hostname, node])).values()];

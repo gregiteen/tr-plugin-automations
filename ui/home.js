@@ -77,7 +77,7 @@ export class AutomationsElement extends HTMLElement {
     return this.host.run(command, args);
   }
 
-  async refresh() {
+  async refresh({ afterAction = false } = {}) {
     const request = ++this.request;
     this.controller?.abort();
     this.controller = new AbortController();
@@ -89,10 +89,12 @@ export class AutomationsElement extends HTMLElement {
       const data = decodeInventory(await this.invoke('list', this.localOnly ? ['--local'] : []));
       if (request !== this.request || !this.isConnected) return;
       this.inventory = data; this.phase = 'ready';
+      if (afterAction) this.feedback = 'Source action completed. Inventory refreshed.';
     } catch (error) {
       if (request !== this.request || !this.isConnected) return;
       this.inventory = null; this.phase = 'error';
       this.error = error.message || 'Automation inventory unavailable';
+      if (afterAction) this.feedback = 'Source action completed. Inventory refresh failed.';
     }
     this.render();
   }
@@ -186,8 +188,7 @@ export class AutomationsElement extends HTMLElement {
       const result = await this.invoke(action.command, action.args);
       if (request !== this.request || !this.isConnected) return;
       if (result?.success === false || result?.code > 0 || result?.exitCode > 0) throw new Error(result.error || 'Source rejected the action');
-      await this.refresh();
-      if (this.isConnected) this.feedback = 'Source action completed; inventory refreshed';
+      return await this.refresh({ afterAction: true });
     } catch (error) {
       if (request !== this.request || !this.isConnected) return;
       this.feedback = `Action failed: ${error.message}`;

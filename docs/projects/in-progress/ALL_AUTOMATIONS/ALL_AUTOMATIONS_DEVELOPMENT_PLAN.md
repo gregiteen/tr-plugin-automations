@@ -1,5 +1,18 @@
 # ALL_AUTOMATIONS — Development Plan
 
+## Current checkout sequence
+
+1. Read the five project documents in order and trace the installed surfaces, history and tests. Record the disposition of the collector, CLI, retired card and native panel before changing source.
+2. Verify the existing help and intended owner test discovery with the configured Mini gates. Use read-only installed CLI queries for runtime evidence and record the install's distinct source identity. Verify the portable entry point from the actual package payload and keep vendoring and host integration acceptance separate.
+3. Repair A-031 in the inventory and task cancellation path. Verify that the advertised action uses the listed ID under Mesh address and hostname fallback. Use an isolated queue to prove write/readback, stale ID and claimed-task behavior against the real Core task owner.
+4. Repair A-030 in `ui/home.js`. Cover the panel path from confirmed owner action to successful, failed and superseded readback.
+5. Fix the A-032 skill-version check at the owner skill header. Run both configured gates on the Mini against the candidate and recheck the packaged metadata.
+6. Leave live dashboard breakpoint checks, catalog artifact freshness, full source and node lifecycle acceptance, and cross-owner repairs open wherever evidence is missing. The worker stays in this checkout. The harness owns review and landing, subject to the existing publication hold.
+
+For A-033, establish a repeatable installed baseline, then separately profile catalog projection and VFS replay. Verify the owner query contracts and historical receipt compatibility before changing either integration. Repeat full and plugin-task-only reads on the Mini and confirm declarations and observed receipts survive. Reconcile the November dashboard tracker after confirming which workflows and evidence need transfer.
+
+For A-034, review the existing candidate `51bf786` against the manifest, then rerun scoped Home validation with the pinned host. Verify the published package includes the accepted blocks, and exercise the four workflows in authenticated dashboard acceptance.
+
 ## Scheduled timeout follow-up
 
 1. Cover the runner reporting a timeout after emitting successful JSON and returning child exit 0.

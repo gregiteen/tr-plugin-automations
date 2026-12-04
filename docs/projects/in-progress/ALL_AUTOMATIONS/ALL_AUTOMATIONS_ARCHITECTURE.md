@@ -1,5 +1,19 @@
 # ALL_AUTOMATIONS — Architecture
 
+## Current surface decisions
+
+- Retain `collectSources` as the explicit-adapter capability used by applications and by the local host collector. Keep source normalization in the owner adapters. `meshAutomationInventory` owns authenticated federation, the partial metadata fallback and removal of remote mutation controls.
+- Retain the manifest-backed CLI as the shared projection and dispatch boundary. Keep conditional task cancellation, bindings, placement and Dream with their current owners.
+- Retire the standalone card as implemented by PW-27. The native `tr-automations` panel owns the inherited journeys. Keep the shipped `ui/automations.js` module re-export so bundlers can use the same component.
+- For A-030, tag the read initiated by an acknowledged action. The existing refresh request identity remains the sole guard for publishing inventory and readback feedback. Set the feedback in the current refresh's success or error branch. The action caller never publishes a second success after awaiting refresh.
+- For A-031, share the inventory's Mesh self-address precedence and system hostname fallback with the cancellation adapter. Resolve only the current node's ID during cancellation, then require the existing pending compare-and-set and persisted owner readback.
+
+The manifest remains the current plugin-version authority. A-032 aligns the shipped skill frontmatter with it without changing the package version or the skill's commands.
+
+A-033 requires measuring the owner metadata and event-read costs separately. Establish whether the plugin owner can project scheduler fields without provenance hashing, and whether the event owner can query task receipts without replaying unrelated events. Preserve historical outcomes, placement, authorization and independent per-source coverage.
+
+A-034 belongs in the Home's existing SSSS chunk catalog. Keep the execution effects in the CLI manifest and the operator confirmation in the host.
+
 ## Scheduled timeout follow-up
 
 The scheduler writes the effective exit code to the existing VFS event and retains the child exit code on timeout. Inventory uses the stored timeout flag to normalize earlier events and exposes the child status in the local failure receipt. The single-record CLI scopes collection to the source encoded in the ID.

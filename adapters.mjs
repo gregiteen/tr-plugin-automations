@@ -18,6 +18,7 @@ export function inventorySources(source) {
   return [source];
 }
 export const coreModule = (root, name) => import(pathToFileURL(path.join(root, 'src/core', `${name}.mjs`)).href);
+export const localAutomationNodeId = self => self?.ip || self?.hostname || os.hostname();
 const digest = text => crypto.createHash('sha256').update(text).digest('hex').slice(0, 20);
 export const recordId = (node, source, key) => `${source}:${digest(`${node}\0${key}`)}`;
 const text = (value, max = 240) => typeof value === 'string' ? value.slice(0, max) : '';
@@ -320,11 +321,14 @@ export async function collectLocalAutomations(packageRoot, options = {}) {
 
 export async function cancelAutomation(packageRoot, id, options = {}) {
   const ctx = await createContext(packageRoot, options);
+  const nodeId = options.node_id || localAutomationNodeId(
+    options.self || (options.mesh || await coreModule(packageRoot, 'mesh')).getMeshSelf?.(),
+  );
   const tasks = ctx.modules?.['task-envelope'] || await coreModule(packageRoot, 'task-envelope');
   for (const brain of ctx.brains) {
     const queueDir = tasks.resolveQueueDir(brain.brainDir);
     const task = tasks.listTasks(queueDir, { status: 'all' })
-      .find((candidate) => recordId(ctx.node_id, 'task-queue', `${brain.layer}:${candidate.slug}`) === id);
+      .find((candidate) => recordId(nodeId, 'task-queue', `${brain.layer}:${candidate.slug}`) === id);
     if (!task) continue;
     if (task.status !== 'pending') throw new Error('Task is no longer pending');
     if (!await canCancelPending(tasks, queueDir)) throw new Error('This host cannot safely cancel a pending task');

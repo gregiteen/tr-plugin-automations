@@ -172,6 +172,45 @@ describe('Automations control ledger', () => {
     await element.executeControl(99); expect(run).toHaveBeenCalledTimes(2);
   });
 
+  it.each([
+    { readback: fixture('Updated inventory'), phase: 'ready', feedback: 'Inventory refreshed.' },
+    { readback: { success: false, error: 'Readback unavailable' }, phase: 'error', feedback: 'Inventory refresh failed.' },
+  ])('reports the observed post-action readback ($phase)', async ({ readback, phase, feedback }) => {
+    const run = vi.fn()
+      .mockResolvedValueOnce(fixture())
+      .mockResolvedValueOnce({ success: true, output: JSON.stringify({ success: true, state: 'cancelled' }) })
+      .mockResolvedValueOnce(readback);
+    const element = mount(run);
+    await ready(element);
+    element.selectScreen('run');
+    element.shadowRoot.querySelector('[data-control="0"]').click();
+    element.shadowRoot.querySelector('[data-action="confirm-control"]').click();
+    await vi.waitFor(() => expect(element.shadowRoot.querySelector('.feedback').textContent).toBe(`Source action completed. ${feedback}`));
+    expect(element.phase).toBe(phase);
+    expect(run.mock.calls).toEqual([['list', ['--local']], ['cancel', ['task-1']], ['list', ['--local']]]);
+  });
+
+  it('does not claim a superseded post-action readback refreshed inventory', async () => {
+    const readback = Promise.withResolvers();
+    const run = vi.fn()
+      .mockResolvedValueOnce(fixture())
+      .mockResolvedValueOnce({ success: true, output: JSON.stringify({ success: true, state: 'cancelled' }) })
+      .mockReturnValueOnce(readback.promise)
+      .mockResolvedValueOnce({ success: false, error: 'Newer refresh failed' });
+    const element = mount(run);
+    await ready(element);
+    element.selectScreen('run');
+    await element.executeControl(0);
+    const action = element.executeControl(0, true);
+    await vi.waitFor(() => expect(run).toHaveBeenCalledTimes(3));
+    await element.refresh();
+    readback.resolve(fixture('Obsolete inventory'));
+    await action;
+    expect(element.shadowRoot.textContent).toContain('Newer refresh failed');
+    expect(element.shadowRoot.querySelector('.feedback').textContent).toBe('No current inventory.');
+    expect(element.inventory).toBeNull();
+  });
+
   it('requires the authenticated bridge and makes no direct HTTP request', async () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
