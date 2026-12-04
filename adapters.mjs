@@ -182,24 +182,25 @@ export async function sourceAdapters(ctx) {
   const load = name => ctx.modules?.[name] || coreModule(ctx.packageRoot, name);
   return {
     'plugin-tasks': async () => {
-      const store = await load('plugin-store');
-      const plugins = store.listInstalledPlugins(ctx.projectRoot).map(plugin => ({ ...plugin }));
-      if (plugins.some(plugin => plugin.tasks?.some(task => task.placement === 'selected-node'))) {
-        const loader = await load('plugin-loader');
-        const discovered = new Map(loader.discoverPlugins(ctx.projectRoot).map(plugin => [plugin.id, plugin]));
-        for (const plugin of plugins) {
-          if (!plugin.tasks?.some(task => task.placement === 'selected-node')) continue;
-          const source = discovered.get(plugin.id);
-          if (source) plugin.task_nodes = store.readPluginRecord(source)?.task_nodes || {};
-        }
-      }
-      const automationOwner = plugins.find(plugin => plugin.id === 'automations');
-      const bindings = automationOwner ? readBindings(ctx.home) : [];
-      if (bindings.length) {
-        const storeOwner = (await load('plugin-loader')).getPlugin('automations', ctx.projectRoot);
-        const lastSlots = storeOwner ? store.readPluginRecord(storeOwner)?.task_runs || {} : {};
-        automationOwner.tasks = [...(automationOwner.tasks || []), ...asTasks(bindings)
-          .map(task => ({ ...task, last_run: lastSlots[task.command] ?? null }))];
+      const [{ discoverPlugins }, { readPluginRecord }, { pluginActivation }] = await Promise.all([
+        load('plugin-loader'), load('plugin-store'), load('plugin-state'),
+      ]);
+      const plugins = [];
+      for (const plugin of discoverPlugins(ctx.projectRoot)) {
+        const declared = Array.isArray(plugin.manifest?.tasks) ? plugin.manifest.tasks : [];
+        const tasks = plugin.id === 'automations' ? [...declared, ...asTasks(readBindings(ctx.home))] : declared;
+        if (!tasks.length) continue;
+
+        // Read the scheduler fields directly. Package provenance hashing belongs to plugin info.
+        const record = readPluginRecord(plugin);
+        let activation;
+        try { activation = pluginActivation(plugin, { projectRoot: ctx.projectRoot }); }
+        catch { activation = { enabled: false }; }
+        plugins.push({
+          id: plugin.id, name: plugin.manifest?.name || plugin.id, valid: plugin.valid, activation,
+          task_nodes: record?.task_nodes || {},
+          tasks: tasks.map(task => ({ ...task, last_run: record?.task_runs?.[task.command] ?? null })),
+        });
       }
       const records = scheduledTasks(plugins, ctx);
       const events = await load('ssss-operation-service');

@@ -213,6 +213,7 @@
   },
   "capability": {
     "entry": "capability/index.mjs",
+    "dependencies": [],
     "exports": [
       "collectSources"
     ]

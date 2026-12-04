@@ -12,7 +12,13 @@ The manifest remains the current plugin-version authority. A-032 aligns the ship
 
 A-033 requires measuring the owner metadata and event-read costs separately. Establish whether the plugin owner can project scheduler fields without provenance hashing, and whether the event owner can query task receipts without replaying unrelated events. Preserve historical outcomes, placement, authorization and independent per-source coverage.
 
+Build the local task catalog with Core's plugin loader, activation and canonical plugin records. Read each relevant plugin record once and retain workflow binding declarations under Automations. Leave the Mesh legacy metadata fallback on its existing API. Keep canonical event replay for historical receipts until the event owner provides a verified scoped reader.
+
 A-034 belongs in the Home's existing SSSS chunk catalog. Keep the execution effects in the CLI manifest and the operator confirmation in the host.
+
+A-035 validates the task cancellation receipt at the Home boundary. Accept both the native bridge's parsed result and the existing command wrapper's JSON output. Match the receipt to the confirmed action argument. Keep Core as the sole owner of the task transition and keep A-030's independent readback feedback.
+
+A-036 uses the existing Core brick projection. Declare the collector's empty dependency set in `plugin.json` and keep the host's SSSS lease dependency in `package.json`. The manifest remains the source of truth for Dream's recurrence and host command timeout.
 
 ## Scheduled timeout follow-up
 

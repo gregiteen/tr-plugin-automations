@@ -62,13 +62,13 @@ digest, scope and arguments before approving an updated binding.
 
 Use `total-recall plugin install <path-to-this-checkout>` for your own Total Recall workflow. Credentials belong to shared auth. The plugin id and CLI command are `automations`. The package name is `tr-plugin-automations`. The GitHub repository name and folder name change separately.
 
-For an application you ship, `total-recall plugin vendor <path-to-this-checkout>` selects the declared capability. Its `collectSources` export takes explicit source adapters and configuration. The Total Recall CLI wrapper, scheduler and platform accounts are host dependencies.
+For an application you ship, `total-recall plugin vendor <path-to-this-checkout>` copies the dependency-free collector into your project. Its `collectSources` export takes explicit source adapters and configuration. The host package includes the CLI wrapper, scheduler and their dependencies. Run the owner tests in this checkout.
 
 ## Dream and decay
 
-Automations owns one dream task at `40 3 * * *` in each node's local time. Its placement is `per-node`. Its command is `dream --all-brains`. Decay is a phase of dream. It has no separate schedule.
+Automations schedules `dream --all-brains --scheduled` every ten minutes from 03:00 through 06:50 in each node's local time. Scheduled runs advance a saved cycle in seven-minute slices and checkpoint each brain. A failed brain gets one retry. Later slots continue the same cycle and report idle once the cycle is complete for that day. Dream includes decay.
 
-The plugin calls `total-recall dream --all-brains --json` through `spawnSync` with no shell. It checks core's help for `--all-brains` first. Older core versions can ignore unknown flags. The operation fails before execution if core lacks the flag. It also fails for process errors, signals, invalid output and failed brain results. The JSON response reports `exit_code`, `child_exit_code` and `results`. Core must return a nonempty results array, either directly or in a `results` or `brains` field. The child timeout is 30 minutes. The host timeout is 31 minutes.
+The manual `dream --all-brains` command checks that Core supports the flag before launching `total-recall dream --all-brains --json`. It reports the exit code and per-brain results and fails on invalid output or a failed brain. The manifest declares a ten-minute host timeout for `dream`. The manual Core child has its own 30-minute limit.
 
 `list` shows the dream task on each node. It reads the last real outcome from that node's task events. A handled slot stays separate from a real outcome. The cloud daemon must coordinate tasks across the mesh through Automations. This checkout change adds no new transport or deployment. Fleet execution requires a compatible core and an installed plugin on each node.
 

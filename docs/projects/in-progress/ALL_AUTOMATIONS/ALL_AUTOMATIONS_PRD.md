@@ -12,7 +12,13 @@ The native Automations Home fulfills the inherited card journeys. Use the same o
 
 **A-033 / R1, R2, R8.** The installed plugin-task adapter must return declarations, placement and observed outcomes within its normal runner deadline, or report a bounded, diagnosed source failure. Verify both source-only and full local inventory against the same installed source.
 
+The task projection should read the scheduler's declared tasks, activation policy, stored placements and handled slots without requiring package provenance. Keep invalid, disabled and unplaced declarations visible.
+
 **A-034 / R6.** The Home blocks must cover scheduled-command binding, on-demand execution, unscheduling and task placement. Verify each binding against its declared operation, scope and result.
+
+**A-035 / R2, R3, R10.** The Home confirms cancellation only when the owner returns the selected task ID and the final cancelled state. A missing or inconsistent receipt leaves the outcome unverified. Preserve explicit operation errors and the separate inventory refresh outcome.
+
+**A-036 / R10.** The vendored collector runs from its declared entry with consumer-owned adapters and carries no host-only package requirements. The owning guide must state the installed manifest schedule and distinguish scheduled progress, terminal outcomes and manual limits.
 
 ## Scheduled timeout follow-up
 

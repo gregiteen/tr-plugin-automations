@@ -8,6 +8,15 @@ const words = (value) => String(value ?? 'unknown').replaceAll('_', ' ').replace
 const date = (value) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString() : '— not recorded';
 const stateClass = (value) => ['error', 'failed', 'offline', 'unreachable', 'unauthorized'].includes(value) ? 'bad' : 'neutral';
 
+function confirmsCancellation(result, id) {
+  if (typeof id !== 'string' || !id) return false;
+  let receipt = result?.output ?? result;
+  if (typeof receipt === 'string') {
+    try { receipt = JSON.parse(receipt); } catch { return false; }
+  }
+  return receipt?.success === true && receipt.id === id && receipt.state === 'cancelled';
+}
+
 /** Decode the host wrapper without turning command failures into inventory. */
 export function decodeInventory(result) {
   if (result?.success === false || (typeof result?.exitCode === 'number' && result.exitCode !== 0) || (typeof result?.code === 'number' && result.code !== 0)) {
@@ -187,7 +196,16 @@ export class AutomationsElement extends HTMLElement {
     try {
       const result = await this.invoke(action.command, action.args);
       if (request !== this.request || !this.isConnected) return;
-      if (result?.success === false || result?.code > 0 || result?.exitCode > 0) throw new Error(result.error || 'Source rejected the action');
+      if (result?.success === false || result?.ok === false ||
+          (typeof result?.code === 'number' && result.code !== 0) ||
+          (typeof result?.exitCode === 'number' && result.exitCode !== 0)) {
+        throw new Error(result.error || 'Source rejected the action');
+      }
+      if (action.command === 'cancel' && !confirmsCancellation(result, action.args[0])) {
+        this.feedback = 'Cancellation outcome unverified. Refresh to check the task state.';
+        this.render();
+        return;
+      }
       return await this.refresh({ afterAction: true });
     } catch (error) {
       if (request !== this.request || !this.isConnected) return;

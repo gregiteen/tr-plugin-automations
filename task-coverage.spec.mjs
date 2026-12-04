@@ -23,18 +23,29 @@ it.each([
   expect(scheduledTasks([{ ...plugin, ...override, task_nodes: {} }])[0]).toMatchObject({ state, placement_state: 'unplaced' });
 });
 
-it('reads canonical placements through the owner without modifying records or the plugin description', async () => {
-  const discovered = { id: plugin.id, pluginsDir: '/fixture/plugins', scope: 'global' };
-  const readPluginRecord = vi.fn(() => ({ task_nodes: { check: 'node-a' } }));
+it('reads scheduler metadata only for plugins with tasks and preserves owner state', async () => {
+  const discovered = Object.freeze({ id: plugin.id, valid: true, manifest: { name: 'Fixture', tasks: [task] } });
+  const unrelated = { id: 'no-tasks', manifest: {} };
+  const invalid = { id: 'invalid', valid: false, manifest: { tasks: [task] } };
+  const readPluginRecord = vi.fn(source => source === discovered ? {
+    task_nodes: { check: 'node-a' }, task_runs: { check: '2026-11-09T10:00' },
+  } : null);
+  const pluginActivation = vi.fn(() => ({ enabled: true }));
   const adapters = await sourceAdapters({ node_id: 'n', projectRoot: '/fixture', brains: [], modules: {
-    'plugin-store': { listInstalledPlugins: () => [Object.freeze(plugin)], readPluginRecord },
-    'plugin-loader': { discoverPlugins: () => [discovered] },
+    'plugin-store': { readPluginRecord },
+    'plugin-loader': { discoverPlugins: () => [discovered, unrelated, invalid] },
+    'plugin-state': { pluginActivation },
     'ssss-operation-service': { listVfsEvents: () => [] },
   } });
-  expect((await adapters['plugin-tasks']())[0]).toMatchObject({ selected_node: 'node-a', placement_state: 'selected' });
-  expect(readPluginRecord).toHaveBeenCalledWith(discovered);
+  const [selected, invalidRecord] = await adapters['plugin-tasks']();
+  expect(selected).toMatchObject({ plugin_name: 'Fixture', selected_node: 'node-a', placement_state: 'selected', state: 'declared', last_handled_slot: '2026-11-09T10:00' });
+  expect(invalidRecord.state).toBe('invalid');
+  expect(readPluginRecord.mock.calls).toEqual([[discovered], [invalid]]);
+  expect(pluginActivation).toHaveBeenCalledWith(discovered, { projectRoot: '/fixture' });
   readPluginRecord.mockReturnValue(null);
   expect((await adapters['plugin-tasks']())[0].state).toBe('unplaced');
+  pluginActivation.mockImplementationOnce(() => { throw new Error('Policy unavailable'); });
+  expect((await adapters['plugin-tasks']())[0]).toMatchObject({ enabled: false, state: 'disabled' });
 });
 
 const marker = '2026-11-09T10:00';
@@ -43,7 +54,9 @@ const event = (slot, ok, at, extra = {}) => ({ timestamp: at, payload: {
 } });
 async function outcomes(events, last_run = marker) {
   const adapters = await sourceAdapters({ node_id: 'n', projectRoot: '/fixture', brains: [{ brainDir: '/fixture/global' }, { brainDir: '/fixture/project' }], modules: {
-    'plugin-store': { listInstalledPlugins: () => [{ ...plugin, tasks: [{ ...task, placement: 'per-node', last_run }] }] },
+    'plugin-loader': { discoverPlugins: () => [{ id: plugin.id, valid: true, manifest: { tasks: [{ ...task, placement: 'per-node' }] } }] },
+    'plugin-store': { readPluginRecord: () => ({ task_runs: { check: last_run } }) },
+    'plugin-state': { pluginActivation: () => ({ enabled: true }) },
     'ssss-operation-service': { listVfsEvents: ({ vaultRoot }) => events[vaultRoot.includes('/global') ? 0 : 1] || [] },
   } });
   return (await adapters['plugin-tasks']())[0];

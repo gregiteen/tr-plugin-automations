@@ -23,6 +23,18 @@ R7 also remains open for reconciliation: the October predecessor is archived, an
 
 **A-034 (P2), Home operation coverage.** The selected Creator Home validator loads the manifest, validates the native Home and checks the existing seven SSSS blocks. It reports missing page blocks for `schedule`, `run`, `unschedule` and `place`. Branch evidence at `51bf786b49c2ad9517e98306fe3ff3728d45ab0e` contains a separate candidate covering these operations. Its package and UI acceptance remain subject to review.
 
+## Saved-work recheck, 2026-12-04
+
+On clean worker revision `2290d0adfc920412d4baf2dd689d58aebe7dc051`, both configured Mini gates passed. The installed 1.4.9 fingerprint observed for A-033 still differs from the worker. Its plugin-task-only read returned 33 records with good coverage. Its full local read returned 5,154 records and 29 observed plugin task outcomes in 19.96 seconds. Agent platform coverage remained partial. The previous deadline failure did not reproduce in these reads. Load sensitivity and authenticated fleet acceptance still need verification.
+
+**A-035 (P1, A-002/A-008), unconfirmed cancellation displayed as success.** The pinned host's `PluginPanel.tsx` rejects failed `runPluginCommand` calls and returns parsed plugin output to the Home. `adapters.mjs#cancelAutomation`, the sole advertised mutation, returns `{ success: true, id, state: 'cancelled' }` after Core confirms persisted state. The Home currently starts a success refresh for any resolved call without negative wrapper fields, including empty, malformed or wrong-task receipts. Require the exact owner result before showing completion. This is receipt validation within the existing bridge and introduces no external integration.
+
+The two A-034 blocks from `51bf786` use existing manifest operations and response fields. Reuse the prior author’s content and validate its packaged coverage with the pinned host. This adds no provider or host integration.
+
+For A-033, the pinned Core `plugin-store.mjs#describePlugin` reads records and calls `hashPluginDir` for every discovered package. The task adapter uses none of the provenance fields. The scheduler already uses `discoverPlugins`, `readPluginRecord`, and Core's activation policy to find and run scheduled tasks. On the Mini's latest installed test, both reachable peers returned healthy task-only coverage, and one failed the separate full inventory read. Remove the unnecessary catalog hashing in the owner adapter. Preserve VFS receipt replay and report whether the change reduces elapsed time under the same local runner.
+
+**A-036 (P2), portable package and Dream guide drift.** The current brick manifest omits its dependency list. A real local vendor generated a reduced manifest and inherited the host's `@gregiteen/ssss-cli` dependency, although `capability/index.mjs` imports none. The pinned bundler supports an explicit empty `capability.dependencies`. The README's single 03:40 Dream slot and 31-minute host timeout also disagree with `plugin.json`, `dream-schedule.mjs`, and `cli.mjs`. Preserve the host dependency and document the actual scheduled slices and declared host bound.
+
 ## Scheduled timeout follow-up (2026-12-01)
 
 | Finding | Priority | Evidence | Disposition |

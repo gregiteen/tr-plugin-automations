@@ -173,12 +173,18 @@ describe('Automations control ledger', () => {
   });
 
   it.each([
-    { readback: fixture('Updated inventory'), phase: 'ready', feedback: 'Inventory refreshed.' },
-    { readback: { success: false, error: 'Readback unavailable' }, phase: 'error', feedback: 'Inventory refresh failed.' },
-  ])('reports the observed post-action readback ($phase)', async ({ readback, phase, feedback }) => {
+    {
+      receipt: { success: true, id: 'task-1', state: 'cancelled' },
+      readback: fixture('Updated inventory'), phase: 'ready', feedback: 'Inventory refreshed.',
+    },
+    {
+      receipt: { success: true, output: JSON.stringify({ success: true, id: 'task-1', state: 'cancelled' }) },
+      readback: { success: false, error: 'Readback unavailable' }, phase: 'error', feedback: 'Inventory refresh failed.',
+    },
+  ])('reports the observed post-action readback ($phase)', async ({ receipt, readback, phase, feedback }) => {
     const run = vi.fn()
       .mockResolvedValueOnce(fixture())
-      .mockResolvedValueOnce({ success: true, output: JSON.stringify({ success: true, state: 'cancelled' }) })
+      .mockResolvedValueOnce(receipt)
       .mockResolvedValueOnce(readback);
     const element = mount(run);
     await ready(element);
@@ -190,11 +196,28 @@ describe('Automations control ledger', () => {
     expect(run.mock.calls).toEqual([['list', ['--local']], ['cancel', ['task-1']], ['list', ['--local']]]);
   });
 
+  it.each([
+    ['missing', undefined],
+    ['malformed', { success: true, output: 'not a receipt' }],
+    ['missing task ID', { success: true, state: 'cancelled' }],
+    ['wrong task', { success: true, id: 'task-2', state: 'cancelled' }],
+    ['non-terminal', { success: true, id: 'task-1', state: 'pending' }],
+  ])('leaves cancellation unverified for a %s receipt', async (_, receipt) => {
+    const run = vi.fn().mockResolvedValueOnce(fixture()).mockResolvedValueOnce(receipt);
+    const element = mount(run);
+    await ready(element);
+    element.selectScreen('run');
+    await element.executeControl(0);
+    await element.executeControl(0, true);
+    expect(element.shadowRoot.querySelector('.feedback').textContent).toContain('Cancellation outcome unverified');
+    expect(run.mock.calls).toEqual([['list', ['--local']], ['cancel', ['task-1']]]);
+  });
+
   it('does not claim a superseded post-action readback refreshed inventory', async () => {
     const readback = Promise.withResolvers();
     const run = vi.fn()
       .mockResolvedValueOnce(fixture())
-      .mockResolvedValueOnce({ success: true, output: JSON.stringify({ success: true, state: 'cancelled' }) })
+      .mockResolvedValueOnce({ success: true, id: 'task-1', state: 'cancelled' })
       .mockReturnValueOnce(readback.promise)
       .mockResolvedValueOnce({ success: false, error: 'Newer refresh failed' });
     const element = mount(run);

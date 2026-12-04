@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { HELP, parseArgs } from './cli.mjs';
 import { splitTaskCommand, taskTimeoutMs, taskRunsOnNode, cronMatches, parseCron } from './scheduler.mjs';
@@ -34,6 +35,17 @@ it('passes the installer validation from Total Recall core', async () => {
   const { validatePluginManifest } = await import('total-recall-brain/src/core/plugin-loader.mjs');
   expect(validatePluginManifest(manifest)).toMatchObject({ valid: true, errors: [] });
 });
+
+it('covers every declared operation with a validated page block', async () => {
+  const { validateUiChunkFile } = await import('total-recall-brain/src/core/ui-chunks.mjs');
+  const directory = new URL('./ui/chunks/', import.meta.url);
+  const blocks = readdirSync(directory)
+    .filter(file => file.endsWith('.md'))
+    .map(file => validateUiChunkFile(fileURLToPath(new URL(file, directory))));
+  const covered = new Set(blocks.filter(block => block.surfaces.includes('page')).flatMap(block => block.operations));
+  expect([...covered].sort()).toEqual(manifest.cli.subcommands.map(command => command.name).sort());
+});
+
 it('ships every local module that a shipped module imports', () => {
   const { files } = read('./package.json');
   const shipped = file => files.some(entry => entry === file || (entry.endsWith('/') && file.startsWith(entry)));

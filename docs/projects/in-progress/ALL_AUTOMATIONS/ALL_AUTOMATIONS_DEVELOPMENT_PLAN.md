@@ -11,7 +11,13 @@
 
 For A-033, establish a repeatable installed baseline, then separately profile catalog projection and VFS replay. Verify the owner query contracts and historical receipt compatibility before changing either integration. Repeat full and plugin-task-only reads on the Mini and confirm declarations and observed receipts survive. Reconcile the November dashboard tracker after confirming which workflows and evidence need transfer.
 
+Apply the A-033 catalog change in the owner adapter using the pinned loader, activation and record APIs. Verify activation exceptions fail closed, non-task plugins skip record reads, and disabled and invalid tasks, selected nodes, composed schedules, handled slots and outcomes survive. Repeat the native local scoped and full reads against the newer source and compare IDs and timings with the previous native run.
+
 For A-034, review the existing candidate `51bf786` against the manifest, then rerun scoped Home validation with the pinned host. Verify the published package includes the accepted blocks, and exercise the four workflows in authenticated dashboard acceptance.
+
+For the saved-work continuation, confirm both gates on the saved revision and collect the installed A-033 baseline. Repair A-035 before adding Home blocks. Exercise the actual Home confirmation with native and wrapped receipts, wrong-task and non-terminal results, missing output, and explicit rejection. Reuse the previously reviewed A-034 block files, verify scoped Home coverage and package contents, then rerun both configured gates on the combined candidate. Keep authenticated dashboard and deployed checks open until observed.
+
+For A-036, declare zero capability dependencies and correct the Dream guide from the manifest and runner. Verify an actual local vendor in a temporary consumer, including Core's provenance registry and the standalone import. Verify the host package retains its SSSS dependency. Exercise the read-only scheduled Dream inventory and keep any unfinished cycle visible.
 
 ## Scheduled timeout follow-up
 

@@ -141,7 +141,9 @@ it('shows only the requested failed receipt and prefers newer evidence across br
     projectRoot: '/fixture',
     brains: [{ brainDir: '/fixture/global' }, { brainDir: '/fixture/project' }],
     modules: {
-      'plugin-store': { listInstalledPlugins: () => [{ id: 'example', tasks: [{ command: 'refresh' }, { command: 'watch' }] }] },
+      'plugin-loader': { discoverPlugins: () => [{ id: 'example', valid: true, manifest: { tasks: [{ command: 'refresh' }, { command: 'watch' }] } }] },
+      'plugin-store': { readPluginRecord: () => null },
+      'plugin-state': { pluginActivation: () => ({ enabled: true }) },
       'ssss-operation-service': {
         listVfsEvents: ({ vaultRoot }) => vaultRoot.includes('global')
           ? [event('refresh', '2026-11-09T19:00:00Z', 'Generator failed\nAuthorization: fake'),
@@ -278,7 +280,9 @@ it('lists the dream task with its newest real outcome across local brains', asyn
   const adapters = await sourceAdapters({ node_id: 'local', projectRoot: '/isolated',
     home: '/isolated', brains: [{ brainDir: '/global' }, { brainDir: '/project' }],
     modules: {
-      'plugin-store': { listInstalledPlugins: () => [{ ...manifest, tasks: [{ ...task, last_run: '2026-11-09T03:40' }], activation: { enabled: true } }] },
+      'plugin-loader': { discoverPlugins: () => [{ id: manifest.id, valid: true, manifest }] },
+      'plugin-store': { readPluginRecord: () => ({ task_runs: { [task.command]: '2026-11-09T03:40' } }) },
+      'plugin-state': { pluginActivation: () => ({ enabled: true }) },
       'ssss-operation-service': { listVfsEvents: async ({ vaultRoot }) => vaultRoot.startsWith('/global')
         ? [event('2026-11-09T03:42:00Z', false, 7), event('2026-11-07T03:42:00Z', true, 0)]
         : [event('2026-11-08T03:42:00Z', true, 0)] },
