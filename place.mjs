@@ -5,10 +5,10 @@
  * reads (scheduler.mjs: a selected-node task runs only on the node named there). Core's plugin
  * store owns the record; this module validates the request and writes only that one field.
  */
-import { coreModule } from './adapters.mjs';
+import { coreModule, readyAutomationMesh } from './adapters.mjs';
 
 export async function placeTasks(root, { plugin: pluginId, task = null, node = null, off = false }, { load = name => coreModule(root, name), cwd = process.cwd() } = {}) {
-  const [loader, store, mesh] = await Promise.all([load('plugin-loader'), load('plugin-store'), load('mesh')]);
+  const [loader, store] = await Promise.all([load('plugin-loader'), load('plugin-store')]);
   const plugin = loader.getPlugin(pluginId, cwd);
   if (!plugin?.valid) throw new Error(`Plugin ${pluginId} is not installed or not valid here`);
   const selected = (plugin.manifest?.tasks || []).filter(entry => entry.placement === 'selected-node');
@@ -18,6 +18,7 @@ export async function placeTasks(root, { plugin: pluginId, task = null, node = n
 
   let hostname = null;
   if (!off) {
+    const mesh = await readyAutomationMesh(root, { load });
     const found = node === 'self' ? mesh.getMeshSelf?.() : mesh.findMeshNode(node);
     if (!found?.hostname) throw new Error(node === 'self' ? 'This machine has no mesh hostname; name the node with --node <hostname>' : `Node ${node} is not recorded in the mesh`);
     hostname = found.hostname;

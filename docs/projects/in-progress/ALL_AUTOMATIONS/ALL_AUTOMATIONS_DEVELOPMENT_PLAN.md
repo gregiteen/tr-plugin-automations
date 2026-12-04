@@ -19,6 +19,12 @@ For the saved-work continuation, confirm both gates on the saved revision and co
 
 For A-036, declare zero capability dependencies and correct the Dream guide from the manifest and runner. Verify an actual local vendor in a temporary consumer, including Core's provenance registry and the standalone import. Verify the host package retains its SSSS dependency. Exercise the read-only scheduled Dream inventory and keep any unfinished cycle visible.
 
+For A-037, align authenticated Mesh read deadlines and the bounded peer parser with the existing Core runner contract. Cover larger valid replies, unsupported or over-limit peers, short parent deadlines, old metadata fallback and remote action stripping. Verify the candidate through Core's normal terminal runner and compare both online peers with their node-local inventories. Leave dashboard response-size acceptance open if the host cap still prevents the full Home read.
+
+Before the next native run, initialize the installed Mesh owner from a fresh process and verify that inventory reads self and peer IDs only after Mesh has completed its first observation. Keep cancellation on the same identity path and verify the current cancellation regression.
+
+Apply the same readiness method before placement resolves a target, including `--node self`. Re-run the initial process against the real Mesh owner and an isolated placement record. Verify that a repeated placement has no extra write and that unplacing works without Mesh discovery.
+
 ## Scheduled timeout follow-up
 
 1. Cover the runner reporting a timeout after emitting successful JSON and returning child exit 0.
@@ -77,6 +83,8 @@ Greg clarified on 2026-10-29: do not retain old code without demonstrated value.
 
 ## Discovered acceptance blocker A-011
 Actual dashboard Google login rejects localhost callback with redirect_uri_mismatch. Diagnose auth-owned callback configuration and repair source/config error before live visual acceptance. Preserve OAuth security and registered-client ownership; no bypass or fabricated session.
+
+Use the current host's supported password or passkey flow for authenticated acceptance. First inspect the installed Home through its normal loopback route in an isolated browser profile. On first visit use the provided local onboarding skip control. Record viewport, keyboard and reduced-motion evidence separately from authentication and candidate installation.
 
 ## Validator defect A-012
 Card-only/secrets/scaffold selection requires manifest loading independent of manifest-check selection. Retain useful check battery, repair prerequisite loading and fail invalid/missing manifest. Verify nonzero actual checks and rejection of missing/invalid manifests; no0/0/0 success. Owner script and shipped scaffold must agree.

@@ -3,7 +3,7 @@ import { parseArgs } from './cli.mjs';
 import { placeTasks } from './place.mjs';
 
 function fakeCore({ record = null } = {}) {
-  const state = { record, patches: [] };
+  const state = { record, patches: [], meshReady: false };
   const plugin = { valid: true, manifest: { tasks: [
     { command: 'maintenance', schedule: '*/15 * * * *', placement: 'selected-node' },
     { command: 'alerts check', schedule: '*/5 * * * *', placement: 'selected-node' },
@@ -17,8 +17,9 @@ function fakeCore({ record = null } = {}) {
       patchPluginRecord: async (p, patch) => { state.patches.push(patch); state.record = { ...state.record, ...patch }; },
     },
     mesh: {
-      findMeshNode: host => (host === 'macmini.mesh.test' ? { hostname: 'macmini.mesh.test' } : null),
-      getMeshSelf: () => ({ hostname: 'self.mesh.test' }),
+      ensureMeshStatus: async () => { state.meshReady = true; },
+      findMeshNode: host => (state.meshReady && host === 'macmini.mesh.test' ? { hostname: 'macmini.mesh.test' } : null),
+      getMeshSelf: () => state.meshReady ? { hostname: 'self.mesh.test' } : null,
     },
   })[name];
   return { state, load };
@@ -44,6 +45,7 @@ it('removes a placement with off', async () => {
   const { state, load } = fakeCore({ record: { task_nodes: { maintenance: 'a', 'alerts check': 'a' } } });
   await placeTasks('/core', { plugin: 'meta-harness', task: 'maintenance', off: true }, { load });
   expect(state.record.task_nodes).toEqual({ 'alerts check': 'a' });
+  expect(state.meshReady).toBe(false);
 });
 
 it('refuses unknown plugins, tasks and nodes without writing', async () => {

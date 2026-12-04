@@ -1,6 +1,9 @@
-import { expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { scheduledTasks, sourceAdapters, SOURCES } from './adapters.mjs';
 import { meshAutomationInventory } from './inventory.mjs';
+
+beforeEach(() => vi.stubEnv('TR_PLUGIN_TIMEOUT_MS', undefined));
+afterEach(() => vi.unstubAllEnvs());
 
 const task = { command: 'check', placement: 'selected-node', schedule: '* * * * *' };
 const plugin = { id: 'fixture', valid: true, activation: { enabled: true }, tasks: [task] };
@@ -116,16 +119,39 @@ it('uses mesh execution without an HTTP credential and without forwarding filter
   const execMeshCommand = vi.fn(async () => ({ success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ ...local, self: true }] }) }));
   const fetchImpl = vi.fn();
   const value = await meshAutomationInventory('/unused', { ...base, authorization: null, mesh: { execMeshCommand }, fetchImpl, command: 'unsafe' });
-  expect(execMeshCommand).toHaveBeenCalledExactlyOnceWith('peer', 'total-recall automations list --local --json', { timeoutMs: 15000 });
+  expect(execMeshCommand).toHaveBeenCalledExactlyOnceWith('peer', 'total-recall automations list --local --json', { timeoutMs: 27_500 });
   expect(fetchImpl).not.toHaveBeenCalled();
   expect(value.nodes[1].status).toBe('ok');
+});
+
+it('retains large peer inventories within Core’s terminal allowance', async () => {
+  const automations = Array.from({ length: 10_000 }, (_, index) => ({
+    id: `task-queue:${index}`, name: `Task ${index} ${'x'.repeat(450)}`, source: 'task-queue', actions: ['cancel'],
+  }));
+  const stdout = JSON.stringify({ schema_version: 1, nodes: [{ ...local, self: true, automations }] });
+  expect(Buffer.byteLength(stdout)).toBeGreaterThan(4 * 1024 * 1024);
+  const fetchImpl = vi.fn();
+  const result = await meshAutomationInventory('/unused', { ...base, fetchImpl,
+    execPeer: async () => ({ success: true, exitCode: 0, stdout }) });
+  expect(result.nodes[1].automations).toHaveLength(automations.length);
+  expect(result.nodes[1].automations.at(-1)).toMatchObject({ id: 'task-queue:9999', actions: [] });
+  expect(fetchImpl).not.toHaveBeenCalled();
+});
+
+it('reserves time for metadata and local collection under a shorter runner deadline', async () => {
+  vi.stubEnv('TR_PLUGIN_TIMEOUT_MS', '12000');
+  const execPeer = vi.fn(async () => ({ success: false }));
+  const fetchImpl = vi.fn(async () => metadata);
+  await meshAutomationInventory('/unused', { ...base, execPeer, fetchImpl });
+  expect(execPeer).toHaveBeenCalledExactlyOnceWith('peer', 'total-recall automations list --local --json', { timeoutMs: 4000 });
+  expect(fetchImpl).toHaveBeenCalledExactlyOnceWith('http://peer:3900/api/mesh/plugins/installed', { headers: { Authorization: 'Bearer mesh-fixture' } }, 4000);
 });
 
 it.each(['unavailable', 'failure', 'timeout', 'invalid', 'oversized', 'multiple-nodes'])('retains partial mesh metadata after %s CLI inventory', async kind => {
   const execPeer = kind === 'unavailable' ? undefined : vi.fn(async () => {
     if (kind === 'timeout') throw Error('timeout');
     return { success: kind !== 'failure', exitCode: kind === 'failure' ? 1 : 0,
-      stdout: kind === 'oversized' ? 'x'.repeat(4 * 1024 * 1024 + 1) : kind === 'multiple-nodes'
+      stdout: kind === 'oversized' ? 'x'.repeat(16 * 1024 * 1024 + 1) : kind === 'multiple-nodes'
         ? JSON.stringify({ schema_version: 1, nodes: [{ ...local, self: true }, { ...local, self: false }] }) : 'invalid output' };
   });
   const fetchImpl = vi.fn(async () => metadata);

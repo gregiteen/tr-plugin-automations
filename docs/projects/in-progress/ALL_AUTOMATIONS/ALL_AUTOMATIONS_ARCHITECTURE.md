@@ -20,6 +20,10 @@ A-035 validates the task cancellation receipt at the Home boundary. Accept both 
 
 A-036 uses the existing Core brick projection. Declare the collector's empty dependency set in `plugin.json` and keep the host's SSSS lease dependency in `package.json`. The manifest remains the source of truth for Dream's recurrence and host command timeout.
 
+A-037 uses the pinned Core terminal output allowance for peer JSON validation. Divide the runner deadline between remote and local collection, reserving time for the existing metadata fallback. Keep the peer drain order that prevents synchronous local replay from stalling open SSH streams. Keep the JSON shape, evidence and auth checks unchanged. The host dashboard's response cap remains a separate boundary.
+
+Resolve the Mesh runtime via Core's owner loader when its compatibility bridge does not expose the readiness method. Await Mesh's initial status observation before inventory discovers peers, cancellation resolves an ID, or placement resolves a target. The unplace operation can work directly on the existing record. Existing host and Mesh compatibility behavior still governs unavailable status.
+
 ## Scheduled timeout follow-up
 
 The scheduler writes the effective exit code to the existing VFS event and retains the child exit code on timeout. Inventory uses the stored timeout flag to normalize earlier events and exposes the child status in the local failure receipt. The single-record CLI scopes collection to the source encoded in the ID.
@@ -90,6 +94,8 @@ Replace the narrow collector and CLI: their data model cannot represent independ
 
 ## Discovered acceptance blocker A-011
 Actual dashboard Google login rejects localhost callback with redirect_uri_mismatch. Diagnose auth-owned callback configuration and repair source/config error before live visual acceptance. Preserve OAuth security and registered-client ownership; no bypass or fabricated session.
+
+Current Core delegates password and passkey to Auth and explicitly disables Google dashboard sign-in. The installed local app uses the current PluginWorkspace route. Preserve its existing Auth policy when verifying the dashboard and measure loopback layout independently of login-required behavior.
 
 ## Validator defect A-012
 Card-only/secrets/scaffold selection requires manifest loading independent of manifest-check selection. Retain useful check battery, repair prerequisite loading and fail invalid/missing manifest. Verify nonzero actual checks and rejection of missing/invalid manifests; no0/0/0 success. Owner script and shipped scaffold must agree.

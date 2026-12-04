@@ -1,8 +1,21 @@
 import os from 'node:os';
-import { collectLocalAutomations, coreModule, inventorySources, localAutomationNodeId, SOURCES, scheduledTasks } from './adapters.mjs';
+import { collectLocalAutomations, coreModule, inventorySources, localAutomationNodeId, readyAutomationMesh, SOURCES, scheduledTasks } from './adapters.mjs';
 export { scheduledTasks } from './adapters.mjs';
 
-const MAX_PEER_BYTES = 4 * 1024 * 1024;
+// Match Core's terminal CLI_MAX_OUTPUT_BYTES. The dashboard has its own cap.
+const MAX_PEER_BYTES = 16 * 1024 * 1024;
+const INVENTORY_TIMEOUT_MS = 60_000;
+const METADATA_TIMEOUT_MS = 5_000;
+
+function peerReadTimeouts(runnerTimeoutMs) {
+  const timeout = Number(runnerTimeoutMs);
+  const budget = Number.isSafeInteger(timeout) && timeout > 0 ? timeout : INVENTORY_TIMEOUT_MS;
+  const metadata = Math.min(METADATA_TIMEOUT_MS, Math.max(1, Math.floor(budget / 3)));
+  // Leave half of the time left after the fallback for the local collection.
+  const inventory = Math.max(1, Math.floor((budget - metadata) / 2));
+  return { inventory, metadata };
+}
+
 export function parseInventoryOutput(output) {
   if (typeof output !== 'string' || Buffer.byteLength(output) > MAX_PEER_BYTES) throw new Error('Invalid inventory output');
   try { return JSON.parse(output); } catch {
@@ -37,13 +50,14 @@ export async function meshAutomationInventory(packageRoot, options = {}) {
   const command = 'total-recall automations list --local --json' +
     (options.source ? ` --source ${options.source}` : '');
   const checked_at = new Date().toISOString();
-  const mesh = options.mesh || await coreModule(packageRoot, 'mesh');
+  const mesh = await readyAutomationMesh(packageRoot, options);
   const self = options.self || mesh.getMeshSelf?.() || { hostname: os.hostname(), self: true };
   const selfId = localAutomationNodeId(self);
   let nodes = options.localOnly ? [{ ...self, self: true }] : options.nodes || mesh.listEnrichedMeshNodes();
   if (!nodes.some(node => node.self || (node.ip && node.ip === self.ip))) nodes = [{ ...self, self: true }, ...nodes];
   nodes = [...new Map(nodes.map(node => [node.ip || node.hostname, node])).values()];
   const execPeer = options.execPeer || mesh.execMeshCommand;
+  const timeouts = peerReadTimeouts(process.env.TR_PLUGIN_TIMEOUT_MS);
   let fallbackAuth;
   const records = await Promise.all(nodes.map(async node => {
     const node_id = node.ip || node.hostname;
@@ -58,7 +72,7 @@ export async function meshAutomationInventory(packageRoot, options = {}) {
         try {
           // Mesh owns the authenticated transport. The command is fixed and read-only.
           // A mesh-sync token is not a PAT for the generic plugin-run HTTP route.
-          const result = await execPeer(node_id, command, { timeoutMs: 15000 });
+          const result = await execPeer(node_id, command, { timeoutMs: timeouts.inventory });
           if (result.success && result.exitCode === 0) {
             const inventory = parseInventoryOutput(result.stdout);
             if (inventory.schema_version !== 1 || !Array.isArray(inventory.nodes) || inventory.nodes.length !== 1 || inventory.nodes[0].self !== true) throw new Error('Unsupported peer inventory');
@@ -73,7 +87,7 @@ export async function meshAutomationInventory(packageRoot, options = {}) {
       const peerUrl = options.peerUrl || (await coreModule(packageRoot, 'plugin-peers')).meshPeerUrl;
       const fetchImpl = options.fetchImpl || (await coreModule(packageRoot, 'throttled-fetch')).throttledFetch;
       // Old or unreachable CLI hosts may still expose plugin declarations.
-      const fallback = await fetchImpl(peerUrl(node.ip, '/api/mesh/plugins/installed', port), { headers: { Authorization: authorization } }, 5000);
+      const fallback = await fetchImpl(peerUrl(node.ip, '/api/mesh/plugins/installed', port), { headers: { Authorization: authorization } }, timeouts.metadata);
       if (!fallback.ok) return unavailable(fallback.status === 404 ? 'unsupported' : [401, 403].includes(fallback.status) ? 'unauthorized' : 'error', `HTTP ${fallback.status}`);
       const data = await fallback.json();
       if (!Array.isArray(data.plugins)) throw new Error('Invalid legacy peer response');

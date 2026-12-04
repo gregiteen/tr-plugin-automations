@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { meshAutomationInventory, filterInventory, parseInventoryOutput } from './inventory.mjs';
 import { boundedCommand, collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, operatingSystem, SOURCES } from './adapters.mjs';
 import { readFileSync } from 'node:fs';
@@ -7,6 +7,9 @@ const self = { hostname: 'local', ip: '100.64.0.2', self: true, online: true };
 const config = { globalAgentDir: '/isolated', getActiveBrains: () => ({ global: { brainDir: '/isolated/brain', layer: 'global' } }) };
 const local = { automations: [], coverage: SOURCES.map(source => ({ source, status: 'ok' })) };
 const base = { self, nodes: [self], local, mesh: { listEnrichedMeshNodes: () => [self] }, peerUrl: (ip, route, port) => `http://${ip}:${port}${route}`, fetchImpl: async () => { throw Error('unexpected fetch'); }, authorization: 'Bearer fixture' };
+
+beforeEach(() => vi.stubEnv('TR_PLUGIN_TIMEOUT_MS', undefined));
+afterEach(() => vi.unstubAllEnvs());
 
 it.each([false, true])('settles OS collection before the plugin scan (OS failure: %s)', async fail => {
   const events = [];
@@ -168,13 +171,35 @@ it('retains offline nodes with source coverage, ensures self and never invents p
   expect(value.nodes[1].automations).toEqual([]); expect(value.nodes[1].coverage).toHaveLength(SOURCES.length);
 });
 
+it('observes Mesh before classifying cold startup identities and peer presence', async () => {
+  let ready = false;
+  const peer = { hostname: 'peer', ip: '100.64.0.1', online: true };
+  const mesh = {
+    ensureMeshStatus: async () => {
+      await Promise.resolve();
+      ready = true;
+    },
+    getMeshSelf: () => ready ? self : null,
+    listEnrichedMeshNodes: () => ready ? [self, peer] : [],
+    execMeshCommand: async () => ({
+      success: true, exitCode: 0,
+      stdout: JSON.stringify({ schema_version: 1, nodes: [{ ...local, self: true }] }),
+    }),
+  };
+  const result = await meshAutomationInventory('/unused', { mesh, local });
+  expect(result.nodes).toMatchObject([
+    { node_id: self.ip, self: true, status: 'ok' },
+    { node_id: peer.ip, self: false, status: 'ok' },
+  ]);
+});
+
 it('negotiates full local-only peer inventory and strips remote mutation controls', async () => {
   let request;
   const value = await meshAutomationInventory('/unused', { ...base, nodes: [self, { hostname: 'peer', ip: '100.64.0.1', online: true, brain_port: 3900 }], execPeer: async (target, command, options) => {
     request = { target, command, options };
     return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ self: true, ...local, automations: [{ id: 'task-queue:123', name: 'Task', source: 'task-queue', actions: [{ command: 'cancel' }] }] }] }) };
   } });
-  expect(request).toEqual({ target: '100.64.0.1', command: 'total-recall automations list --local --json', options: { timeoutMs: 15000 } });
+  expect(request).toEqual({ target: '100.64.0.1', command: 'total-recall automations list --local --json', options: { timeoutMs: 27_500 } });
   expect(value.nodes[1].status).toBe('ok'); expect(value.nodes[1].automations[0].actions).toEqual([]);
 });
 
@@ -198,7 +223,7 @@ it('rejects malformed peer JSON without success and missing coverage becomes par
 
 it('strictly parses bounded output and rejects unknown node filters', () => {
   expect(parseInventoryOutput('log line\n{"schema_version":1,"nodes":[]}\n{"level":"info"}')).toEqual({ schema_version: 1, nodes: [] });
-  expect(() => parseInventoryOutput('x'.repeat(4 * 1024 * 1024 + 1))).toThrow();
+  expect(() => parseInventoryOutput('x'.repeat(16 * 1024 * 1024 + 1))).toThrow();
   expect(() => filterInventory({ nodes: [] }, { node: 'missing' })).toThrow('Unknown node');
 });
 
@@ -265,10 +290,16 @@ it.each([self.ip, undefined])('accepts the local action ID produced by inventory
       return { success: true };
     },
   };
-  const options = { config, mesh: { getMeshSelf: () => ({ ...self, ip }) }, modules: { 'task-envelope': tasks } };
+  let ready = false;
+  const mesh = {
+    ensureMeshStatus: async () => { ready = true; },
+    getMeshSelf: () => ready ? { ...self, ip } : null,
+  };
+  const options = { config, mesh, modules: { 'task-envelope': tasks } };
   const inventory = await meshAutomationInventory('/unused', { ...options, localOnly: true, source: 'task-queue' });
   const [record] = inventory.nodes[0].automations;
   expect(record.node_id).toBe(ip || self.hostname);
+  ready = false;
   await expect(cancelAutomation('/unused', record.actions[0].args[0], options)).resolves.toEqual({
     success: true, id: record.id, state: 'cancelled',
   });

@@ -18,6 +18,19 @@ export function inventorySources(source) {
   return [source];
 }
 export const coreModule = (root, name) => import(pathToFileURL(path.join(root, 'src/core', `${name}.mjs`)).href);
+export async function readyAutomationMesh(packageRoot, { mesh, load = name => coreModule(packageRoot, name) } = {}) {
+  if (!mesh) {
+    mesh = await load('mesh');
+    // Some Core bridges expose synchronous readers only. Await the real Mesh owner.
+    if (!mesh.ensureMeshStatus) {
+      const runtime = await load('plugin-runtime');
+      if (runtime?.loadPluginModule) mesh = await runtime.loadPluginModule('mesh', 'mesh');
+    }
+  }
+  await mesh.ensureMeshStatus?.();
+  return mesh;
+}
+
 export const localAutomationNodeId = self => self?.ip || self?.hostname || os.hostname();
 const digest = text => crypto.createHash('sha256').update(text).digest('hex').slice(0, 20);
 export const recordId = (node, source, key) => `${source}:${digest(`${node}\0${key}`)}`;
@@ -323,7 +336,7 @@ export async function collectLocalAutomations(packageRoot, options = {}) {
 export async function cancelAutomation(packageRoot, id, options = {}) {
   const ctx = await createContext(packageRoot, options);
   const nodeId = options.node_id || localAutomationNodeId(
-    options.self || (options.mesh || await coreModule(packageRoot, 'mesh')).getMeshSelf?.(),
+    options.self || (await readyAutomationMesh(packageRoot, options)).getMeshSelf?.(),
   );
   const tasks = ctx.modules?.['task-envelope'] || await coreModule(packageRoot, 'task-envelope');
   for (const brain of ctx.brains) {

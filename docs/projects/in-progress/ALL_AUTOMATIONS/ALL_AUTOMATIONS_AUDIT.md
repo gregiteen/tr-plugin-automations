@@ -35,6 +35,20 @@ For A-033, the pinned Core `plugin-store.mjs#describePlugin` reads records and c
 
 **A-036 (P2), portable package and Dream guide drift.** The current brick manifest omits its dependency list. A real local vendor generated a reduced manifest and inherited the host's `@gregiteen/ssss-cli` dependency, although `capability/index.mjs` imports none. The pinned bundler supports an explicit empty `capability.dependencies`. The README's single 03:40 Dream slot and 31-minute host timeout also disagree with `plugin.json`, `dream-schedule.mjs`, and `cli.mjs`. Preserve the host dependency and document the actual scheduled slices and declared host bound.
 
+### Current dashboard and fleet, 2026-12-04
+
+Pinned Core 3.52.20 explicitly returns 404 for `/auth/google` and removes Google from dashboard provider discovery. The installed host at `localhost:3000` returned the expected 404, advertised password and passkey, and reported `login_required: false` on loopback. The historical A-011 callback repair is superseded by the current host contract. Authenticated acceptance still requires a session on a login-required endpoint. The pinned frontend has moved plugin routing from the old PluginsPage to PluginWorkspace. Its compatibility route opens the selected plugin from the current host shell.
+
+The installed aggregated status reported two failed online peers and two offline nodes. Independent authorized Mesh reads returned full local inventories on the MacBook and cloud, both exit 0. The MacBook returned 10,363 records in 10.56 seconds. The cloud returned 104 in 18.86 seconds, beyond Automations' 15-second Mesh command timeout. The scoped scheduler read reached both peers and showed explicit unplaced tasks and a successful Mini Hermes health receipt.
+
+**A-037 (P1), fleet response exceeds the legacy limits.** Repeated authorized Mesh reads returned 5,239,841 bytes and 10,363 records from the MacBook, above the owner's 4 MiB parser guard. The cloud returned 47,045 bytes and 104 records in 17.19 seconds, above the owner's 15-second Mesh command deadline. Both commands exited 0. Pinned Core's terminal runner permits 16 MiB and supplies the effective timeout via `TR_PLUGIN_TIMEOUT_MS`. The dashboard runner separately caps output at 4 MiB. Mesh collects SSH stdout before returning and accepts an explicit timeout. Preserve a bounded parser, align the terminal fleet budget, and verify the smaller dashboard allowance separately.
+
+Two fresh Core runner processes, using the pinned and the active Mini package, reported all peers as offline while `total-recall mesh nodes --json` reported the MacBook and cloud online. Mesh's synchronous getters initiate a refresh and return existing cache contents. Core 3.52.20's compatibility bridge exports the getters but omits Mesh's public runtime `ensureMeshStatus`, which the Mesh CLI already awaits. Use the installed Mesh owner through Core's runtime loader and wait before reading real self or peer status. Inventory and cancellation must share the ready identity so an actionable task retains the same ID through both entry points.
+
+The same cold Mesh reader is used for selected-node placement. A fresh call to `placeTasks --node self` through the real Mesh bridge and an isolated record refused to resolve the Mini hostname. It made no record write. Wait for Mesh before resolving named or self placement. Unplacing requires no node lookup.
+
+The repaired terminal candidate returned 6,244,085 bytes. The same candidate command with the dashboard runner's 4 MiB limit reached exactly 4,194,304 bytes and produced truncated JSON despite child exit 0. Full Home fleet reads still need a bounded read contract and authenticated acceptance.
+
 ## Scheduled timeout follow-up (2026-12-01)
 
 | Finding | Priority | Evidence | Disposition |

@@ -20,6 +20,10 @@ The task projection should read the scheduler's declared tasks, activation polic
 
 **A-036 / R10.** The vendored collector runs from its declared entry with consumer-owned adapters and carries no host-only package requirements. The owning guide must state the installed manifest schedule and distinguish scheduled progress, terminal outcomes and manual limits.
 
+**A-037 / R1, R8.** Fleet terminal reads must preserve valid peer records within the existing host terminal limit and budget time for the authenticated peer read, metadata fallback and local collection. Keep offline and incomplete coverage and strip peer mutation actions. Dashboard fleet acceptance must respect the host's independent response limit.
+
+Initialize a cold Mesh reader before classifying node presence or choosing a placement. Use the same observed local node identity for inventory IDs and owner lookup during cancellation. Retain the unplace action when no node lookup is available.
+
 ## Scheduled timeout follow-up
 
 - Record a task deadline as a failure with effective exit code 124. Preserve the child exit code in its local failure receipt.
@@ -64,6 +68,8 @@ Greg clarified on 2026-10-29: do not retain old code without demonstrated value.
 
 ## Discovered acceptance blocker A-011
 Actual dashboard Google login rejects localhost callback with redirect_uri_mismatch. Diagnose auth-owned callback configuration and repair source/config error before live visual acceptance. Preserve OAuth security and registered-client ownership; no bypass or fabricated session.
+
+The current dashboard provider contract supersedes A-011's historical Google callback. Authenticated visual and workflow acceptance must use a supported dashboard sign-in on a login-required endpoint. A loopback render with login optional provides separate installed UI evidence.
 
 ## Validator defect A-012
 Card-only/secrets/scaffold selection requires manifest loading independent of manifest-check selection. Retain useful check battery, repair prerequisite loading and fail invalid/missing manifest. Verify nonzero actual checks and rejection of missing/invalid manifests; no0/0/0 success. Owner script and shipped scaffold must agree.
