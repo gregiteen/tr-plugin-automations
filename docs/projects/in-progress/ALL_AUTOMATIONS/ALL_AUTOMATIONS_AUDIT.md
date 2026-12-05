@@ -178,3 +178,9 @@ A follow-up against 1.4.3 found 59 cloud operating-system records in a focused r
 ### Scheduled Dream completion
 
 The saved Mini Dream cycle had two successes, eighteen brain timeouts and one ENOSPC compile failure with 75 eligible brains. Logs show each worker rereads machine-wide transcripts and reaches surface compile before timing out. The twelve overnight opportunities were insufficient to finish the backlog.
+
+## Launch contract gap — A-030 (2026-12-05)
+
+Lesson review found that the Metaharness managed-execution launch contract is neither documented nor verified for the agent-train wakeup design. Evidence: the session note "note the unresolved Metaharness launch contract". Checked this checkout: ARCHITECTURE documents Metaharness process-state reads only; no launch, priority, follow-up or queue contract is recorded. The agent-train wakeup design is absent from ALL_AUTOMATIONS and AUTOMATION_HARNESS_ORCHESTRATION project documents. The cached Metaharness docs directory holds per-harness vendor documentation, not a Metaharness launch specification, so the contract source is the Metaharness plugin README and CLI help (plugin checkout at commit ea9a469, read 2026-12-05).
+
+Severity P2-medium. Disposition: fix in this project. Record the inventoried contract and its unverified items in ARCHITECTURE before any wakeup wiring, and cover the recorded values with a focused spec.

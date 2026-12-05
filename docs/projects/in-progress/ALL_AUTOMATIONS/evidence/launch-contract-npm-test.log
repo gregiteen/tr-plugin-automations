@@ -1,0 +1,13 @@
+
+> tr-plugin-automations@1.4.9 test
+> vitest run
+
+
+ RUN  v4.1.11 /private/var/folders/hm/yzplvjvd3dq1_2wlzkng83k40000gn/T/meta-harness-dispatch-O11LbO
+
+
+ Test Files  10 passed (10)
+      Tests  147 passed (147)
+   Start at  08:24:13
+   Duration  4.32s (transform 466ms, setup 0ms, import 729ms, tests 5.37s, environment 723ms)
+

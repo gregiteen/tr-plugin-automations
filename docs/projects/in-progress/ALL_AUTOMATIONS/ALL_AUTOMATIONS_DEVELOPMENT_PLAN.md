@@ -129,3 +129,10 @@ Test collection order when the OS probe succeeds or fails, and verify deadline e
 ### Scheduled Dream completion
 
 Exercise legacy checkpoint migration, later-slot completion and terminal failure. Verify the installed schedule reports the state and the parent keeps a bounded wall deadline.
+
+## Metaharness launch contract — A-030 (2026-12-05)
+
+1. Inventory the launch contract from the Metaharness plugin README and CLI help. Record it, with its unverified items, in ARCHITECTURE before any wakeup design or wiring.
+2. Add a focused spec that fails if the recorded contract section or its required values and open items disappear.
+3. Run the owner suite on the Mac mini and record the exit status and log.
+4. Leave the agent-train wakeup itself unwired until the open items are verified.

@@ -110,3 +110,7 @@ A full read preserves operating-system records available in a source-only read. 
 ### Scheduled Dream completion
 
 Carry the same Dream cycle forward through bounded scheduled slices until it reaches a terminal outcome. Report per-brain failures and avoid repeating daemon-owned session ingest.
+
+## R11 — Metaharness launch contract (A-030)
+
+Any automation that launches or waits on Metaharness work must rely on a documented, verified launch contract. The ARCHITECTURE records the inventoried contract: entry points, timeouts, priority, follow-up, queue and result semantics. Any agent-train wakeup design must cite it. Items the contract does not settle stay listed as unverified and block wakeup wiring until resolved. Automations never selects a harness or model for coding work; Metaharness does.

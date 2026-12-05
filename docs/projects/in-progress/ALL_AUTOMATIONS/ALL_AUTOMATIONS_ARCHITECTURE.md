@@ -139,3 +139,36 @@ In a full read, drain operating-system subprocesses before the synchronous plugi
 ### Scheduled Dream completion
 
 Keep one serial leased Dream worker and checkpoint each outcome. Use Core’s scheduled maintenance path for local compilation and included-plan decay. Refresh legacy failures after the worker upgrade and preserve successful checkpoints.
+
+## Metaharness managed-execution launch contract (A-030)
+
+Inventoried 2026-12-05 from the Metaharness plugin README and live `total-recall meta-harness <operation> --help` output. Source checkout: `tr-plugin-meta-harness` at commit ea9a469. The cached docs under `memory-derived/meta-harness/docs` hold per-harness vendor documentation, not a Metaharness launch specification, so they are not a source for this contract. Any agent-train wakeup must cite this section and must not select a harness or model itself.
+
+### Launch entry points
+- Foreground single-agent task: `meta-harness dispatch --stdin` with JSON `{agent, cwd, prompt, timeoutMs?}`. `timeoutMs` accepts 1 to 540000 ms and defaults to 300000 ms. Longer work uses `--background` or the managed process commands.
+- Background dispatch: `dispatch --background` returns a job ID. Orchestrated work uses `orchestrate "<task>" --execute --json` and returns either the verified result or a recovery hold that carries the original job ID.
+- Priority: `usage-priority <job> --priority mission|critical`. `mission` drains first. `critical` carries operator alerts and drains after mission work. Alert-response submissions use `critical`; Chat submissions use `mission`.
+
+### Follow-up and control
+- `watch <job> --json` reports status, recent events, waiting questions and approvals.
+- `process logs <job> --json` reports the completion record, including `toolResults`.
+- `reply`, `approve`, `interrupt` and `goal` act on a running job. `cancel <job>` waits up to 60 seconds for a cancelled result.
+- `active-sessions` is read-only and lists redacted managed jobs on the node. `process <action>` manages owned processes.
+
+### Queueing and included usage
+- A job waiting for included usage returns `queued: true` with a `queueId`. A queued result has not succeeded.
+- `usage-queue` lists deferred jobs. `usage-retry <job>` reruns one after the reported reset. `usage-cancel <job>` cancels it.
+- Waiting jobs older than `lessonQueueMaxAgeHours` (default six hours) record `lesson-expired`.
+- `included-enforce` limits this node's managed dispatches to included usage.
+
+### Result semantics
+- Turn completion is separate from command verification (`commandExecutionVerified`). A schedule match, a submission or a queued result never proves a run succeeded.
+- Failed dispatches report a `failureKind`. Documented kinds include `brief` (a read-only dispatch names a missing repository path, with `missingPaths`) and `auth` (an expired or signed-out subscription session).
+- Write jobs run on isolated branches. The orchestrator gives the final verdict and lands the commit. A write with uncertain state stays queued for verification.
+- `run-command` admits a plugin command through four strict booleans: `read`, `write`, `send` and `destructive`. These are command-effect admission controls, not a network policy or OS sandbox.
+
+### Unverified items (block wakeup wiring until settled)
+1. A scheduled plugin task calling `orchestrate` or `dispatch --background` from the daemon, and receiving the job ID back, is not documented or verified.
+2. How the wakeup learns terminal state (`watch` or `process logs` polling, or a callback) is not documented.
+3. The agent-train wakeup design is not present in ALL_AUTOMATIONS or AUTOMATION_HARNESS_ORCHESTRATION project documents. It must be written against this contract.
+4. The accepted values of `orchestrate --priority` are not listed by the CLI help. Only `mission` and `critical` are confirmed through `usage-priority`.

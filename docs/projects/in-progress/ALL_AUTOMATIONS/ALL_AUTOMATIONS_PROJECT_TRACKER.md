@@ -143,6 +143,14 @@ Goal: document the local workflow and capture evidence for the supported path.
 
 - 2026-11-21 — `node node_modules/vitest/vitest.mjs run cli.spec.mjs`. Thirty-three CLI tests passed with injected inventory and subprocess fixtures (exit 0).
 
+## Metaharness launch contract — A-030 (2026-12-05)
+
+- [x] Record the launch-contract gap (A-030) in AUDIT, PRD, ARCHITECTURE, DEVELOPMENT_PLAN and this tracker before editing.
+- [x] Inventory the Metaharness launch contract from the plugin README and live CLI help; record it and its unverified items in ARCHITECTURE.
+- [x] Add a focused spec that checks the recorded contract section, required values and open items.
+- [x] Run the owner suite on the Mac mini; record exit status and log. `npm test` exit 0: 10 files, 147 tests; focused `launch-contract.spec.mjs` 7/7. Log: [evidence/launch-contract-npm-test.log](evidence/launch-contract-npm-test.log).
+- [ ] Wakeup wiring stays blocked until the four unverified ARCHITECTURE items are settled.
+
 ## Action Log
 | Timestamp (UTC) | Agent | Action / files or commands | Result | Evidence |
 |---|---|---|---|---|
@@ -267,3 +275,5 @@ Goal: document the local workflow and capture evidence for the supported path.
 - 2026-12-01T21:47Z — Codex. Followed the saved Dream checkpoint to per-brain ingestion and surface compile logs. The Automations worker owns continuation and the Core cycle owns per-brain work.
 
 - 2026-12-01T22:01Z — Codex. Automations 1.4.9 passed 140 tests. Covered checkpoint migration, overnight continuation, cancellation provenance, and successful scheduled commands that return a review request.
+
+- `2026-12-05T08:24Z` — Claude Haiku 5.5 (Metaharness lesson-fix job), Mac mini checkout. A-030: the Metaharness managed-execution launch contract was neither documented nor verified for the agent-train wakeup design. Recorded the gap in AUDIT, PRD, ARCHITECTURE, DEVELOPMENT_PLAN and this tracker before editing. Inventoried the contract from the Metaharness plugin README (commit ea9a469) and live `meta-harness` CLI help into ARCHITECTURE, with four unverified items that block wakeup wiring. The cached Metaharness docs hold per-harness vendor docs, not a launch spec, so they were not used as the contract source. Added `launch-contract.spec.mjs`. Result: focused spec 7/7 and `npm test` exit 0 (10 files, 147 tests). Log: evidence/launch-contract-npm-test.log. No wakeup wiring, no source behavior change, no commit or push in this checkout. The agent-train wakeup design itself was not found in ALL_AUTOMATIONS or AUTOMATION_HARNESS_ORCHESTRATION docs.
