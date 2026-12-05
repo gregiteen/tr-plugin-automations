@@ -80,3 +80,27 @@ Keep declaration, observed dispatch and result separate in the CLI and card. Bui
 | --- | --- |
 | A-101 | Define and verify actual trigger bindings and dispatch outcomes through their owners. |
 | A-102 | Verify the daily catalog's daemon receipt and output freshness. |
+
+---
+
+## Agent-train workflow audit (2026-12-04)
+
+Source: t1 evidence (reproduced context baseline, Metaharness launch inspection). The numbers themselves live in the t1 record; this audit cites them and copies none. The stale Mini context-stats numbers are superseded and must not be used as a baseline.
+
+### Findings
+
+| ID | Finding | Disposition |
+| --- | --- | --- |
+| A-103 | No path exists today for an enrolled agent to hand off work, name a return time, report a blocker or report completion through ordinary turn output. | Plan AT-1 to AT-3. |
+| A-104 | Nothing separates an authorized assistant turn from file output, tool output, quotes or copied directives as a source of events. Without that separation a pasted directive could schedule work. | Requirement AT-FR-2. Only validated tags from the expected assistant turn under an authorized workflow count. |
+| A-105 | One-shot wakeups have no stored handoff record, replay-safe identity or supersede and cancel rule. The existing daemon owns due-slot evaluation, and the binding gap is A-101. | AT-FR-3, AT-FR-4. Reuse the daemon and task owner. |
+| A-106 | A due wakeup has no recheck of permissions, readiness, active work or stale and cancelled records, and no fresh capsule compiled for the exact task and scopes. | AT-FR-5. |
+| A-107 | Sending a reminder is not the same as starting a verified agent session, and the current surfaces do not distinguish them. | AT-FR-7. |
+| A-108 | Delivery failures, read failures, capacity and quotas have no visible, recoverable state. | AT-FR-6. |
+| A-109 | Context-stats baselines lack comparable per-run section sizes, rule and skill coverage, profile, fingerprint, tokenizer or approximation, build and delivery latency, delivered payload and outcomes. | AT-FR-9. Needs coordination with the Context owner. |
+| A-110 | The Metaharness launch contract for a managed wake is unresolved. Resolve it with the installed owner before Phase 2 and do not assume it. | Open. Blocks AT-5. |
+| A-111 | Composable CLI has no on-demand recipes inventory and no previewable 100X Metaharness shortcut. 100X semantics are undefined. | AT-FR-10. Named open decision OD-100X. Nothing here implies fan-out or quota spend. |
+
+### Boundaries
+
+Metaharness source and runtime code are out of scope for this documentation change. No schedule is enabled, no job is dispatched and no quota is spent by it.
