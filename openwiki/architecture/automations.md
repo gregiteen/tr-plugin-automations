@@ -1,145 +1,59 @@
 ---
-type: automation
+type: architecture
 title: Automations Architecture
-description: Overview of automation sources, triggers, states, and outcomes across the Total Recall mesh.
-tags: [automation, scheduling, workflows, triggers, plugin-integration]
-sources:
-  - id: openwiki-source-1c790bd316e3cc571bf0425a
-    resource: repo://adapters.mjs
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T21:01:57.241Z
+description: Automation sources, inventory composition across mesh nodes, record states and the commands that read or change them.
+tags: [automation, inventory, mesh, sources, plugin-integration]
 ---
 
 # Automations Architecture
 
-The Automations system in **Total Recall** provides a unified framework for managing and monitoring automated tasks across the mesh. It integrates with various sources, including plugin schedules, durable tasks, research queues, daemon maintenance, and operating system automation definitions.
+The Automations plugin (`plugin.json` id `automations`, version 1.4.9) does two things: it runs scheduled plugin tasks from the daemon ([Scheduler](scheduler.md)) and it reports every automation source on every mesh node through `total-recall automations`. Declarations, runner availability and observed outcomes stay separate; an unsupported or failed source is reported as such, never as an empty success ([cli.mjs](../../cli.mjs) help text).
 
-## Key Responsibilities
+## Commands
 
-1. **Inventory Management**: Collects and reports on automation sources across the mesh, including:
-   - Plugin schedules
-   - Durable tasks
-   - Research queue work
-   - Daemon maintenance and watchers
-   - SSSS workflow and trigger declarations
-   - Composed commands
-   - Operating system automation declarations (e.g., launchd, systemd, crontab)
+Defined in [cli.mjs](../../cli.mjs) and declared in [plugin.json](../../plugin.json):
 
-   Example:
-   ```bash
-   total-recall automations list --json
-   total-recall automations show <automation-id>
-   ```
+| Command | Effect | Notes |
+| --- | --- | --- |
+| `list`, `status` | read | Inventory across nodes; manifest timeout 60 000 ms |
+| `show <id>` | read | One record by stable id; `--receipt` (local terminal only, with `--local`) adds the failed-run receipt |
+| `cancel <id>` | write | Cancels a pending local durable task through the task owner |
+| `dream --all-brains [--scheduled]` | write | See [Scheduled Dream](dream-schedule.md) |
+| `schedule`, `run`, `unschedule` | write | Composed-command bindings, see [Composed commands](composed-commands.md) |
+| `place <plugin> (--node <hostname\|self> \| --off) [--task "<command>"]` | write | See [Placing selected-node tasks](../workflows/place-selected-node-tasks.md) |
 
-2. **Scheduling**: Executes scheduled tasks declared by plugins. Core scheduling is delegated to plugin-managed tasks, with no central scheduler.
-   Example:
-   ```javascript
-   export function scheduledTasks(plugins = [], ctx = { node_id: 'local' }) {
-     return plugins.flatMap(plugin =>
-       (Array.isArray(plugin.tasks) ? plugin.tasks : []).map(task =>
-         automation(ctx, 'plugin-tasks', `${plugin.id}:${task.command}`, {
-           name: task.intent || `${plugin.name || plugin.id} · ${task.command}`,
-           schedule: task.schedule,
-           placement: task.placement || 'per-node',
-         })
-       )
-     );
-   }
-   ```
+Filters: `--local`, `--node <id|hostname>`, `--source <source>`, `--trigger <kind>`, `--state <state>`, `--json`. When `show <id>` is used, the id prefix before `:` selects the source if it is a known source, so only that source is collected ([cli.mjs](../../cli.mjs)).
 
-3. **Trigger Management**: Handles various triggers such as cron schedules, intervals, file changes, and system events.
-   Example:
-   ```javascript
-   export async function operatingSystem(ctx) {
-     const records = [];
-     if (ctx.platform === 'darwin') {
-       const jobs = fs.readdirSync('/Library/LaunchAgents')
-         .filter(item => item.isFile() && item.name.endsWith('.plist'));
-       for (const job of jobs) {
-         records.push(automation(ctx, 'operating-system', job, {
-           trigger: { kind: 'cron', summary: 'System timer' },
-           state: 'loaded',
-         }));
-       }
-     }
-     return { records };
-   }
-   ```
+## Sources
 
-4. **State Tracking**: Tracks the state and outcomes of automations, including enabled/disabled status, last run times, and exit codes.
-   Example:
-   ```javascript
-   export function automation(ctx, source, key, data) {
-     return {
-       id: recordId(ctx.node_id, source, key),
-       node_id: ctx.node_id,
-       source,
-       name: key,
-       state: 'unknown',
-       last_run: null,
-       ...data,
-     };
-   }
-   ```
+`SOURCES` in [adapters.mjs](../../adapters.mjs):
+`plugin-tasks`, `task-queue`, `research-queue`, `daemon`, `workflows`, `composed-commands`, `operating-system`, `agent-platforms`.
+`inventorySources(source)` returns all of them, or only the one named, and throws `Unknown source` otherwise.
 
-5. **Cancellation**: Supports task cancellation for pending local durable tasks.
-   Example:
-   ```bash
-   total-recall automations cancel <local-task-id>
-   ```
+- **plugin-tasks**: manifest `tasks` of every installed plugin plus the composed-command bindings (appended to the `automations` plugin's tasks via `asTasks`). Each record carries `last_run`, built from `plugin.task_run` events; the most recent non-`idle` event wins. A run's state is `failed` for timeouts, `review`/`in-progress`/`idle` when the event outcome says so, otherwise `success`/`failed`/`unknown`. Timeouts report exit code 124 (`TASK_TIMEOUT_EXIT_CODE`), and the receipt keeps `child_exit_code`. Review summaries, `attempts` and `recovered_from` are passed through.
+- **composed-commands**: lists reusable commands; a command with a binding in the current workspace shows trigger `cron` with its schedule, state `bound`, plus `binding_id` and the matching `plugin-tasks` automation id. Unbound commands are state `definition`, trigger `manual`.
+- **agent-platforms**: now reports managed Metaharness processes, not "unsupported". It loads the `meta-harness` plugin's `process-manager` runtime module, skips remote records, and maps each process to state (`starting`, `running`, `stopped`, `completed`, `failed`, `cancelled`, else `unknown`). Coverage is always `partial` with the note that other agent activity is not reported; it is `unsupported` when the module is missing and `disabled` when the plugin is disabled.
+- **operating-system**: launchd on macOS, crontab, and systemd timers on Linux. On Linux the `--user` scope is queried directly when `DBUS_SESSION_BUS_ADDRESS` or `XDG_RUNTIME_DIR` is set, otherwise with `--user --machine=@.host`, so headless mesh sessions still see user timers.
+- **task-queue**, **research-queue**, **daemon**, **workflows**: unchanged adapters in [adapters.mjs](../../adapters.mjs) and [capability/](../../capability/).
 
-## Sources and Adapters
+`boundedCommand` runs external inventory commands with a 4 000 ms default timeout via `AbortSignal`; a timeout surfaces as `ETIMEDOUT`.
 
-Automations integrates with the following sources via adapters:
-- **Plugin Tasks**: Tasks declared in plugin manifests.
-- **Task Queue**: Local durable tasks.
-- **Research Queue**: Research-related tasks.
-- **Daemon**: Maintenance and watchers.
-- **Workflows**: SSSS workflow and trigger declarations.
-- **Composed Commands**: Reusable commands.
-- **Operating System**: Definitions such as launchd, systemd, and crontab.
-- **Agent Platforms**: External automation providers.
+## Mesh composition
 
-Example adapter usage:
-```javascript
-export const SOURCES = Object.freeze([
-  'plugin-tasks',
-  'task-queue',
-  'research-queue',
-  'daemon',
-  'workflows',
-  'composed-commands',
-  'operating-system',
-  'agent-platforms',
-]);
-```
+`meshAutomationInventory` in [inventory.mjs](../../inventory.mjs):
 
-## Lifecycle and Outcomes
+1. Self is collected last. Peers are queried first (over mesh exec) so a synchronous local scan cannot stall peer deadlines.
+2. Peers run the fixed read-only command `total-recall automations list --local --json`, with `--source <source>` appended when filtered; timeout 15 s. Output may be surrounded by log lines, but exactly one versioned (`schema_version: 1`) inventory is accepted; peer output over 4 MiB is rejected.
+3. If peer exec fails, the fallback uses mesh-sync authorization and `/api/mesh/plugins/installed` (5 s), yielding `partial` coverage for `plugin-tasks` and `unsupported` for the rest. Authorization is resolved lazily and once.
+4. Node statuses: `ok`, `partial`, `offline`, `unauthorized`, `unsupported`, `unreachable`. Coverage statuses: `ok`, `partial`, `unsupported`, `disabled`, `error`, `unauthorized`, `offline`. Peer records never advertise mutation actions.
+5. With no `--source`, the local scan finishes the operating-system source before reading plugin tasks, because the plugin catalog scan blocks the event loop.
 
-Automations lifecycle includes:
-- **Declaration**: Sources declare automations and their triggers.
-- **Execution**: Scheduled tasks are executed based on their triggers.
-- **Monitoring**: Outcomes are tracked and reported.
+The result is `{ schema_version: 1, checked_at, complete, nodes }`; `complete` is true only when every node is `ok`.
 
-Example lifecycle tracking:
-```javascript
-export async function boundedCommand(file, args, options = {}) {
-  try {
-    const result = await exec(file, args, options);
-    return result.stdout;
-  } catch (error) {
-    throw new Error(`${file} inventory failed (${error.killed ? 'timeout' : error.code || 'error'})`);
-  }
-}
-```
+## Related pages
 
-## Related Pages
-<!-- openwiki: broken internal link [../architecture/cli.md] file "../architecture/cli.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [CLI Architecture](../architecture/cli.md)
-- [Scheduler Architecture](../architecture/scheduler.md)
-<!-- openwiki: broken internal link [../workflows/inventory.md] file "../workflows/inventory.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- [Workflow Inventory](../workflows/inventory.md)
+- [Scheduler](scheduler.md)
+- [Composed commands](composed-commands.md)
+- [Scheduled Dream](dream-schedule.md)
+- [Failure incidents](../concepts/failure-incidents.md)
+- [Quickstart](../quickstart.md)

@@ -1,75 +1,47 @@
 ---
 type: guide
 title: Quickstart
-description: A guide to understanding and navigating the OpenWiki hierarchy, with task-routing for common actions.
-tags: [wiki, guide, navigation]
-sources:
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T21:01:57.241Z
+description: Entry point for the Automations plugin documentation, with the common commands and a map of every page.
+tags: [automations, quickstart, navigation]
 ---
 
 # Quickstart
 
-Welcome to OpenWiki! This guide will help you understand the structure of OpenWiki and navigate through its hierarchy effectively. Below are some common tasks and how to approach them.
+The Automations plugin runs scheduled plugin tasks from the Total Recall daemon and reports automation sources, triggers, observed outcomes and per-node coverage ([plugin.json](../plugin.json), version 1.4.9).
 
-## Navigating the Wiki
+## Page map
 
-OpenWiki is organized into several domains, each serving a specific purpose. Here's a quick overview:
+- [Automations Architecture](architecture/automations.md): sources, mesh inventory, command set.
+- [Scheduler Architecture](architecture/scheduler.md): slots, catch-up, placement, retries, outcomes.
+- [Composed Command Schedules](architecture/composed-commands.md): `schedule`, `run`, `unschedule`.
+- [Scheduled Dream](architecture/dream-schedule.md): the checkpointed nightly Dream cycle.
+- [Failure Incidents and Alerts](concepts/failure-incidents.md)
+- [Placing Selected-Node Tasks](workflows/place-selected-node-tasks.md)
+- Section indexes: [architecture](architecture/index.md), [concepts](concepts/index.md), [workflows](workflows/index.md).
 
-- **Automations**: Inspect automation sources, triggers, observed outcomes, and source coverage across the Total Recall mesh.
-- **Installation and Ownership**: Learn how to install and manage OpenWiki plugins.
-- **Development**: Information on developing and testing within the OpenWiki ecosystem.
-
-## Common Tasks
-
-### Listing Automation Sources
-
-To list all automation sources, use the following command:
+## Common commands
 
 ```bash
-total-recall automations list --json
-```
-
-### Checking Automation Status
-
-To check the status of a specific node:
-
-```bash
+total-recall automations list --json                       # all nodes, all sources
+total-recall automations list --source agent-platforms     # managed Metaharness processes
 total-recall automations status --node <node>
-```
-
-### Cancelling a Task
-
-To cancel a pending local task:
-
-```bash
+total-recall automations show <automation-id> [--local --receipt]
 total-recall automations cancel <local-task-id>
+total-recall automations dream --all-brains [--scheduled]
+total-recall automations schedule <command> --cron "0 9 * * 1" [-- <args>]
+total-recall automations run <command-or-binding-id>
+total-recall automations unschedule <command-or-binding-id>
+total-recall automations place <plugin> (--node <hostname|self> | --off) [--task "<command>"]
 ```
 
-## Installation
+Filters: `--local`, `--node`, `--source`, `--trigger`, `--state`. Sources: `plugin-tasks`, `task-queue`, `research-queue`, `daemon`, `workflows`, `composed-commands`, `operating-system`, `agent-platforms` ([cli.mjs](../cli.mjs), [adapters.mjs](../adapters.mjs)).
 
-To install Automations from this checkout:
+## Install and test
 
 ```bash
 total-recall plugin install <path-to-this-checkout>
+total-recall plugin vendor <path-to-this-checkout>   # for applications you ship
+npm test                                             # vitest run
 ```
 
-For applications you ship, use the vendor command:
-
-```bash
-total-recall plugin vendor <path-to-this-checkout>
-```
-
-## Development
-
-Run tests for owner root/UI specs:
-
-```bash
-npm test
-```
-
-For more detailed information, refer to the respective sections in the wiki.
+The longer walkthrough is in [docs/QUICKSTART.md](../docs/QUICKSTART.md).

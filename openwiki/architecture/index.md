@@ -1,4 +1,6 @@
 # Files
 
-- [Automations Architecture](automations.md) - Overview of automation sources, triggers, states, and outcomes across the Total Recall mesh.
-- [Scheduler Architecture](scheduler.md) - Manages scheduled plugin tasks with cron-based execution and distributed node coordination.
+- [Automations Architecture](automations.md) - Sources, inventory composition across mesh nodes and the command set.
+- [Scheduler Architecture](scheduler.md) - Slots, catch-up, placement, retries and outcome recording for plugin tasks.
+- [Composed Command Schedules](composed-commands.md) - Binding registered Composable CLI commands to cron schedules.
+- [Scheduled Dream](dream-schedule.md) - The checkpointed nightly Dream cycle across brains.

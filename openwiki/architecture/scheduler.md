@@ -1,92 +1,52 @@
 ---
-type: component
+type: architecture
 title: Scheduler Architecture
-description: Manages scheduled plugin tasks with cron-based execution and distributed node coordination.
-tags: [scheduling, plugins, tasks, cron]
-sources:
-  - id: openwiki-source-80bc1ef1cab9cfdc8d93ade1
-    resource: repo://scheduler.mjs
-  - id: openwiki-source-d3bff4eaa74e1ea06d63c282
-    resource: repo://scheduler.spec.mjs
-generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T21:01:57.241Z
+description: How the daemon-hosted scheduler decides which plugin task slots are due, runs them, retries, records outcomes and escalates failures.
+tags: [scheduling, plugins, tasks, cron, incidents]
 ---
 
 # Scheduler Architecture
 
-The scheduler module handles time-based execution of plugin tasks across a distributed Total Recall mesh. It provides:
+[scheduler.mjs](../../scheduler.mjs) is started by the Total Recall daemon through the plugin's `runtime.daemon` declaration; core has no scheduler of its own. `start()` ticks once a minute (and immediately), skips a tick while one is still running, and runs tasks sequentially so a slow plugin cannot multiply processes. It needs `TR_PACKAGE_ROOT` and loads core modules (`plugin-loader`, `plugin-store`, `plugin-state`, `plugin-runner`, `ssss-operation-service`, `logger`, `mesh`) from it.
 
-1. Cron-based scheduling of plugin commands
-2. Distributed node coordination for selected-node tasks
-3. Missed slot catch-up with exactly-once semantics
-4. Timeout and failure handling
+## Task sources
 
-## Core Responsibilities
+- Manifest `tasks` of each valid plugin with execution enabled: `{ intent, schedule, command, placement?, timeout_ms? }`. `command` is a subcommand followed by arguments and is split on whitespace.
+- For the `automations` plugin only, composed-command bindings are added (`asTasks(readBindings())`), each as `command: "run <binding-id>"` with `not_before` set to the binding's creation time. See [Composed commands](composed-commands.md).
+- The plugin's own manifest task is `dream --all-brains --scheduled` on `0,10,20,30,40,50 3-6 * * *`, placement `per-node` ([plugin.json](../../plugin.json)); see [Scheduled Dream](dream-schedule.md).
 
-- **Cron Parsing & Matching**: Validates and evaluates cron expressions against current time
-- **Slot Management**: Tracks last execution time to prevent duplicate runs
-- **Task Execution**: Runs plugin commands with proper timeouts and isolation
-- **Node Coordination**: Handles selected-node task placement
-- **Failure Handling**: Captures output tails and manages alerts
+## Cron
 
-## Key Components
+[cron.mjs](../../cron.mjs) parses five fields. Each comma part must be `*`, `n` or `a-b`, optionally with `/step`; anything else throws `Invalid cron field`. Invalid schedules are skipped with a warning.
 
-```mermaid
-graph TD
-    A[Plugin Manifest] -->|Defines| B(Scheduled Tasks)
-    B --> C{Cron Schedule}
-    C -->|Matches| D[Current Time]
-    D --> E[Execution Slot]
-    E --> F[Plugin Command]
-    F --> G[Run History]
-    G --> H[Next Slot]
-```
+## Slots and catch-up
 
-## Execution Flow
+- Slots are local minute keys such as `2026-09-22T14:05` (`minuteSlot`).
+- `latestDueSlot` returns the most recent matching slot after the last run, searching back at most 24 h (1 440 minutes). Missed slots collapse into one run.
+- The last slot per command is stored in the plugin record's `task_runs`. On first sighting without `not_before`, the present minute is recorded and nothing runs, so installing never triggers a run. With `not_before`, the later of it and the last slot is the lower bound, so a new binding can run at its first matching slot.
 
-1. **Task Discovery**: Loads tasks from plugin manifests
-2. **Slot Calculation**: Determines if current/missed slots need running
-3. **Node Check**: Verifies if task should run on this node
-4. **Command Execution**: Runs plugin CLI command in isolated process
-5. **Result Recording**: Updates last run time and records outcome
+## Placement
 
-## Distributed Coordination
+`placement: selected-node` tasks run only where `plugin_record.task_nodes[command]` equals this node's IP or matches its hostname through `meshNodeKey`; unselected nodes stay idle. Default `per-node` runs everywhere. Set the selection with `automations place` ([guide](../workflows/place-selected-node-tasks.md)).
 
-Selected-node tasks use a plugin's `task_nodes` record to determine which node should execute them. The scheduler compares:
+## Timeouts
 
-- Task's `placement: selected-node` flag
-- Current node's hostname/IP
-- Plugin record's `task_nodes[command]` value
+`timeout_ms` on the task, else the subcommand's `timeout_ms`/`timeoutMs` in `manifest.cli.subcommands`, else 60 000 ms. A timeout is recorded as exit code 124; the child's own code is kept as `child_exit_code` in the event.
 
-## Time Handling
+## Outcomes
 
-- **Minute Slots**: Granularity for scheduling (e.g. `2026-09-22T14:05`)
-- **Catch-up**: Runs at most 24 hours of missed slots (configurable)
-- **Timeouts**: Respects task-specific or command-default timeouts
+Each run resolves from the JSON body of stdout (not for timed-out or truncated output):
 
-## Error Handling
+- `status: "review"` with exit 0 or 2 counts as handled (`needsReview`), carrying `reviewSummary` truncated to 300 characters.
+- `status: "in-progress"` or `"idle"` with success keeps any open incident unchanged and is recorded as `outcome`.
+- Otherwise success is `ok`; failure opens or extends an incident.
 
-- Captures last 2000 bytes of failed command output
-- Supports operator alerts for critical failures
-- Maintains separate last-run and last-handled-slot tracking
+If the owner's JSON includes `error.retryable === true`, the task is replayed once; the event records `attempts` and `first_attempt`. Composed-command failures report `error` plus up to 1 000 characters of redacted `stderr_tail` as the receipt output.
 
-## Configuration
+Every run appends a `plugin.task_run` event under `plugins/<id>/task-<ms>` with slot, ok, exit codes, duration, the last 2 000 characters of output, outcome (`success`, `failed`, `review`, `in-progress`, `idle`), and `recovered_from` when it closes an incident. Run results are logged via `describeRun`.
 
-Configured through plugin manifests:
+Escalation is described in [Failure incidents](../concepts/failure-incidents.md).
 
-```yaml
-tasks:
-  - command: "cleanup --auto"
-    schedule: "0 2 * * *"
-    timeout_ms: 300000
-    placement: "selected-node"  # or omitted for all nodes
-```
+## Tests
 
-## Dependencies
-
-- **Plugin System**: For command execution and state storage
-- **Mesh**: For node identity and coordination
-- **Logging**: For operation tracking
-- **Event System**: For recording task executions
+[scheduler.spec.mjs](../scheduler.spec.mjs), [place.spec.mjs](../place.spec.mjs), [bindings.spec.mjs](../bindings.spec.mjs).
