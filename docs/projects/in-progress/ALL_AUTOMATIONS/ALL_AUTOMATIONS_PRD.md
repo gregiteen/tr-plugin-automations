@@ -110,3 +110,7 @@ A full read preserves operating-system records available in a source-only read. 
 ### Scheduled Dream completion
 
 Carry the same Dream cycle forward through bounded scheduled slices until it reaches a terminal outcome. Report per-brain failures and avoid repeating daemon-owned session ingest.
+
+## December 4 Mesh Home activity
+
+Use canonical Mesh status and stable local and peer identities. Retain distinct historical node entities and state when a source cannot be observed. Merge managed lifecycle rows, retry parents and legacy process rows using exact owner identities. Add a compact Home activity view with current jobs, recent outcomes, schedules and source coverage. Keep full history and queue alerts on their owning paths.

@@ -38,6 +38,22 @@ it('reads canonical placements through the owner without modifying records or th
 });
 
 const marker = '2026-11-09T10:00';
+it('uses the local scheduler projection without replaying history in the compact view', async () => {
+  const handled = { at: '2026-11-09T17:00:00Z', slot: marker, state: 'failed', exit_code: 124 };
+  const listVfsEvents = vi.fn(() => { throw new Error('History replay is not part of activity'); });
+  const discovered = { id: plugin.id, valid: true, manifest: { name: 'Fixture', tasks: [task] } };
+  const adapter = (await sourceAdapters({ node_id: 'n', activity: true, projectRoot: '/fixture', home: '/fixture', modules: {
+    'plugin-store': { readPluginRecord: () => ({ task_runs: { check: marker },
+      task_outcomes: { check: { node_id: 'n', latest: handled, handled } } }) },
+    'plugin-loader': { discoverPlugins: () => [discovered] },
+    'plugin-state': { pluginActivation: () => ({ enabled: true }) },
+    'ssss-operation-service': { listVfsEvents },
+  } }))['plugin-tasks'];
+  const result = await adapter();
+  expect(result.status).toBe('ok');
+  expect(result.records[0]).toMatchObject({ last_run: handled, last_handled_outcome: handled });
+  expect(listVfsEvents).not.toHaveBeenCalled();
+});
 const event = (slot, ok, at, extra = {}) => ({ timestamp: at, payload: {
   kind: 'plugin.task_run', plugin_id: 'fixture', command: 'check', slot, ok, exit_code: ok ? 0 : 9, ...extra,
 } });

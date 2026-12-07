@@ -178,3 +178,7 @@ A follow-up against 1.4.3 found 59 cloud operating-system records in a focused r
 ### Scheduled Dream completion
 
 The saved Mini Dream cycle had two successes, eighteen brain timeouts and one ENOSPC compile failure with 75 eligible brains. Logs show each worker rereads machine-wide transcripts and reaches surface compile before timing out. The twelve overnight opportunities were insufficient to finish the backlog.
+
+## December 4 Mesh Home activity
+
+At 07:19:52 UTC the Mini inventory marked Cloud offline while Mesh showed the node online. The authenticated direct Cloud and MacBook daemon reads succeeded. Mini inventory produced separate OS, canonical and legacy vault-only Mini identities. Local agent-platforms returned only two Process Manager rows, while the lifecycle view had current orchestrations and retry workers. The authenticated full list returned 5,021 Mini records in 30.218 seconds. The VibeBrain owner call has a 10-second budget.

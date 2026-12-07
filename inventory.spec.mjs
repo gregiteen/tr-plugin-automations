@@ -8,6 +8,80 @@ const config = { globalAgentDir: '/isolated', getActiveBrains: () => ({ global: 
 const local = { automations: [], coverage: SOURCES.map(source => ({ source, status: 'ok' })) };
 const base = { self, nodes: [self], local, mesh: { listEnrichedMeshNodes: () => [self] }, peerUrl: (ip, route, port) => `http://${ip}:${port}${route}`, fetchImpl: async () => { throw Error('unexpected fetch'); }, authorization: 'Bearer fixture' };
 
+it('waits for the Mesh observation before identifying a selected local or peer node', async () => {
+  let observed = false;
+  const peer = { hostname: 'cloud.mesh.test', ip: '100.64.0.1', online: true };
+  const mesh = {
+    ensureMeshStatus: async () => { observed = true; return {}; },
+    getMeshSelf: () => observed ? self : null,
+    listEnrichedMeshNodes: () => [self, { ...peer, online: observed }, { ip: 'other', online: true }],
+  };
+  const collected = [];
+  const value = await meshAutomationInventory('/unused', {
+    mesh, local, node: peer.hostname, source: 'daemon', execPeer: async target => {
+      collected.push(target);
+      return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{ ...local, self: true }] }) };
+    },
+  });
+  expect(value.nodes).toHaveLength(1);
+  expect(value.nodes[0]).toMatchObject({ online: true, node_id: peer.ip, self: false });
+  expect(collected).toEqual([peer.ip]);
+});
+
+it('does not wait for schedules on an older peer and exposes the source-scoped read separately', async () => {
+  const peer = { hostname: 'old-peer', ip: '100.64.0.3', online: true };
+  const calls = [];
+  const options = {
+    ...base, nodes: [self, peer], node: peer.ip,
+    async execPeer(_, command, { timeoutMs }) {
+      calls.push({ command, timeoutMs });
+      if (command.includes(' automations activity ') || command.includes(' meta-harness ')) {
+        return { success: false, exitCode: 1 };
+      }
+      const source = command.match(/--source (\S+)$/)?.[1];
+      const rows = source === 'plugin-tasks' ? [{ id: 'plugin-task', name: 'Refresh', source }] : [];
+      return { success: true, exitCode: 0, stdout: JSON.stringify({ schema_version: 1, nodes: [{
+        self: true, automations: rows, coverage: [{ source, status: 'ok' }],
+      }] }) };
+    },
+  };
+  const activity = await meshAutomationInventory('/unused', { ...options, activity: true });
+  expect(activity.nodes[0].coverage).toContainEqual(expect.objectContaining({ source: 'plugin-tasks', status: 'partial' }));
+  expect(calls.some(call => call.command.endsWith('--source plugin-tasks'))).toBe(false);
+  expect(calls.every(call => call.timeoutMs > 0 && call.timeoutMs <= 6500)).toBe(true);
+  calls.length = 0;
+  const response = await meshAutomationInventory('/unused', { ...options, source: 'plugin-tasks' });
+  expect(response.nodes[0]).toMatchObject({ node_id: peer.ip, online: true, automations: [{ id: 'plugin-task' }] });
+  expect(response.nodes[0].coverage).toContainEqual({ source: 'plugin-tasks', status: 'ok' });
+  expect(calls.filter(call => call.command.includes(' automations list ')).every(call => call.command.includes(' --source '))).toBe(true);
+  expect(calls).toEqual([{ command: 'total-recall automations list --local --json --source plugin-tasks', timeoutMs: 15000 }]);
+});
+
+it('deduplicates managed lifecycle and processes and uses the terminal receipt over a starting snapshot', async () => {
+  const plugin = { manifest: { runtime: { modules: { 'process-manager': 'process', 'background-dispatch': 'jobs' } },
+    cli: { subcommands: [{ name: 'usage-queue', effect: 'read' }] } } };
+  const sources = {
+    'process-manager': { listAgents: () => [{ id: 'same', status: 'starting' }, { id: 'legacy', status: 'completed' }] },
+    'background-dispatch': {
+      activeSessions: () => ({ ok: true, sessions: [{ job: 'same', status: 'starting' }, { job: 'worker', operation: 'usage-retry', status: 'running' }] }),
+      exactJob: id => id === 'same' ? { result: { ok: false, error: 'Terminal receipt' } } : { result: null },
+      recentJobs: () => [],
+      redactSecrets: value => value,
+    },
+  };
+  const result = await collectLocalAutomations('/unused', { config, source: 'agent-platforms', modules: {
+    'plugin-loader': { getPlugin: () => plugin },
+    'plugin-state': { pluginActivation: () => ({ enabled: true }) },
+    'plugin-runtime': { loadPluginModule: async (_owner, name) => sources[name] },
+    'plugin-runner': { runPluginCommand: async () => ({ ok: true, stdout: JSON.stringify({ ok: true, jobs: [{ id: 'parent', status: 'running' }] }) }) },
+  } });
+  expect(result.automations.map(row => [row.owner_ref?.job, row.state, row.owner_ref?.role])).toEqual([
+    ['same', 'failed', 'worker'], [undefined, 'completed', undefined],
+    ['worker', 'running', 'retry-worker'], ['parent', 'queued', 'retry-parent'],
+  ]);
+  expect(result.coverage[0].status).toBe('partial');
+});
+
 it.each([false, true])('settles OS collection before the plugin scan (OS failure: %s)', async fail => {
   const events = [];
   const result = await collectLocalAutomations('/unused', {

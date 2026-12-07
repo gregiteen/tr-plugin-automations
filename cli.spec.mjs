@@ -15,7 +15,10 @@ it('show requires exactly one record and status preserves partial coverage', asy
 it.each(['list', 'status'])('%s reports queue depth from records or node automations', async command => {
   for (const [pendingCount, queueDepthWarning] of [[0, false], [100, false], [101, true]]) {
     const records = [
-      ...Array.from({ length: pendingCount }, (_, index) => ({ state: index % 2 ? 'pending' : 'queued' })),
+      ...Array.from({ length: pendingCount }, (_, index) => ({
+        source: index % 2 ? 'task-queue' : 'research-queue', state: index % 2 ? 'pending' : 'queued',
+      })),
+      ...Array.from({ length: 150 }, () => ({ source: 'agent-platforms', state: 'queued' })),
       ...['running', 'completed', 'failed', 'cancelled'].map(state => ({ state })),
     ];
     for (const inventory of [

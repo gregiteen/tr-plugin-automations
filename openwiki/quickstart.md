@@ -1,75 +1,36 @@
 ---
+title: Automations quickstart
+description: Inspect local and mesh automations and use the CLI to look up their outcomes.
 type: guide
-title: Quickstart
-description: A guide to understanding and navigating the OpenWiki hierarchy, with task-routing for common actions.
-tags: [wiki, guide, navigation]
-sources:
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
-generated: { by: "openwiki/0.7.3", at: "2026-11-07T21:36:49.071Z" }
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-12T21:01:57.241Z
+tags: [automations, quickstart, cli]
 ---
 
-# Quickstart
+# Automations quickstart
 
-Welcome to OpenWiki! This guide will help you understand the structure of OpenWiki and navigate through its hierarchy effectively. Below are some common tasks and how to approach them.
+Use a Total Recall host with the Automations plugin enabled. The plugin ID and CLI namespace are `automations`, and the package is `tr-plugin-automations`. Install from this checkout with `total-recall plugin install <path-to-this-checkout>`. [Plugin manifest](../plugin.json) · [Package manifest](../package.json) · [Installation and ownership](../README.md#installation-and-ownership)
 
-## Navigating the Wiki
+## Read your first record
 
-OpenWiki is organized into several domains, each serving a specific purpose. Here's a quick overview:
+```sh
+total-recall automations --help
+total-recall automations list --local --source task-queue --json
+total-recall automations show <automation-id> --local
+```
 
-- **Automations**: Inspect automation sources, triggers, observed outcomes, and source coverage across the Total Recall mesh.
-- **Installation and Ownership**: Learn how to install and manage OpenWiki plugins.
-- **Development**: Information on developing and testing within the OpenWiki ecosystem.
+Copy the ID from `nodes[].automations[].id`. Check `nodes[].coverage` before interpreting an empty list. `show` returns one record under `automation`. [CLI handler](../cli.mjs) · [Inventory](../inventory.mjs)
 
-## Common Tasks
-
-### Listing Automation Sources
-
-To list all automation sources, use the following command:
-
-```bash
+```sh
 total-recall automations list --json
+total-recall automations status --node <id-or-hostname> --source plugin-tasks
 ```
 
-### Checking Automation Status
+Omit `--local` for mesh inventory. `status` replaces each node's record list with counts by state. For a failed scheduled task, use `total-recall automations show <plugin-task-id> --local --receipt` from a local terminal. [CLI handler](../cli.mjs) · [Inventory workflow](workflows/inventory.md)
 
-To check the status of a specific node:
+## Make a change
 
-```bash
-total-recall automations status --node <node>
-```
+- Cancel a pending local durable task with `total-recall automations cancel <automation-id>`. The task owner must support conditional cancellation. [Task adapter](../adapters.mjs)
+- [Schedule, run, or remove a binding for a registered Composable CLI command](workflows/composed-commands.md).
+- [Place or unplace a plugin's selected-node tasks](workflows/placement.md).
+- [Run Dream directly or inspect its scheduled cycle](workflows/dream.md).
 
-### Cancelling a Task
-
-To cancel a pending local task:
-
-```bash
-total-recall automations cancel <local-task-id>
-```
-
-## Installation
-
-To install Automations from this checkout:
-
-```bash
-total-recall plugin install <path-to-this-checkout>
-```
-
-For applications you ship, use the vendor command:
-
-```bash
-total-recall plugin vendor <path-to-this-checkout>
-```
-
-## Development
-
-Run tests for owner root/UI specs:
-
-```bash
-npm test
-```
-
-For more detailed information, refer to the respective sections in the wiki.
+See the [wiki index](index.md) for all pages or the [CLI reference](architecture/cli.md) for command and flag details.

@@ -139,3 +139,7 @@ In a full read, drain operating-system subprocesses before the synchronous plugi
 ### Scheduled Dream completion
 
 Keep one serial leased Dream worker and checkpoint each outcome. Use Core’s scheduled maintenance path for local compilation and included-plan decay. Refresh legacy failures after the worker upgrade and preserve successful checkpoints.
+
+## December 4 Mesh Home activity
+
+Await the Mesh owner's presence observation before collecting. Filter targets before fanout. Use the installed Metaharness lifecycle and process-manager read contracts. Confirm terminal receipts before exposing active states. Give the activity view its own source selection and preserve stable automation IDs across the compact and full views.

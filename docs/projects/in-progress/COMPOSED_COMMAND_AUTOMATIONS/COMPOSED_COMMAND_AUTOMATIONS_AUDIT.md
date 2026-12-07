@@ -8,6 +8,12 @@
 > **Audit Status**: Complete
 > **Audited commit**: f19db8a62ff727d178d694cf3152b1cb254bbbeb (current working tree)
 
+## December 5 composed automation failures — calendar briefings and Logic backup
+
+Mac mini calendar binding `binding-99c811deb126f8102108` exited 1 at the 18:35 Mountain slot with only `Composed command exited with code 1`. Its 19:00 slot succeeded. Logic backup binding `binding-24715954b7e764847398` failed Drive verification on December 4 and exited 1 with `Unexpected end of JSON input` at the December 5 19:00 slot. Neither failure receipt establishes a verified backup.
+
+The live responder blocked both composed bindings and ordinary manifest tasks with `The alert origin could not be bound to the claimed repair source`. The Mini checkout's `scheduler.mjs` awaits alert delivery before it publishes `task_incidents` and `task_outcomes` to the plugin record. Operator Alerts reads those records during delivery. Its current scheduled declaration lookup also inspects manifest tasks only, which excludes dynamic composed-command bindings.
+
 ## Scope and observations
 
 Automations' existing CLI (`cli.mjs`) inventories tasks and places selected manifest tasks. The scheduler (`scheduler.mjs`) provides cron matching, a handled slot, bounded execution, receipts and failure alerts. The composed-commands adapter (`adapters.mjs`) renders every command as a manual definition. Composable CLI has its own registered source, risk and digest and already dispatches commands in their repository scope. Host scope resolution and CLI child execution were inspected through the local owner sources. The repository already contained unrelated documentation, dependency and generated-wiki edits.

@@ -163,6 +163,7 @@ export async function runDuePluginTasks(options) {
     if (!core.pluginExecutionEnabled(plugin, { projectRoot })) continue;
     const runs = { ...(record?.task_runs || {}) };
     const incidents = { ...(record?.task_incidents || {}) };
+    const outcomes = { ...(record?.task_outcomes || {}) };
     let changed = false;
 
     let tasks = plugin.manifest.tasks;
@@ -222,6 +223,15 @@ export async function runDuePluginTasks(options) {
       if (attempts > 1) entry.attempts = attempts;
       results.push(entry);
 
+      const state = result.timedOut ? 'failed' : inProgress ? declaredStatus : review ? 'review' : ok ? 'success' : 'failed';
+      const handled = { at: new Date().toISOString(), slot, state, exit_code: exitCode };
+      const nodeId = selfNode?.ip || hostname;
+      const previousOutcome = outcomes[task.command]?.node_id === nodeId ? outcomes[task.command] : null;
+      outcomes[task.command] = {
+        node_id: nodeId, handled,
+        latest: state === 'idle' ? previousOutcome?.latest || null : handled,
+      };
+
       try {
         await core.appendVfsEvent(
           `plugins/${plugin.id}/task-${Date.now()}`,
@@ -258,7 +268,7 @@ export async function runDuePluginTasks(options) {
 
     if (changed) {
       try {
-        await core.patchPluginRecord(plugin, { task_runs: runs, task_incidents: incidents });
+        await core.patchPluginRecord(plugin, { task_runs: runs, task_incidents: incidents, task_outcomes: outcomes });
       } catch (err) {
         core.logger.warn('plugin-tasks', `Could not update task runs for ${plugin.id}: ${err.message}`);
       }

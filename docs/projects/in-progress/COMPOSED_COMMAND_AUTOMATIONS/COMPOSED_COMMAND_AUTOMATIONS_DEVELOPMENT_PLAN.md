@@ -6,6 +6,14 @@
 > **Date**: 2026-11-29
 > **Based on audit**: [COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md](COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md) (Complete)
 
+## December 5 composed automation failures — calendar briefings and Logic backup
+
+1. Resolve both registered command revisions and their scheduled workspaces. Reconstruct the failing stage from read-only diagnostics and reproduce the exit-code-only and malformed-output cases in fixtures.
+2. Fix the failing owner boundary and preserve child exit status and redacted diagnostics. Pair with Google Accounts on the earlier `drive-list` failure. Inspect existing backup artifacts before deciding whether a replay is needed.
+3. Verify a later valid calendar briefing and one complete scheduled backup with local completion and encrypted Drive artifacts confirmed. Preserve the previous verified backup until a replacement is verified.
+
+4. Add an integration case where the responder reads the first alert-worthy failure during alert delivery. Verify that the ordinary manifest record is already readable. Add matching coverage for a registered composed binding and an invalid binding. Reconcile still-active blocked receipts once, preserving incident identity and existing approvals.
+
 ## Phases
 
 1. Add Automations CLI operations for schedule, run and unschedule. Use existing native command resolution and cron semantics.

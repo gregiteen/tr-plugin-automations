@@ -46,6 +46,14 @@
         "args": []
       },
       {
+        "name": "activity",
+        "description": "Read current managed jobs, recent outcomes and schedules for Mesh Home",
+        "timeout_ms": 10000,
+        "effect": "read",
+        "output": "json",
+        "args": []
+      },
+      {
         "name": "status",
         "description": "Report observed automation states and source coverage",
         "timeout_ms": 60000,

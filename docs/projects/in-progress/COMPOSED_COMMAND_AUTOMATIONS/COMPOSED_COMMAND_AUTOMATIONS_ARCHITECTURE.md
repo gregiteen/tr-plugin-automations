@@ -6,6 +6,12 @@
 > **Date**: 2026-11-29
 > **Based on audit**: [COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md](COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md) (Complete)
 
+## December 5 composed automation failures — calendar briefings and Logic backup
+
+Automations owns stable bindings, scheduling and redacted receipts. Composable CLI owns command registration and scope. The backup command owns restic and artifact verification. Google Accounts and Auth own Drive access and verification diagnostics. Keep calendar content, credentials and backup manifests out of diagnostic output.
+
+Automations is the origin of scheduled-failure evidence. Share the producer's persisted incident identity, node, operation and first failed slot with Operator Alerts through the existing validated receipt path. Use the registered binding and command scope for dynamic tasks. Operator Alerts independently verifies the producer record before admitting a writable repair.
+
 ## Ownership and data
 
 Composable CLI remains the command authoring and dispatch surface. Automations stores one validated local definition per workspace command. Its existing daemon adds those bindings to the same plugin task loop and VFS receipt path as manifest tasks. Execution re-resolves the registered command and verifies the approved source digest in the original working directory. The child is the existing Total Recall CLI invoked with arguments only. Interactive, unregistered or risk-gated command forms require a separate execution path.

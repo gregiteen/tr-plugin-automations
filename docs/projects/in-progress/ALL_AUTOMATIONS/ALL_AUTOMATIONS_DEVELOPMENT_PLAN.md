@@ -129,3 +129,7 @@ Test collection order when the OS probe succeeds or fails, and verify deadline e
 ### Scheduled Dream completion
 
 Exercise legacy checkpoint migration, later-slot completion and terminal failure. Verify the installed schedule reports the state and the parent keeps a bounded wall deadline.
+
+## December 4 Mesh Home activity
+
+Verify cold fresh-process fleet collection, exact lifecycle precedence, and projection filtering with Mini regressions. Compare Cloud, MacBook and offline nodes with direct status. Smoke the installed CLI and the authenticated Mesh Home consumer. Track old-peer compatibility and the actual observation latency without running any jobs.

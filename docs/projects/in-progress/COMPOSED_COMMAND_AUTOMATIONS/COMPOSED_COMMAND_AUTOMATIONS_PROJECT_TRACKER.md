@@ -1,7 +1,7 @@
 # COMPOSED_COMMAND_AUTOMATIONS — Project tracker
 
 > **Project Prefix**: `COMPOSED_COMMAND_AUTOMATIONS`
-> **Kanban State**: Complete
+> **Kanban State**: 🏗️ In Progress
 > **Author**: Codex
 > **Date**: 2026-11-29
 > **Based on audit**: [COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md](COMPOSED_COMMAND_AUTOMATIONS_AUDIT.md) (Complete)
@@ -9,6 +9,12 @@
 ## ✅ Phase 0 — Audit
 
 - [x] Inspect both CLI ownership paths and reproduce the baseline test timeout.
+
+## December 5 composed automation failures — calendar briefings and Logic backup
+
+- [ ] **Calendar briefings.** Preserve the 19:00 recovery receipt, diagnose the earlier exit, and verify that a real failing stage appears in a redacted scheduler receipt.
+- [ ] **Logic backup.** Diagnose incomplete JSON and the earlier Drive verification failure. Verify one scheduled backup end to end before declaring recovery.
+- [ ] **Scheduled repair handoff.** Persist failure provenance before sending the alert, make dynamic bindings verifiable, and prove one real eligible failure reaches a single repair job with a terminal receipt.
 
 ## ✅ Phase 1 — Integration
 
@@ -37,3 +43,5 @@
 | 2026-12-01T22:00Z | Codex | Recheck the released runner from the Mini home directory | Exit 1 with the new stderr tail. Mesh killed the noninteractive `ssh` call at 30 seconds. The portfolio workspace rerun was faster and succeeded. | Failure JSON for `binding-d507d44c00940b861dbd`, Mesh `ssh` and `exec` manifest and skill |
 | 2026-12-01T22:04Z | Codex | Register the Jobs transport fix and re-approve the original schedule | Registration version 3 uses `mesh exec --timeout 90`. The portfolio-side change is confined to `scripts/publisher/register-commands.mjs`. A concurrent docs commit picked up that file and pushed it to main as `5e2168f`. Both workspace and home-directory invocations exited 0 for the original binding. The linked Mini checkout had advanced to Automations 1.4.9 during the run. MacBook and cloud plugin inventories verified both release commits. | Workspace run at 22:03:05Z, home run at 22:03:41Z, remote main, plugin inventories, Total Recall fact `fact-f4fbbd02-4d70-4e37-bcdf-ec5c5f4abc58` |
 | 2026-12-01T22:06Z | Codex | Verify the direct run and finish the portfolio push gate on the Mini | The direct command reported today's brief already published and exited 0. The serial push gate passed syntax, both SSSS conformance runs, 271 site tests, 492 Jobs tests with one skipped, and the site build. No portfolio deployment was performed. The next cron slot has not occurred. | `total-recall jobs-market-brief`, `bash scripts/remote-gates.sh` exit 0, current schedule and last handled slot |
+| 2026-12-06T02:07:48Z | Codex | Updated the five project documents for the December 5 automation incident | Added pending repair and acceptance checks | Recorded calendar recovery and recurring Logic backup failure from the two binding receipts. Acceptance requires an independently verified backup and actionable redacted errors. |
+| 2026-12-06T02:11:39Z | Codex | Traced the automatic repair and queue-processing path | Added pending recovery and verification | Traced the producer order in scheduler.mjs against the live responder blocks. Added manifest and composed-binding acceptance checks. |
