@@ -94,6 +94,9 @@ describe('runDuePluginTasks', () => {
   }, { fs, path });
   const core = () => ({
     ...realCore,
+    // Use the real registry and state implementation, but schedule only the
+    // synthetic ticker. Published Core can also expose default plugin tasks.
+    discoverPlugins: (...args) => realCore.discoverPlugins(...args).filter(plugin => plugin.id === 'ticker'),
     runPluginCommand: async (plugin, opts) => { calls.push({ id: plugin.id, ...opts }); return Array.isArray(nextResult) ? nextResult.shift() : nextResult; },
     getMeshSelf: () => null,
   });

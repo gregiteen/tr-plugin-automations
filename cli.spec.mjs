@@ -147,3 +147,23 @@ it('reads only the source named by a single automation ID', async () => {
   });
   expect(result.automation).toEqual(automation);
 });
+
+
+it('queue prune previews by default and delegates explicit apply to the owner', async () => {
+  const pruneQueues = vi.fn(async (root, options) => ({ ok: true, applied: options.apply, brains: [] }));
+  const write = vi.fn(), setExitCode = vi.fn();
+  const deps = { packageRoot: '/fixture', pruneQueues, write, setExitCode };
+  expect(await run(['queue','prune'], deps)).toMatchObject({ok:true,applied:false});
+  expect(await run(['queue','prune','--apply','--json'], deps)).toMatchObject({ok:true,applied:true});
+  expect(pruneQueues.mock.calls).toEqual([['/fixture',{apply:false}],['/fixture',{apply:true}]]);
+  expect(setExitCode).not.toHaveBeenCalled();
+  expect(() => parseArgs(['queue','prune','--apply','--dry-run'])).toThrow();
+  expect(() => parseArgs(['queue','unknown'])).toThrow();
+});
+it('queue prune exposes owner failures and does not report success', async () => {
+  const setExitCode = vi.fn();
+  const result = await run(['queue','prune'], {packageRoot:'/fixture',write:()=>{},setExitCode,
+    pruneQueues: async () => ({ok:false,applied:false,failures:[{error:'fixture failure'}]})});
+  expect(result.ok).toBe(false);
+  expect(setExitCode).toHaveBeenCalledWith(1);
+});

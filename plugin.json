@@ -2,7 +2,7 @@
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
   "id": "automations",
   "name": "Automations",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "description": "Run scheduled plugin tasks and inspect automation sources, triggers, observed outcomes and coverage across the mesh.",
   "author": "Total Recall",
   "license": "MIT",
@@ -90,6 +90,18 @@
         "effect": "write",
         "output": "json",
         "args": []
+      },
+      {
+        "name": "queue",
+        "description": "Plan durable-queue hygiene (dedupe, TTL, depth) across active brains; --apply cancels the planned tasks",
+        "timeout_ms": 60000,
+        "effect": "write",
+        "output": "json",
+        "args": [
+          { "name": "prune", "label": "The only queue subcommand", "type": "string", "positional": true, "required": true },
+          { "name": "apply", "flag": "--apply", "label": "Cancel the planned tasks", "type": "boolean" },
+          { "name": "dryRun", "flag": "--dry-run", "label": "Preview only (the default)", "type": "boolean" }
+        ]
       },
       {
         "name": "schedule",

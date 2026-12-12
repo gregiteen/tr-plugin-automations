@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { meshAutomationInventory, filterInventory, parseInventoryOutput } from './inventory.mjs';
-import { boundedCommand, collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, operatingSystem, SOURCES } from './adapters.mjs';
+import { boundedCommand, collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, pruneQueues, operatingSystem, SOURCES } from './adapters.mjs';
 import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync(new URL('./plugin.json', import.meta.url), 'utf8'));
 const self = { hostname: 'local', ip: '100.64.0.2', self: true, online: true };
@@ -352,4 +352,22 @@ it('keeps dream outcomes separate for each mesh node', async () => {
   expect(value.nodes.map(node => ({ node_id: node.node_id, outcome: node.automations[0].last_run.state }))).toEqual([
     { node_id: self.ip, outcome: 'success' }, { node_id: '100.64.0.1', outcome: 'failed' },
   ]);
+});
+
+it('allows queue previews on older Core but refuses cancellation without the archive contract', async () => {
+  const calls = [];
+  const hygiene = { pruneQueue: async (dir, opts) => {
+    calls.push({ dir, ...opts });
+    return { applied: opts.apply, failures: [] };
+  } };
+  const options = { config, modules: {
+    'task-envelope': { resolveQueueDir: dir => dir + '/scheduler/queue' },
+    'queue-hygiene': hygiene,
+  } };
+  expect(await pruneQueues('/unused', options)).toMatchObject({ ok: true, applied: false });
+  expect(await pruneQueues('/unused', { ...options, apply: true })).toMatchObject({ ok: false, applied: false });
+  expect(calls).toEqual([{ dir: '/isolated/brain/scheduler/queue', apply: false }]);
+  hygiene.QUEUE_HYGIENE_AUDIT_OWNER = 'lesson-staleness';
+  expect(await pruneQueues('/unused', { ...options, apply: true })).toMatchObject({ ok: true, applied: true });
+  expect(calls[1]).toEqual({ dir: '/isolated/brain/scheduler/queue', apply: true });
 });
