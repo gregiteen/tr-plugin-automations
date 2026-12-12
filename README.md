@@ -22,7 +22,7 @@ total-recall automations place <plugin> --node <hostname|self> [--task "<command
 total-recall automations place <plugin> --off [--task "<command>"]
 ```
 
-Inventory includes plugin schedules, durable tasks, research queue work, daemon maintenance/watchers, SSSS workflow/trigger declarations, reusable composed commands, and operating-system automation declarations. macOS reads user/system launchd definitions and the current user’s crontab. Linux reads installed and loaded system/user timer units and the current user’s crontab. Commands, environment variables, queued payloads and secret values are excluded from OS summaries.
+Inventory includes plugin schedules, durable tasks, legacy research queue work (disabled on Core 3.52.21 and later), daemon maintenance/watchers, SSSS workflow/trigger declarations, reusable composed commands, and operating-system automation declarations. macOS reads user/system launchd definitions and the current user’s crontab. Linux reads installed and loaded system/user timer units and the current user’s crontab. Commands, environment variables, queued payloads and secret values are excluded from OS summaries.
 
 Each source reports its own coverage. A missing integration, unreadable definition, denied peer, offline node or old collector remains explicit. The agent-platforms source reads locally owned managed MetaHarness process states and timestamps. Its coverage remains partial because other agent activity is outside that contract. Task prompts, logs and file paths are excluded.
 

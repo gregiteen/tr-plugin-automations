@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { meshAutomationInventory, filterInventory, parseInventoryOutput } from './inventory.mjs';
 import { boundedCommand, collectLocalAutomations, sourceAdapters, scheduledTasks, recordId, cancelAutomation, pruneQueues, operatingSystem, SOURCES } from './adapters.mjs';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 const manifest = JSON.parse(readFileSync(new URL('./plugin.json', import.meta.url), 'utf8'));
 const self = { hostname: 'local', ip: '100.64.0.2', self: true, online: true };
 const config = { globalAgentDir: '/isolated', getActiveBrains: () => ({ global: { brainDir: '/isolated/brain', layer: 'global' } }) };
@@ -272,6 +274,20 @@ it('strictly parses bounded output and rejects unknown node filters', () => {
   expect(parseInventoryOutput('log line\n{"schema_version":1,"nodes":[]}\n{"level":"info"}')).toEqual({ schema_version: 1, nodes: [] });
   expect(() => parseInventoryOutput('x'.repeat(4 * 1024 * 1024 + 1))).toThrow();
   expect(() => filterInventory({ nodes: [] }, { node: 'missing' })).toThrow('Unknown node');
+});
+
+it('reports retired research as disabled only on a verified new Core with no module', async () => {
+  const packageRoot = mkdtempSync(path.join(os.tmpdir(), 'tr-retired-research-'));
+  try {
+    const p = path.join(packageRoot, 'package.json');
+    writeFileSync(p, JSON.stringify({name:'total-recall-brain',version:'3.52.25'}));
+    const read = async () => (await sourceAdapters({packageRoot, brains:[]}))['research-queue']();
+    expect(await read()).toMatchObject({status:'disabled',records:[]});
+    writeFileSync(p, JSON.stringify({name:'total-recall-brain',version:'3.52.20'}));
+    await expect(read()).rejects.toThrow();
+    writeFileSync(p, JSON.stringify({name:'unrelated',version:'3.52.25'}));
+    await expect(read()).rejects.toThrow();
+  } finally { rmSync(packageRoot,{recursive:true,force:true}); }
 });
 
 it('paginates research through its owning API and excludes payloads', async () => {
