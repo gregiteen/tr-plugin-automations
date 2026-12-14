@@ -17,13 +17,13 @@ it('declares the Automations identity and keeps the owned-command gate', () => {
   expect(HELP).toContain('Usage: total-recall automations');
 });
 it('schedules one dream task per node and keeps decay within dream', () => {
-  expect(manifest.tasks).toEqual([{ intent: 'Dream every brain on this node', schedule: '0,10,20,30,40,50 3-6 * * *', command: 'dream --all-brains --scheduled', placement: 'per-node' }]);
+  expect(manifest.tasks).toEqual([{ intent: 'Dream every brain on this node', schedule: '0 3 * * 0', command: 'dream --all-brains --scheduled', placement: 'per-node', cost_tier: 'local' }]);
   const task = manifest.tasks[0];
   expect(splitTaskCommand(task.command)).toEqual({ subcommand: 'dream', args: ['--all-brains', '--scheduled'] });
   expect(parseArgs(['node', 'handler', 'automations', 'dream', '--all-brains', '--scheduled'])).toEqual({ command: 'dream', scheduled: true });
   expect(taskRunsOnNode(task, {}, { hostname: 'cloud' })).toBe(true);
   expect(taskRunsOnNode(task, {}, { hostname: 'another-node' })).toBe(true);
-  expect(cronMatches(parseCron(task.schedule), new Date(2026, 10, 9, 3, 40))).toBe(true);
+  expect(cronMatches(parseCron(task.schedule), new Date(2026, 10, 8, 3, 0))).toBe(true);
   expect(cronMatches(parseCron(task.schedule), new Date(2026, 10, 9, 3, 41))).toBe(false);
   expect(taskTimeoutMs(task, manifest)).toBe(600000); // the host caps plugin commands at 10 minutes
   expect(manifest.cli.subcommands.find(command => command.name === 'dream')).toMatchObject({ effect: 'write', output: 'json' });
