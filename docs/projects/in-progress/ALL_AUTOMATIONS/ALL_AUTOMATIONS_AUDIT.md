@@ -182,3 +182,11 @@ The saved Mini Dream cycle had two successes, eighteen brain timeouts and one EN
 ## December 4 Mesh Home activity
 
 At 07:19:52 UTC the Mini inventory marked Cloud offline while Mesh showed the node online. The authenticated direct Cloud and MacBook daemon reads succeeded. Mini inventory produced separate OS, canonical and legacy vault-only Mini identities. Local agent-platforms returned only two Process Manager rows, while the lifecycle view had current orchestrations and retry workers. The authenticated full list returned 5,021 Mini records in 30.218 seconds. The VibeBrain owner call has a 10-second budget.
+
+## Link Agent Wallet integration — 2026-12-12
+
+The planned Stripe Link wallet is an external-purchase capability, not an existing automation command. Native Link CLI was installed on Mac mini and device enrollment initiated; authorization was not verified at the time of documentation. No purchase schedule has been approved. Metaharness and Automations remain paused per operator direction.
+
+## December 12 — Payments owner implementation and verified Link approval boundary
+
+Architecture decision approved by operator: the new dedicated Payments plugin (tr-plugin-payments / PAYMENTS_PLUGIN) owns provider-independent purchase requests, policy, approval orchestration and operational settlement state. Stripe remains provider-specific Link execution owner, Auth retains grants, Accounting retains evidence/books, AI Models requests replenishment, Automations schedules only explicitly approved policy. This supersedes earlier Stripe-owned orchestration language. Link native authorization is verified on Mac mini. Payments request/quote and provider approval foundation implemented; no merchant checkout execution, live charge, accounting posting or automatic recharge completed.

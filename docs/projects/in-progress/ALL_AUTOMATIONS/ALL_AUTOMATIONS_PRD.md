@@ -114,3 +114,11 @@ Carry the same Dream cycle forward through bounded scheduled slices until it rea
 ## December 4 Mesh Home activity
 
 Use canonical Mesh status and stable local and peer identities. Retain distinct historical node entities and state when a source cannot be observed. Merge managed lifecycle rows, retry parents and legacy process rows using exact owner identities. Add a compact Home activity view with current jobs, recent outcomes, schedules and source coverage. Keep full history and queue alerts on their owning paths.
+
+## Link Agent Wallet integration — 2026-12-12
+
+Support optional recurring payment/replenishment schedules only after the Stripe owner exposes a verified contract and the operator explicitly approves merchant, account, amount/currency, spending limit, frequency and policy. Show status, last result, next authorized action and immediate disable/revocation controls. Default to manual approval.
+
+## December 12 — Payments owner implementation and verified Link approval boundary
+
+Architecture decision approved by operator: the new dedicated Payments plugin (tr-plugin-payments / PAYMENTS_PLUGIN) owns provider-independent purchase requests, policy, approval orchestration and operational settlement state. Stripe remains provider-specific Link execution owner, Auth retains grants, Accounting retains evidence/books, AI Models requests replenishment, Automations schedules only explicitly approved policy. This supersedes earlier Stripe-owned orchestration language. Link native authorization is verified on Mac mini. Payments request/quote and provider approval foundation implemented; no merchant checkout execution, live charge, accounting posting or automatic recharge completed.
