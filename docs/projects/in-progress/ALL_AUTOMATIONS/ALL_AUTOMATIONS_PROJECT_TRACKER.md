@@ -288,3 +288,33 @@ Goal: document the local workflow and capture evidence for the supported path.
 ## December 12 — Payments owner implementation and verified Link approval boundary
 
 Architecture decision approved by operator: the new dedicated Payments plugin (tr-plugin-payments / PAYMENTS_PLUGIN) owns provider-independent purchase requests, policy, approval orchestration and operational settlement state. Stripe remains provider-specific Link execution owner, Auth retains grants, Accounting retains evidence/books, AI Models requests replenishment, Automations schedules only explicitly approved policy. This supersedes earlier Stripe-owned orchestration language. Link native authorization is verified on Mac mini. Payments request/quote and provider approval foundation implemented; no merchant checkout execution, live charge, accounting posting or automatic recharge completed.
+
+
+## Consolidated Open Tasks (Merged 2026-12-13)
+
+> Merged from archived sibling folders in `docs/projects/archived/consolidated-2026-12-13/` to enforce one active project per repository without losing open tasks.
+
+### From `AUTOMATION_HARNESS_ORCHESTRATION` (10 open)
+- [ ] Task 1.1: Specify validated SSSS trigger bindings and scope.
+- [ ] Task 1.2: Bind the existing daemon's due-slot operations.
+- [ ] Task 1.3: Verify repeated slots, interrupted claims and write authorization.
+- [ ] Task 2.1: Connect owner dispatch with scoped context and receipts.
+- [ ] Task 2.2: Prove dispatch failure, timeout and permission semantics.
+- [ ] Task 2.3: Prove one actual scheduled dispatch and fresh output.
+- [ ] Task 2.5: Verify a daemon run receipt and the resulting catalog freshness under [A-016](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_AUDIT.md#cli-and-adapter-reassessment-2026-11-05).
+- [ ] Task 3.1: Verify installed trigger commands, declared effects and outcome JSON.
+- [ ] Task 3.2: Use verified CLI operations and source receipts in the card.
+- [ ] Task 3.3: Record owner tests, packaged CLI acceptance and an actual scheduled receipt.
+
+### From `COMPOSED_COMMAND_AUTOMATIONS` (3 open)
+- [ ] **Calendar briefings.** Preserve the 19:00 recovery receipt, diagnose the earlier exit, and verify that a real failing stage appears in a redacted scheduler receipt.
+- [ ] **Logic backup.** Diagnose incomplete JSON and the earlier Drive verification failure. Verify one scheduled backup end to end before declaring recovery.
+- [ ] **Scheduled repair handoff.** Persist failure provenance before sending the alert, make dynamic bindings verifiable, and prove one real eligible failure reaches a single repair job with a terminal receipt.
+
+### From `USER_AUTOMATIONS_CARD` (2 open)
+- [ ] Complete [source and CLI acceptance](../ALL_AUTOMATIONS/ALL_AUTOMATIONS_PROJECT_TRACKER.md#-phase-2-coverage-cli-and-safe-execution) before signing off the dashboard. Verify partial and unavailable states against the same installed CLI data.
+- [ ] Inspect card rendering on `http://localhost:3000/plugins`
+
+| 2026-12-14T04:51:58.779Z | Antigravity | Thoughtfully merged 15 open task(s) from archived sibling project folders into ALL_AUTOMATIONS | Verified zero open tasks lost during one-project-per-repo consolidation |
+
+| 2026-12-14T04:52:12.804Z | Antigravity | 5-Layer Token FinOps Governor & Dream Delta Gates | Added finops-governor.mjs (cost_tier lanes, daily/hourly caps, 24h cooldowns), active-brain + SHA-256 vault delta gates in dream-schedule.mjs; throttled 12 plugin manifests; synced to cloud 100.64.0.1; pushed 22da319. Not yet npm-published. | 156/156 vitest passed |
