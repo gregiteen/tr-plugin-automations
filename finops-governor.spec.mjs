@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { evaluateFinOpsGate, recordFinOpsLlmRun, taskCostTier } from './finops-governor.mjs';
 import { advanceDreamCycle, filterActiveDreamTargets } from './dream-schedule.mjs';
 
@@ -39,12 +42,22 @@ describe('FinOps Governor', () => {
   });
 
   it('dream-schedule skips archived repos and unchanged vault digests with 0 worker spawns', async () => {
-    const filtered = filterActiveDreamTargets([
-      { root: '/Users/gregoryiteen/github/total-recall', brainDir: '/tmp/tr' },
-      { root: '/Users/gregoryiteen/github/ultrachat-ai-powered', brainDir: '/tmp/uc' },
-      { root: '/Users/gregoryiteen/github/chronosphere', brainDir: '/tmp/cs' },
-    ]);
-    expect(filtered.map(t => t.root)).toEqual(['/Users/gregoryiteen/github/total-recall']);
+    const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'finops-registry-'));
+    const registry = path.join(fixture, 'portfolio.json');
+    const active = path.join(fixture, 'active');
+    let filtered;
+    try {
+      fs.writeFileSync(registry, JSON.stringify({ repositories: {
+        active: { lifecycle: 'active' }, archived: { lifecycle: 'archived' },
+        deprecated: { lifecycle: 'deprecated' },
+      } }));
+      filtered = filterActiveDreamTargets([
+        { root: active, brainDir: '/tmp/tr' },
+        { root: path.join(fixture, 'archived'), brainDir: '/tmp/uc' },
+        { root: path.join(fixture, 'deprecated'), brainDir: '/tmp/cs' },
+      ], registry);
+      expect(filtered.map(t => t.root)).toEqual([active]);
+    } finally { fs.rmSync(fixture, { recursive: true, force: true }); }
 
     let state = { version: 2, records: {}, digests: { '/tmp/tr': 'digest-aaa' } };
     const store = { read: () => state, write: (next) => { state = next; } };
