@@ -318,3 +318,6 @@ Architecture decision approved by operator: the new dedicated Payments plugin (t
 | 2026-12-14T04:51:58.779Z | Antigravity | Thoughtfully merged 15 open task(s) from archived sibling project folders into ALL_AUTOMATIONS | Verified zero open tasks lost during one-project-per-repo consolidation |
 
 | 2026-12-14T04:52:12.804Z | Antigravity | 5-Layer Token FinOps Governor & Dream Delta Gates | Added finops-governor.mjs (cost_tier lanes, daily/hourly caps, 24h cooldowns), active-brain + SHA-256 vault delta gates in dream-schedule.mjs; throttled 12 plugin manifests; synced to cloud 100.64.0.1; pushed 22da319. Not yet npm-published. | 156/156 vitest passed |
+- 2026-12-16T03:51:20.310Z — ChatGPT: Align owner release identity for Core SSSS 0.16.0 dependency cohort (147/156; 9 failed scheduler/FinOps tests; release pending; no standalone plugin publication or deployment.)
+- 2026-12-16T04:01:17.981Z — ChatGPT: Make FinOps lifecycle regression independent of live portfolio (156/156 isolated Vitest tests passed; no live workers or automations started)
+- 2026-12-16T04:48:16.629Z — ChatGPT: Verify SSSS 0.17.0 release candidate (Isolated suite; no jobs started; commit and publication pending.)

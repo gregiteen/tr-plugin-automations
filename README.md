@@ -93,3 +93,11 @@ total-recall automations queue prune --apply
 ```
 
 Raw commands this plugin owns: `crontab -l` and `launchctl list`.
+
+## Link Agent Wallet integration — 2026-12-12
+
+Planned payment schedules delegate to the Stripe owner and require explicit scope and budget approval; no direct wallet credential access or unauthorized recurring charges. No payment automation has been enabled.
+
+## December 12 — Payments owner implementation and verified Link approval boundary
+
+Architecture decision approved by operator: the new dedicated Payments plugin (tr-plugin-payments / PAYMENTS_PLUGIN) owns provider-independent purchase requests, policy, approval orchestration and operational settlement state. Stripe remains provider-specific Link execution owner, Auth retains grants, Accounting retains evidence/books, AI Models requests replenishment, Automations schedules only explicitly approved policy. This supersedes earlier Stripe-owned orchestration language. Link native authorization is verified on Mac mini. Payments request/quote and provider approval foundation implemented; no merchant checkout execution, live charge, accounting posting or automatic recharge completed.
