@@ -1,5 +1,25 @@
 # ALL_AUTOMATIONS — Development Plan
 
+## A-030 — full inventory performance (2026-12-17)
+
+Added a regression that refuses full plugin-catalog hashing, while preserving selected-node placement, historical outcome and handled-slot evidence. Updated owner fixtures for the manifest/record contract. Verify all 165 tests, source-scoped and full installed CLI reads, and Storage backup-health. Cloud and MacBook rollout requires a qualified owner release; no scheduling or backup mutation.
+
+## COMPOSE-RECOVERY-04 — owner receipt reconciliation (2026-12-17)
+
+Add optional paired reconciler, strict receipt projection, revision-bound context, scheduler hold/recovery path and fixture regressions. No actual scheduling, production deployment or live profile. CRM composed recovery adapter must use this contract before live acceptance.
+
+## COMPOSE-RECOVERY-03 — correlated invocation identity (2026-12-17)
+
+Add scheduler claim and terminal event identity, strict scheduled context parsing/readback, fresh manual context, child environment propagation and tests including claim write failure/no dispatch. Verify owner suite, actual pinned SSSS record and event, no live schedule or deployment. CRM owner still needs to consume this context and reconcile exact receipts with restricted credentials.
+
+## COMPOSE-RECOVERY-02 — approved execution deadlines (2026-12-17)
+
+Implement CLI option, persisted validation, idempotent schedule updates, outer timeout projection, manifest metadata and fixtures for legacy, changed, invalid and timed-out bindings. Verify entire owner suite and plugin check. No live scheduling or deployment.
+
+## COMPOSE-RECOVERY-01 — pre-dispatch checkpoint (2026-12-17)
+
+Test the new boundary against the pinned Core SSSS store, including persisted pre-dispatch state, failed checkpoint/no execution, interrupted final save/no same-slot replay, and ordinary bound/manifest task outcomes. Run owner quality gates. Keep deployed scheduler and live bindings unchanged; next integrate private input and owner-specific receipt reconciliation.
+
 ## Scheduled timeout follow-up
 
 1. Cover the runner reporting a timeout after emitting successful JSON and returning child exit 0.

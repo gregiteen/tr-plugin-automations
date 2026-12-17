@@ -2,7 +2,7 @@
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
   "id": "automations",
   "name": "Automations",
-  "version": "1.4.17",
+  "version": "1.4.18",
   "description": "Run scheduled plugin tasks and inspect automation sources, triggers, observed outcomes and coverage across the mesh.",
   "author": "Total Recall",
   "license": "MIT",
@@ -138,13 +138,25 @@
             "label": "Local five-field cron",
             "type": "string",
             "required": true
+          },
+          {
+            "name": "timeoutMs",
+            "flag": "--timeout-ms",
+            "label": "Approved child timeout in milliseconds (1000–585000)",
+            "type": "number"
+          },
+          {
+            "name": "reconcile",
+            "flag": "--reconcile",
+            "label": "Separate approved read-only recovery command",
+            "type": "string"
           }
         ]
       },
       {
         "name": "run",
         "description": "Run a bound composed command on demand",
-        "timeout_ms": 125000,
+        "timeout_ms": 600000,
         "effect": "write",
         "output": "json",
         "args": [

@@ -205,6 +205,34 @@ it('projects only locally owned MetaHarness process status and timing', async ()
   expect(JSON.stringify(result)).not.toContain('private');
 });
 
+it('reads declared schedules and real historical outcomes without hashing the installed plugin catalog', async () => {
+  const manifest = { name: 'Fixture', tasks: [{ command: 'backup', schedule: '0 19 * * *', placement: 'selected-node' }] };
+  const calls = [];
+  const plugin = { id: 'fixture', valid: true, manifest };
+  const ctx = { node_id: 'n', projectRoot: '/fixture', home: '/fixture', brains: [{ brainDir: '/fixture/global' }],
+    modules: {
+      'plugin-loader': { discoverPlugins: () => [plugin] },
+      'plugin-state': { pluginActivation: () => ({ enabled: true }) },
+      'plugin-store': {
+        listInstalledPlugins: () => { throw new Error('Full plugin hashing is not required for schedule inventory'); },
+        readPluginRecord: value => {
+          calls.push(value.id);
+          return { task_nodes: { backup: 'n' }, task_runs: { backup: '2026-12-15T19:00' } };
+        },
+      },
+      'ssss-operation-service': { listVfsEvents: async () => [{
+        timestamp: '2026-12-15T19:01:00Z',
+        payload: { kind: 'plugin.task_run', plugin_id: 'fixture', command: 'backup', slot: '2026-12-15T19:00', ok: false, exit_code: 1 }
+      }] },
+    },
+  };
+  const [row] = await (await sourceAdapters(ctx))['plugin-tasks']();
+  expect(calls).toEqual(['fixture']);
+  expect(row).toMatchObject({ placement_state: 'selected', selected_node: 'n', enabled: true,
+    last_handled_slot: '2026-12-15T19:00', last_run: { state: 'failed', exit_code: 1 },
+    last_handled_outcome: { state: 'failed', exit_code: 1 } });
+});
+
 it('shows only the requested failed receipt and prefers newer evidence across brains', async () => {
   const receiptId = recordId('n', 'plugin-tasks', 'example:refresh');
   const event = (command, timestamp, output_tail) => ({
@@ -215,9 +243,12 @@ it('shows only the requested failed receipt and prefers newer evidence across br
   const options = {
     node_id: 'n',
     projectRoot: '/fixture',
+    home: '/fixture',
     brains: [{ brainDir: '/fixture/global' }, { brainDir: '/fixture/project' }],
     modules: {
-      'plugin-store': { listInstalledPlugins: () => [{ id: 'example', tasks: [{ command: 'refresh' }, { command: 'watch' }] }] },
+      'plugin-loader': { discoverPlugins: () => [{ id: 'example', valid: true, manifest: { name: 'Example', tasks: [{ command: 'refresh' }, { command: 'watch' }] } }] },
+      'plugin-state': { pluginActivation: () => ({ enabled: true }) },
+      'plugin-store': { readPluginRecord: () => ({}) },
       'ssss-operation-service': {
         listVfsEvents: ({ vaultRoot }) => vaultRoot.includes('global')
           ? [event('refresh', '2026-11-09T19:00:00Z', 'Generator failed\nAuthorization: fake'),
@@ -346,7 +377,9 @@ it('lists the dream task with its newest real outcome across local brains', asyn
   const adapters = await sourceAdapters({ node_id: 'local', projectRoot: '/isolated',
     home: '/isolated', brains: [{ brainDir: '/global' }, { brainDir: '/project' }],
     modules: {
-      'plugin-store': { listInstalledPlugins: () => [{ ...manifest, tasks: [{ ...task, last_run: '2026-11-09T03:40' }], activation: { enabled: true } }] },
+      'plugin-loader': { discoverPlugins: () => [{ id: manifest.id, valid: true, manifest }] },
+      'plugin-state': { pluginActivation: () => ({ enabled: true }) },
+      'plugin-store': { readPluginRecord: () => ({ task_runs: { [task.command]: '2026-11-09T03:40' } }) },
       'ssss-operation-service': { listVfsEvents: async ({ vaultRoot }) => vaultRoot.startsWith('/global')
         ? [event('2026-11-09T03:42:00Z', false, 7), event('2026-11-07T03:42:00Z', true, 0)]
         : [event('2026-11-08T03:42:00Z', true, 0)] },

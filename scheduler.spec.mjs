@@ -177,21 +177,133 @@ describe('runDuePluginTasks', () => {
       stderr_tail: '[credential diagnostic omitted]\nPublisher process failed',
     });
     const events = [];
+    let record = {};
     const [entry] = await run(new Date(2026, 8, 22, 12, 12), {
       bindings: () => [{ name: 'publisher', id: 'binding-test', schedule: '*/10 * * * *', createdAt: new Date(2026, 8, 22, 12, 5) }],
       core: {
         ...core(),
         discoverPlugins: () => [plugin],
         pluginExecutionEnabled: () => true,
-        readPluginRecord: () => ({}),
-        patchPluginRecord: async () => {},
+        readPluginRecord: () => record,
+        patchPluginRecord: async (_, changes) => { record = { ...record, ...changes }; },
         vaultForPluginsDir: () => root,
         appendVfsEvent: async (_, event) => { events.push(event); },
         runPluginCommand: async () => ({ ok: false, exitCode: 7, stdout: output, output }),
       },
     });
     expect(entry).toMatchObject({ exitCode: 7, tail: 'Composed command exited with code 7 | [credential diagnostic omitted] | Publisher process failed' });
-    expect(events[0].output_tail).toBe('Composed command exited with code 7\n[credential diagnostic omitted]\nPublisher process failed');
+    expect(events[0]).toMatchObject({kind: 'plugin.task_claim', run_id: entry.run_id, run_month: '2026-09'});
+    expect(events[1]).toMatchObject({kind: 'plugin.task_run', run_id: entry.run_id, run_month: '2026-09'});
+    expect(events[1].output_tail).toBe('Composed command exited with code 7\n[credential diagnostic omitted]\nPublisher process failed');
+  });
+
+  it('checkpoints composed slots in the actual SSSS store before dispatch and does not replay after an interrupted final save', async () => {
+    const plugin = realCore.discoverPlugins(root).find(p => p.id === 'ticker');
+    const binding = { name: 'fixture', id: 'binding-test', schedule: '*/10 * * * *', createdAt: new Date(2026, 8, 22, 12, 5) };
+    // Use the isolated ticker record as the backing store for the synthetic Automations binding.
+    const automation = { ...plugin, id: 'automations', manifest: { ...plugin.manifest, tasks: [{ command: 'unused', schedule: '0 0 * * *' }] } };
+    let patchCalls = 0;
+    let dispatches = 0;
+    const actual = {
+      ...core(),
+      discoverPlugins: () => [automation],
+      pluginExecutionEnabled: () => true,
+      readPluginRecord: () => realCore.readPluginRecord(plugin),
+      ensurePluginRecord: () => realCore.ensurePluginRecord(plugin),
+      patchPluginRecord: async (_, patch) => {
+        patchCalls++;
+        if (patchCalls === 2) throw new Error('fixture final save interrupted');
+        return realCore.patchPluginRecord(plugin, patch);
+      },
+      runPluginCommand: async (_, opts) => {
+        dispatches++;
+        const saved = realCore.readPluginRecord(plugin);
+        expect(saved.task_runs['run binding-test']).toBe('2026-09-22T12:10');
+        expect(saved.task_outcomes['run binding-test'].handled).toMatchObject({ slot: '2026-09-22T12:10', state: 'review', exit_code: null, run_id: opts.args.at(-1), run_month: '2026-09' });
+        expect(opts.args.slice(0, 2)).toEqual(['binding-test', '--scheduled-run-id']);
+        const { listVfsEvents } = await import(path.join(PACKAGE_ROOT, 'src/core/ssss-operation-service.mjs'));
+        const events = await listVfsEvents({ vaultRoot: realCore.vaultForPluginsDir(plugin.pluginsDir) });
+        expect(events.map(event => event.payload)).toContainEqual(expect.objectContaining({ kind: 'plugin.task_claim', run_id: opts.args.at(-1), slot: '2026-09-22T12:10' }));
+        return { ok: true, exitCode: 0, output: '' };
+      },
+    };
+    const options = { core: actual, bindings: () => [binding] };
+    const [entry] = await run(new Date(2026, 8, 22, 12, 12), options);
+    expect(entry.ok).toBe(true);
+    expect(realCore.readPluginRecord(plugin).task_outcomes['run binding-test'].handled.state).toBe('review');
+    expect(await run(new Date(2026, 8, 22, 12, 13), options)).toEqual([]);
+    expect(dispatches).toBe(1);
+  });
+
+  it('refuses composed dispatch if the checkpoint fails or cannot be read back', async () => {
+    const plugin = { id: 'automations', valid: true, manifest: { tasks: [{ command: 'unused', schedule: '0 0 * * *' }] } };
+    const binding = { name: 'fixture', id: 'binding-test', schedule: '*/10 * * * *', createdAt: new Date(2026, 8, 22, 12, 5) };
+    for (const patchPluginRecord of [async () => { throw new Error('fixture unavailable'); }, async () => {}]) {
+      const [entry] = await run(new Date(2026, 8, 22, 12, 12), {
+        bindings: () => [binding],
+        core: {
+          ...core(), discoverPlugins: () => [plugin], pluginExecutionEnabled: () => true,
+          readPluginRecord: () => ({}), patchPluginRecord,
+          runPluginCommand: async () => { throw new Error('must not dispatch'); },
+        },
+      });
+      expect(entry).toMatchObject({ ok: false, tail: 'Composed slot checkpoint unavailable; no dispatch' });
+    }
+  });
+
+  it('refuses a composed dispatch when the claim event cannot be recorded', async () => {
+    const plugin = { id: 'automations', valid: true, manifest: { tasks: [{ command: 'unused', schedule: '0 0 * * *' }] } };
+    const binding = { name: 'fixture', id: 'binding-test', schedule: '*/10 * * * *', createdAt: new Date(2026, 8, 22, 12, 5) };
+    let record = {}, dispatches = 0;
+    const [entry] = await run(new Date(2026, 8, 22, 12, 12), {
+      bindings: () => [binding], core: {
+        ...core(), discoverPlugins: () => [plugin], pluginExecutionEnabled: () => true,
+        readPluginRecord: () => record, patchPluginRecord: async (_, changes) => { record = {...record, ...changes}; },
+        vaultForPluginsDir: () => root, appendVfsEvent: async () => { throw new Error('fixture claim write failed'); },
+        runPluginCommand: async () => { dispatches++; return {ok: true}; },
+      },
+    });
+    expect(entry).toMatchObject({ok: false, tail: 'Composed slot checkpoint unavailable; no dispatch'});
+    expect(dispatches).toBe(0);
+    expect(record.task_outcomes['run binding-test'].handled.state).toBe('review');
+  });
+
+  it('holds subsequent composed slots until separate reconciliation proves the original run', async () => {
+    const plugin = { id: 'automations', valid: true, manifest: { tasks: [{ command: 'unused', schedule: '0 0 * * *' }] } };
+    const binding = { name: 'fixture', id: 'binding-test', schedule: '*/10 * * * *', createdAt: new Date(2026, 8, 22, 12, 5), recovery: {name:'recover',source:'/fixture/recover.mjs',digest:'a'.repeat(64)} };
+    let record = {}, recovery = 'not_observed';
+    const events = [], dispatch = [];
+    const options = {bindings:()=>[binding], core:{
+      ...core(), discoverPlugins:()=>[plugin], pluginExecutionEnabled:()=>true,
+      readPluginRecord:()=>record, patchPluginRecord:async(_,changes)=>{record={...record,...changes};},
+      vaultForPluginsDir:()=>root, appendVfsEvent:async(_,e)=>{events.push(e);},
+      runPluginCommand:async(_,opts)=>{
+        dispatch.push(opts.args);
+        if (opts.args[1] !== '--reconcile-run-id') return {ok:false, exitCode:1, output:'fixture interruption'};
+        const run_id = opts.args[2];
+        const reconciliation = recovery === 'recorded' ? {state:'recorded',count:1,activity_id:'0d0194ccf851492dbe06b9d89e2df7bb',http_status:200} : {state:recovery,count: recovery==='multiple'?2:0};
+        return {ok:true,exitCode:0,stdout:JSON.stringify({ok:true,run_id,run_month:'2026-09',reconciliation})};
+      },
+    }};
+    const [failed] = await run(new Date(2026,8,22,12,12), options);
+    expect(failed.ok).toBe(false);
+    const runId=failed.run_id;
+    expect(dispatch).toEqual([['binding-test','--scheduled-run-id',runId]]);
+    const [absent] = await run(new Date(2026,8,22,12,13),options);
+    expect(absent).toMatchObject({needsReview:true,reconciliation:{state:'not_observed'},run_id:runId});
+    expect(await run(new Date(2026,8,22,12,14),options)).toEqual([]);
+    recovery='multiple';
+    expect((await run(new Date(2026,8,22,12,22),options))[0]).toMatchObject({needsReview:true,reconciliation:{state:'multiple'},slot:'2026-09-22T12:10'});
+    expect(record.task_runs['run binding-test']).toBe('2026-09-22T12:10');
+    recovery='recorded';
+    const [resolved]=await run(new Date(2026,8,22,12,28),options);
+    expect(resolved).toMatchObject({ok:true,outcome:'reconciled',run_id:runId});
+    expect(record.task_outcomes['run binding-test'].handled).toMatchObject({state:'success',run_id:runId});
+    expect(dispatch.slice(1)).toEqual(Array(3).fill(['binding-test','--reconcile-run-id',runId]));
+    expect(events).toContainEqual(expect.objectContaining({kind:'plugin.task_reconciliation',run_id:runId,evidence:expect.objectContaining({state:'recorded'})}));
+    await run(new Date(2026,8,22,12,32),options);
+    expect(dispatch.at(-1)[1]).toBe('--scheduled-run-id');
+    expect(dispatch.at(-1)[2]).not.toBe(runId);
   });
 
   it('records an explicit review outcome and avoids retrying a timed-out command', async () => {

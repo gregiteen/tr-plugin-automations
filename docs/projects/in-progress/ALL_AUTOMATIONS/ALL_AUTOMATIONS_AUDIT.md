@@ -1,5 +1,25 @@
 # ALL_AUTOMATIONS — Audit
 
+## A-030 — full inventory performance (2026-12-17)
+
+The local full inventory and plugin-tasks source exceeded the 60 s runner limit; all seven other sources completed in under two seconds. Full installed-plugin hashing alone took 28.493 s on the Mini, while replaying 1.43 million global SSSS events took 3.989 s. Compact schedule projection returned 36 records in 586 ms. The inventory needs validated declarations and task records, not unrelated installed-byte hashes.
+
+## COMPOSE-RECOVERY-04 — owner receipt reconciliation (2026-12-17)
+
+Prior composed checkpoints preserve correlation but no owner recovery command is bound. The scheduler discards child stdout; unconfirmed outcomes can be replaced by later slots. Owner recovery must use a separately registered read command, pinned at schedule approval, and never call the original execution adapter.
+
+## COMPOSE-RECOVERY-03 — correlated invocation identity (2026-12-17)
+
+The existing pre-dispatch checkpoint consumes the slot but lacks an invocation ID, and later slots can replace its provisional review. CRM receipts require an exact run UUID and UTC month. Core runner supports explicit argv, but correlation metadata must not become authorization or carry seller data.
+
+## COMPOSE-RECOVERY-02 — approved execution deadlines (2026-12-17)
+
+COMPOSE-RECOVERY-02: binding runner hardcodes 110000 ms; scheduled outer run limit is 125000 ms. Longer owner-approved composed operations cannot finish. Binding args are stored as JSON and are unsuitable for private input. Avoid a generic Auth secret broker: private inputs must be resolved in the authorized composed owner, not passed as stored argv or copied into diagnostics.
+
+## COMPOSE-RECOVERY-01 — pre-dispatch checkpoint (2026-12-17)
+
+GRO integration audit: scheduled composed bindings persist their handled slot after dispatch. A daemon interruption can replay the same slot despite an external operation having committed. Core 3.52.27 patchPluginRecord persists via patchVfsDocument; it is not a compare-and-swap. Scope the initial repair to composed bindings on the single scheduler; no distributed exactly-once guarantee.
+
 ## Scheduled timeout follow-up (2026-12-01)
 
 | Finding | Priority | Evidence | Disposition |

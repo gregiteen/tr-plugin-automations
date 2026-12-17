@@ -1,5 +1,25 @@
 # ALL_AUTOMATIONS — Architecture
 
+## A-030 — full inventory performance (2026-12-17)
+
+Both inventory modes use discoverPlugins, pluginActivation and readPluginRecord for schedule metadata. Full mode still replays SSSS events through the Core owner and preserves event-based ordering. Compact mode uses the existing scheduler outcome projection. Dynamic composed bindings remain included; no scheduler state or authorization changes.
+
+## COMPOSE-RECOVERY-04 — owner receipt reconciliation (2026-12-17)
+
+Project recovery policy through existing asTasks and checkpoint fields; hash the persisted binding revision, including both approved source digests. Scheduler calls the owner runner's distinct reconcile path for an existing invocation. Persist limited evidence and an SSSS reconciliation event. No generic secret brokerage or raw CRM payload; no cross-node exactly-once guarantee. Recovery risk metadata is operator-approved code, not sandbox enforcement.
+
+## COMPOSE-RECOVERY-03 — correlated invocation identity (2026-12-17)
+
+Reuse SSSS plugin record and appendVfsEvent; the claim event retains historical run identity even after a later slot replaces its projection. Pass scheduled UUID and claim month through explicitly validated scheduler CLI arguments and verify against the current provisional record before execution. Child environment contains only correlation fields, not authority. No new store, credential access, cross-node CAS or business result persistence.
+
+## COMPOSE-RECOVERY-02 — approved execution deadlines (2026-12-17)
+
+Extend existing binding v1 with optional timeout_ms, validating on create/read and projecting it through asTasks. Keep backward compatibility for absent field. Runner uses the saved timeout, not ambient or per-run overrides. Auth resolution remains in the owning composed command; a separate permissioned private input/run context contract is required before CRM scheduling.
+
+## COMPOSE-RECOVERY-01 — pre-dispatch checkpoint (2026-12-17)
+
+Use the existing task_runs and task_outcomes projections through Core patchPluginRecord, read back exact slot and provisional outcome before dispatch. No separate ledger, scheduler or raw vault edits. Preserve prior observed latest outcome until dispatch completes. An interrupted checkpoint is review, not successful execution. This single-daemon checkpoint does not provide concurrent distributed claims, or settle a CRM receipt.
+
 ## Scheduled timeout follow-up
 
 The scheduler writes the effective exit code to the existing VFS event and retains the child exit code on timeout. Inventory uses the stored timeout flag to normalize earlier events and exposes the child status in the local failure receipt. The single-record CLI scopes collection to the source encoded in the ID.

@@ -1,5 +1,25 @@
 # ALL_AUTOMATIONS — Product Requirements
 
+## A-030 — full inventory performance (2026-12-17)
+
+Full and compact schedule inventory must use the same owner-backed manifest, activation, placement and run-marker discovery. Full inventory retains historical SSSS event outcomes, exact handled-slot matching and terminal-only failure receipt controls. It must not hash unrelated plugin payloads or infer backup success.
+
+## COMPOSE-RECOVERY-04 — owner receipt reconciliation (2026-12-17)
+
+Opt-in schedule --reconcile <registered-read-command>. Same approved nonsecret arguments and original invocation context; independent source/digest verification. Bind recovery to the exact persisted binding revision. For uncertain scheduled outcomes, attempt lookup at most every five minutes; hold new slots until one matching successful receipt is observed. Empty, multiple, invalid, unavailable or failed receipts remain review; never replay. Legacy bindings unchanged.
+
+## COMPOSE-RECOVERY-03 — correlated invocation identity (2026-12-17)
+
+Generate a new invocation UUID before each scheduled composed dispatch; persist it with the checkpoint, confirm readback, append a canonical pre-dispatch claim event, and retain the same UUID and UTC claim month in the terminal event. A manually invoked binding gets a fresh UUID. Pass only nonsecret correlation metadata to the registered command; never trust ambient run IDs, and do not replay composed executions automatically.
+
+## COMPOSE-RECOVERY-02 — approved execution deadlines (2026-12-17)
+
+Allow explicit per-binding child timeout in milliseconds, positive integer 1000–585000, default 110000 for existing bindings. A changed deadline requires a schedule update. Reject invalid persisted values and run-time override flags. Scheduler outer timeout equals the approved child budget plus 15000 ms; on-demand manifest ceiling is 600000 ms, the pinned host validator maximum (including the 15000 ms runner allowance). No new secret access or private data stored.
+
+## COMPOSE-RECOVERY-01 — pre-dispatch checkpoint (2026-12-17)
+
+Before a composed binding dispatch, persist and verify its selected slot in the existing SSSS plugin record with a review outcome indicating uncertain execution. If persistence/readback fails, do not dispatch. A restart must not automatically replay that slot. Successful/failed actual results replace the provisional outcome; later independent slots are unchanged. Preserve routine manifest tasks and operator-approved retry policy.
+
 ## Scheduled timeout follow-up
 
 - Record a task deadline as a failure with effective exit code 124. Preserve the child exit code in its local failure receipt.

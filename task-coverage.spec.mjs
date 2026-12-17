@@ -24,11 +24,12 @@ it.each([
 });
 
 it('reads canonical placements through the owner without modifying records or the plugin description', async () => {
-  const discovered = { id: plugin.id, pluginsDir: '/fixture/plugins', scope: 'global' };
+  const discovered = Object.freeze({ id: plugin.id, valid: true, manifest: Object.freeze({ name: 'Fixture', tasks: [task] }), pluginsDir: '/fixture/plugins', scope: 'global' });
   const readPluginRecord = vi.fn(() => ({ task_nodes: { check: 'node-a' } }));
-  const adapters = await sourceAdapters({ node_id: 'n', projectRoot: '/fixture', brains: [], modules: {
-    'plugin-store': { listInstalledPlugins: () => [Object.freeze(plugin)], readPluginRecord },
+  const adapters = await sourceAdapters({ node_id: 'n', projectRoot: '/fixture', home: '/fixture', brains: [], modules: {
+    'plugin-store': { readPluginRecord },
     'plugin-loader': { discoverPlugins: () => [discovered] },
+    'plugin-state': { pluginActivation: () => ({ enabled: true }) },
     'ssss-operation-service': { listVfsEvents: () => [] },
   } });
   expect((await adapters['plugin-tasks']())[0]).toMatchObject({ selected_node: 'node-a', placement_state: 'selected' });
@@ -58,8 +59,10 @@ const event = (slot, ok, at, extra = {}) => ({ timestamp: at, payload: {
   kind: 'plugin.task_run', plugin_id: 'fixture', command: 'check', slot, ok, exit_code: ok ? 0 : 9, ...extra,
 } });
 async function outcomes(events, last_run = marker) {
-  const adapters = await sourceAdapters({ node_id: 'n', projectRoot: '/fixture', brains: [{ brainDir: '/fixture/global' }, { brainDir: '/fixture/project' }], modules: {
-    'plugin-store': { listInstalledPlugins: () => [{ ...plugin, tasks: [{ ...task, placement: 'per-node', last_run }] }] },
+  const adapters = await sourceAdapters({ node_id: 'n', projectRoot: '/fixture', home: '/fixture', brains: [{ brainDir: '/fixture/global' }, { brainDir: '/fixture/project' }], modules: {
+    'plugin-loader': { discoverPlugins: () => [{ id: plugin.id, valid: true, manifest: { name: 'Fixture', tasks: [{ ...task, placement: 'per-node' }] } }] },
+    'plugin-state': { pluginActivation: () => ({ enabled: true }) },
+    'plugin-store': { readPluginRecord: () => ({ task_runs: { check: last_run } }) },
     'ssss-operation-service': { listVfsEvents: ({ vaultRoot }) => events[vaultRoot.includes('/global') ? 0 : 1] || [] },
   } });
   return (await adapters['plugin-tasks']())[0];
