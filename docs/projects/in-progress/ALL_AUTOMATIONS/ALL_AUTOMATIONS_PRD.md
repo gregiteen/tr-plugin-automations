@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Product Requirements
 
+## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
+
+Release acceptance requires exact private source, installed digest, activation and actual source-specific CLI readback on each authorized node. Preserve existing schedule enablement, owner receipts and cloud-only memory-mode restrictions. No inventory read may start jobs or expand authorization. Reviewed installed drift must be replaced only via the Core owner with prior source retention and exact hash/provenance checks.
+
 ## A-030 — full inventory performance (2026-12-17)
 
 Full and compact schedule inventory must use the same owner-backed manifest, activation, placement and run-marker discovery. Full inventory retains historical SSSS event outcomes, exact handled-slot matching and terminal-only failure receipt controls. It must not hash unrelated plugin payloads or infer backup success.

@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Audit
 
+## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
+
+Private release 1.4.18 commit cc53a592059bcb43f171d638ab7d2a1dd01bdc0f confirmed on origin/main; 165/165 tests and two clean-source quality gates passed. Mini live schedule source 4.687s, full inventory 8.700s/1285 records, Storage backup-health 7.135s. MacBook installed the exact revision, retained prior source and compiled surfaces, but Automations remains inactive and stale Core 3.52.25 server returns instructions HTTP 500; server ensure refused outside LaunchAgent. Cloud 1.4.14 replacement refused because of installed hash drift. All 86 inspected regular nondependency files match owner history (50 current, 36 historical). No unknown files found in that inspected set. Core guarded replacement source is documented in TOTAL_RECALL_LAUNCH_PLAN; not yet released.
+
 ## A-030 — full inventory performance (2026-12-17)
 
 The local full inventory and plugin-tasks source exceeded the 60 s runner limit; all seven other sources completed in under two seconds. Full installed-plugin hashing alone took 28.493 s on the Mini, while replaying 1.43 million global SSSS events took 3.989 s. Compact schedule projection returned 36 records in 586 ms. The inventory needs validated declarations and task records, not unrelated installed-byte hashes.

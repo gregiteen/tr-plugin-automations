@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Architecture
 
+## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
+
+Release 1.4.18 aligns package, lock, plugin and skill versions and consolidates COMPOSE-RECOVERY-01–04 with A-030 inventory projection. Core owns source pinning and guarded replacement, not scheduler logic. A copied installed plugin is independent of its owner checkout; stale server, activation and source revision are separate observations. Retain historical event replay and original failure evidence; no duplicate scheduler or daemon.
+
 ## A-030 — full inventory performance (2026-12-17)
 
 Both inventory modes use discoverPlugins, pluginActivation and readPluginRecord for schedule metadata. Full mode still replays SSSS events through the Core owner and preserves event-based ordering. Compact mode uses the existing scheduler outcome projection. Dynamic composed bindings remain included; no scheduler state or authorization changes.

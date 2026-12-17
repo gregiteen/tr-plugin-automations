@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Development Plan
 
+## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
+
+A-030 source and Mini live acceptance complete; 1.4.18 privately published and MacBook copied install verified. Remaining: qualify Core reviewed-replacement installer (six focused tests passed; previous broader suite had two provisioning timeouts), deploy exact source to cloud retaining prior directory, repair MacBook server through its actual owner without starting local daemon, and verify read-only inventory and backup-health on both. Production backup recovery remains Storage-owned; do not run the failed job to manufacture a success.
+
 ## A-030 — full inventory performance (2026-12-17)
 
 Added a regression that refuses full plugin-catalog hashing, while preserving selected-node placement, historical outcome and handled-slot evidence. Updated owner fixtures for the manifest/record contract. Verify all 165 tests, source-scoped and full installed CLI reads, and Storage backup-health. Cloud and MacBook rollout requires a qualified owner release; no scheduling or backup mutation.
