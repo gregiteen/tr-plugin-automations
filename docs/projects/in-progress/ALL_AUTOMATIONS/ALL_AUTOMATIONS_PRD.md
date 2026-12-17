@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Product Requirements
 
+## Queue reset and safe-resume requirements — 2026-12-17
+
+Before future scheduler activation, require an explicit operator-approved resume preview, skip historical missed schedule slots by default, bound concurrent execution and cost, and prohibit automatic replay of this operator-archived backlog. Preserve original task evidence; recover useful work only against current code and explicit approval. These are acceptance requirements, not implemented safeguards.
+
 ## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
 
 Release acceptance requires exact private source, installed digest, activation and actual source-specific CLI readback on each authorized node. Preserve existing schedule enablement, owner receipts and cloud-only memory-mode restrictions. No inventory read may start jobs or expand authorization. Reviewed installed drift must be replaced only via the Core owner with prior source retention and exact hash/provenance checks.

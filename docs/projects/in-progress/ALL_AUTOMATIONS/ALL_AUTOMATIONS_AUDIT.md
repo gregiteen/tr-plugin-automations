@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Audit
 
+## Queue reset and safe-resume requirements — 2026-12-17
+
+Queue reset verified 2026-12-17: 85 pending records and one abandoned in-progress MacBook lesson-review archived using owner cancellation, with original body/payload evidence hashes preserved. Mini 54 lesson audits, 26 CLI curation, 4 rule compaction; cloud 1 onboarding. 636 lesson references, 629 distinct by brain binding. MacBook zero-byte orphan lock had no open descriptor or owner PID and matched the task filename hash; SSSS owner protocol recovered it after preserving a copy. No jobs dispatched.
+
 ## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
 
 Private release 1.4.18 commit cc53a592059bcb43f171d638ab7d2a1dd01bdc0f confirmed on origin/main; 165/165 tests and two clean-source quality gates passed. Mini live schedule source 4.687s, full inventory 8.700s/1285 records, Storage backup-health 7.135s. MacBook installed the exact revision, retained prior source and compiled surfaces, but Automations remains inactive and stale Core 3.52.25 server returns instructions HTTP 500; server ensure refused outside LaunchAgent. Cloud 1.4.14 replacement refused because of installed hash drift. All 86 inspected regular nondependency files match owner history (50 current, 36 historical). No unknown files found in that inspected set. Core guarded replacement source is documented in TOTAL_RECALL_LAUNCH_PLAN; not yet released.

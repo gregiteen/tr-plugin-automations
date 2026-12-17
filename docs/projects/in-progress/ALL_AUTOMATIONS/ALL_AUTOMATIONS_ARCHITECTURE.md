@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Architecture
 
+## Queue reset and safe-resume requirements — 2026-12-17
+
+Operational reset uses the existing Core cancelTask expected-status VFS transition, preserving archived envelopes in place; no second queue or scheduler. Exact abandoned MacBook lock recovered through installed SSSS withFileLock protocol with verified age and identity after copying evidence outside the runnable queue. Do not generalize a seven-day threshold to active locks. Memory-only cloud restriction and local daemon inactivity remain unchanged.
+
 ## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
 
 Release 1.4.18 aligns package, lock, plugin and skill versions and consolidates COMPOSE-RECOVERY-01–04 with A-030 inventory projection. Core owns source pinning and guarded replacement, not scheduler logic. A copied installed plugin is independent of its owner checkout; stale server, activation and source revision are separate observations. Retain historical event replay and original failure evidence; no duplicate scheduler or daemon.

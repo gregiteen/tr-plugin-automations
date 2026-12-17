@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Development Plan
 
+## Queue reset and safe-resume requirements — 2026-12-17
+
+Queue cleanup and abandoned MacBook lock recovery completed. Next implement and test explicit resume admission, missed-slot skip, bounded execution, and archived-work suppression; review current-code relevance of saved evidence before any manual reintroduction. Prioritize Core, SSSS, Auth and Project Manager. No scheduler activation until the new safeguards are verified. Offline/unconfigured devices remain outside verified coverage.
+
 ## A-030 — release and fleet acceptance (2026-12-17 22:37 UTC)
 
 A-030 source and Mini live acceptance complete; 1.4.18 privately published and MacBook copied install verified. Remaining: qualify Core reviewed-replacement installer (six focused tests passed; previous broader suite had two provisioning timeouts), deploy exact source to cloud retaining prior directory, repair MacBook server through its actual owner without starting local daemon, and verify read-only inventory and backup-health on both. Production backup recovery remains Storage-owned; do not run the failed job to manufacture a success.
