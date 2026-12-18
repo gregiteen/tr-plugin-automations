@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Development Plan
 
+## SAFE-RESUME-01 — missed-slot skip and resume preview (2026-12-18)
+
+Add `isMissedSlot`, `missedSlotPolicy`, the scheduler skip branch with a recorded skip event, `resumeScheduler`, the `automations resume` CLI subcommand and manifest entry, the inventory `skipped` state, owner README/skill text and scheduler/CLI specs. Verify `npm test` and `code-quality plugin-check`, then run a read-only `resume` preview against this node's plugin records.
+
 ## Queue reset and safe-resume requirements — 2026-12-17
 
 Queue cleanup and abandoned MacBook lock recovery completed. Next implement and test explicit resume admission, missed-slot skip, bounded execution, and archived-work suppression; review current-code relevance of saved evidence before any manual reintroduction. Prioritize Core, SSSS, Auth and Project Manager. No scheduler activation until the new safeguards are verified. Offline/unconfigured devices remain outside verified coverage.

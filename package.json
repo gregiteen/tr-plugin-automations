@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
-    "total-recall-brain": "3.52.28",
+    "total-recall-brain": "3.52.29",
     "vitest": "^4.1.10"
   },
   "license": "MIT",
@@ -39,10 +39,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@gregiteen/ssss-cli": "0.17.0"
+    "@gregiteen/ssss-cli": "0.18.0"
   },
   "overrides": {
-    "@ssss/cli": "npm:@gregiteen/ssss-cli@0.17.0",
-    "@gregiteen/ssss-cli": "0.17.0"
+    "@ssss/cli": "npm:@gregiteen/ssss-cli@0.18.0",
+    "@gregiteen/ssss-cli": "0.18.0"
   }
 }

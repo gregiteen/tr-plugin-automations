@@ -167,3 +167,26 @@ it('queue prune exposes owner failures and does not report success', async () =>
   expect(result.ok).toBe(false);
   expect(setExitCode).toHaveBeenCalledWith(1);
 });
+
+it('resume previews by default and delegates apply and latest to the scheduler owner', async () => {
+  expect(parseArgs(['resume'])).toEqual({ command: 'resume', apply: false, latest: false });
+  expect(parseArgs(['node', 'cli', 'automations', 'resume', '--apply', '--latest', '--json'])).toEqual({ command: 'resume', apply: true, latest: true });
+  expect(() => parseArgs(['resume', '--bogus'])).toThrow('Unknown option');
+  const resume = vi.fn(async (options) => ({ ok: true, applied: options.apply === true, tasks: [], core: options.core }));
+  const core = { discoverPlugins: () => [] };
+  const write = vi.fn(), setExitCode = vi.fn();
+  const deps = { packageRoot: '/fixture', core, resume, write, setExitCode };
+  expect(await run(['resume'], deps)).toMatchObject({ ok: true, applied: false });
+  expect(await run(['resume', '--apply'], deps)).toMatchObject({ ok: true, applied: true, core });
+  expect(await run(['resume', '--apply', '--latest', '--json'], deps)).toMatchObject({ ok: true, applied: true });
+  expect(resume.mock.calls.map(c => [c[0].apply, c[0].latest])).toEqual([[false, false], [true, false], [true, true]]);
+  expect(resume.mock.calls.every(c => c[0].core === core)).toBe(true);
+  expect(setExitCode).not.toHaveBeenCalled();
+});
+it('resume reports owner failure and exposes a non-zero exit code', async () => {
+  const setExitCode = vi.fn();
+  const result = await run(['resume', '--apply'], { packageRoot: '/fixture', write: () => {}, setExitCode,
+    core: {}, resume: async () => ({ ok: false, error: 'fixture failure' }) });
+  expect(result.ok).toBe(false);
+  expect(setExitCode).toHaveBeenCalledWith(1);
+});

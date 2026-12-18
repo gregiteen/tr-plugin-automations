@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Product Requirements
 
+## SAFE-RESUME-01 — missed slots and operator-approved resume (2026-12-18)
+
+Before scheduler activation, the scheduler skips a historical missed schedule slot by default (more than 15 minutes late): it advances the handled marker and records a `skipped` (`missed-slot`) outcome instead of replaying it. `automations resume` previews missed slots and the planned action; `--apply` advances stale markers without running anything; `--latest` runs the latest missed slot once. An operator-archived backlog is never replayed automatically. Execution stays sequential and the FinOps gate bounds cost. This implements the safeguards named in the 2026-12-17 queue-reset requirements.
+
 ## Queue reset and safe-resume requirements — 2026-12-17
 
 Before future scheduler activation, require an explicit operator-approved resume preview, skip historical missed schedule slots by default, bound concurrent execution and cost, and prohibit automatic replay of this operator-archived backlog. Preserve original task evidence; recover useful work only against current code and explicit approval. These are acceptance requirements, not implemented safeguards.

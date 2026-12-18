@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Audit
 
+## SAFE-RESUME-01 — missed slots and resume preview (2026-12-18)
+
+Plugin-manager `audit-lifecycle` on the Automations checkout reported `brainAndSsss` and `gitStatus` failures. Root cause of `brainAndSsss`: the project-scoped `.agent/skills/ssss` portable core and scaffold receipt are stale against `@gregiteen/ssss-cli` 0.18.0 (the global scope is current). Root cause of `gitStatus`: dependency pins moved to ssss-cli 0.18.0 / total-recall-brain 3.52.29 but were not committed. Separately, the 2026-12-17 queue-reset requirement ("skip historical missed schedule slots by default… explicit operator-approved resume preview… prohibit automatic replay") was documented as an unimplemented safeguard, and the scheduler still ran a missed slot within 24 h. Live inventory on the Mini at 03:42 UTC showed `complete:false`, 3 pending queue tasks, 1 unplaced `project-manager:fleet-observe` task and 983 cancelled records.
+
 ## Queue reset and safe-resume requirements — 2026-12-17
 
 Queue reset verified 2026-12-17: 85 pending records and one abandoned in-progress MacBook lesson-review archived using owner cancellation, with original body/payload evidence hashes preserved. Mini 54 lesson audits, 26 CLI curation, 4 rule compaction; cloud 1 onboarding. 636 lesson references, 629 distinct by brain binding. MacBook zero-byte orphan lock had no open descriptor or owner PID and matched the task filename hash; SSSS owner protocol recovered it after preserving a copy. No jobs dispatched.

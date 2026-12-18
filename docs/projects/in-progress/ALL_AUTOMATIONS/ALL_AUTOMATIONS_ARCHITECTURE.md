@@ -1,5 +1,9 @@
 # ALL_AUTOMATIONS — Architecture
 
+## SAFE-RESUME-01 — missed-slot skip and resume preview (2026-12-18)
+
+`latestDueSlot` stays the one due-slot computation. `isMissedSlot` treats a slot reached more than 15 minutes late as historical; the scheduler then advances `task_runs`, records a `plugin.task_run` event with `outcome: "skipped"` and `skip_reason: "missed-slot"`, and reports `{skipped: true, skipReason: "missed-slot"}`. `task_policy.missedSlots: "latest"` (plugin record) or an explicit `missedSlots` option restores one-day catch-up for that plugin. `automations resume` previews each task whose marker leaves a due slot in the past; `--apply` advances the marker to that slot and clears its failure incident without dispatch; `--latest` runs the latest missed slot once through the normal runner. The inventory maps skipped outcomes to the `skipped` state; the UI renders it as a neutral note. Execution remains sequential and the FinOps gate bounds cost. No new store, scheduler, or authorization.
+
 ## Queue reset and safe-resume requirements — 2026-12-17
 
 Operational reset uses the existing Core cancelTask expected-status VFS transition, preserving archived envelopes in place; no second queue or scheduler. Exact abandoned MacBook lock recovered through installed SSSS withFileLock protocol with verified age and identity after copying evidence outside the runnable queue. Do not generalize a seven-day threshold to active locks. Memory-only cloud restriction and local daemon inactivity remain unchanged.

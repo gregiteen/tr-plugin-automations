@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   parseCron, cronMatches, latestDueSlot, minuteSlot, runDuePluginTasks, taskRunsOnNode,
-  splitTaskCommand, taskTimeoutMs, outputTail, describeRun, loadCore,
+  splitTaskCommand, taskTimeoutMs, outputTail, describeRun, loadCore, resumeScheduler,
+  isMissedSlot, missedSlotPolicy,
 } from './scheduler.mjs';
 
 // The Total Recall package the owner suite runs against (its pinned dev dependency).
@@ -132,6 +133,64 @@ describe('runDuePluginTasks', () => {
     const plugin = realCore.discoverPlugins(root).find((p) => p.id === 'ticker');
     expect(fs.existsSync(recordPath())).toBe(true);
     expect(realCore.readPluginRecord(plugin).task_runs).toEqual({ 'tick --deep --json': '2026-09-22T12:10' });
+  });
+
+  it('skips a historical missed slot by default and records the skip instead of replaying it', async () => {
+    writeManifest([{ intent: 'Daily tick', schedule: '0 12 * * *', command: 'tick --deep --json' }]);
+    const marker = 'tick --deep --json';
+    const plugin = () => realCore.discoverPlugins(root).find((p) => p.id === 'ticker');
+    await realCore.patchPluginRecord(plugin(), { task_runs: { [marker]: '2026-09-21T12:00' } });
+    const [skipped] = await run(new Date(2026, 8, 22, 14, 20));
+    expect(skipped).toEqual({ plugin: 'ticker', command: marker, slot: '2026-09-22T12:00', ok: true, skipped: true, skipReason: 'missed-slot' });
+    expect(calls).toHaveLength(0);
+    expect(realCore.readPluginRecord(plugin()).task_runs).toEqual({ [marker]: '2026-09-22T12:00' });
+    expect(await run(new Date(2026, 8, 22, 14, 21))).toEqual([]);
+    const { listVfsEvents } = await import(path.join(PACKAGE_ROOT, 'src/core/ssss-operation-service.mjs'));
+    const events = await listVfsEvents({ vaultRoot: path.join(root, 'home-agent', 'skills', 'total-recall', 'memory-vault') });
+    expect(events.map(event => event.payload)).toContainEqual(expect.objectContaining({
+      kind: 'plugin.task_run', plugin_id: 'ticker', command: marker, slot: '2026-09-22T12:00', outcome: 'skipped', skip_reason: 'missed-slot',
+    }));
+  });
+
+  it('runs the latest missed slot once when the operator opts in to latest catch-up', async () => {
+    writeManifest([{ intent: 'Daily tick', schedule: '0 12 * * *', command: 'tick --deep --json' }]);
+    const marker = 'tick --deep --json';
+    const plugin = () => realCore.discoverPlugins(root).find((p) => p.id === 'ticker');
+    await realCore.patchPluginRecord(plugin(), { task_runs: { [marker]: '2026-09-21T12:00' } });
+    const [ran] = await run(new Date(2026, 8, 22, 14, 20), { missedSlots: 'latest' });
+    expect(ran).toMatchObject({ plugin: 'ticker', command: marker, slot: '2026-09-22T12:00', ok: true });
+    expect(calls).toHaveLength(1);
+    expect(await run(new Date(2026, 8, 22, 14, 21), { missedSlots: 'latest' })).toEqual([]);
+  });
+
+  it('previews and applies the operator-approved resume without running anything', async () => {
+    writeManifest([{ intent: 'Daily tick', schedule: '0 12 * * *', command: 'tick --deep --json' }]);
+    const marker = 'tick --deep --json';
+    const plugin = () => realCore.discoverPlugins(root).find((p) => p.id === 'ticker');
+    await realCore.patchPluginRecord(plugin(), {
+      task_runs: { [marker]: '2026-09-21T12:00' },
+      task_incidents: { [marker]: { firstSlot: '2026-09-21T12:00', failures: 3, alerted: true, lastFailedAt: new Date(2026, 8, 22, 13, 0).toISOString() } },
+    });
+    const preview = await resumeScheduler({ core: core(), projectRoot: root, now: new Date(2026, 8, 22, 14, 20) });
+    expect(preview).toEqual({ ok: true, applied: false, tasks: [{ plugin: 'ticker', command: marker, last_slot: '2026-09-21T12:00', missed_slot: '2026-09-22T12:00', action: 'skip' }] });
+    expect(realCore.readPluginRecord(plugin()).task_runs).toEqual({ [marker]: '2026-09-21T12:00' });
+    const applied = await resumeScheduler({ core: core(), projectRoot: root, now: new Date(2026, 8, 22, 14, 20), apply: true });
+    expect(applied).toMatchObject({ ok: true, applied: true });
+    expect(realCore.readPluginRecord(plugin()).task_runs).toEqual({ [marker]: '2026-09-22T12:00' });
+    expect(realCore.readPluginRecord(plugin()).task_incidents).toEqual({});
+    expect(calls).toHaveLength(0);
+    expect((await resumeScheduler({ core: core(), projectRoot: root, now: new Date(2026, 8, 22, 14, 21) })).tasks).toEqual([]);
+  });
+
+  it('resume --apply --latest runs the latest missed slot once', async () => {
+    writeManifest([{ intent: 'Daily tick', schedule: '0 12 * * *', command: 'tick --deep --json' }]);
+    const marker = 'tick --deep --json';
+    const plugin = () => realCore.discoverPlugins(root).find((p) => p.id === 'ticker');
+    await realCore.patchPluginRecord(plugin(), { task_runs: { [marker]: '2026-09-21T12:00' } });
+    const result = await resumeScheduler({ core: core(), projectRoot: root, now: new Date(2026, 8, 22, 14, 20), apply: true, latest: true });
+    expect(result).toMatchObject({ ok: true, applied: true, tasks: [{ command: marker, missed_slot: '2026-09-22T12:00', action: 'run' }], runs: [{ plugin: 'ticker', command: marker, slot: '2026-09-22T12:00', ok: true }] });
+    expect(calls).toHaveLength(1);
+    expect(realCore.readPluginRecord(plugin()).task_runs).toEqual({ [marker]: '2026-09-22T12:00' });
   });
 
   it('records each failure, escalates one persistent incident, and opens a new incident after recovery', async () => {
