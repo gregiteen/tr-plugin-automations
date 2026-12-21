@@ -1,5 +1,18 @@
 # ALL_AUTOMATIONS — Development Plan
 
+## CLOUD-DEFAULT-01 — Cloud default placement and backlog cleanup (2026-12-20)
+
+Default `automations place <plugin>` to `cloud.mesh.ultrachat.app` when neither `--node` nor `--off` is supplied (`place.mjs`, `cli.mjs`, `place.spec.mjs`). Verified 6/6 tests passing via `total-recall code-quality test -- place.spec.mjs`.
+
+Operational cleanup completed:
+- **Mac mini (`macmini.mesh.ultrachat.app`):** archived 48 pending `task-queue` jobs (46 `lesson-fix-*`, 2 rule maintenance), cancelled all 48 (`pendingCount: 0`), and skipped 14 missed schedule slots via `automations resume --apply`. Mini runs **no daemon**.
+- **Cloud (`cloud.mesh.ultrachat.app`):** placed 6 `selected-node` tasks onto `cloud.mesh.ultrachat.app` (`unplaced: 0`, `pendingCount: 0`), unscheduled obsolete `income-check-dec26` (`binding-8a7a74900afd51242202`), and confirmed 3 stale Metaharness retry records (`mxnqc1ul-edd79b4a`, `mxnqc19p-06e212f0`, `mxnqc0ra-ebd40c40`) already finished.
+
+Remaining open items tracked in `TOTAL_RECALL_LAUNCH_PLAN`:
+- False-positive `daemon: conflict` on Cloud (`foreign-pid` comparing `/root/total-recall` vs `/opt/jsn-node/...`, both `3.52.41`).
+- Per-node `composable-cli` command store drift (Cloud vs Mini + legacy `~/.agent/commands/`).
+- Failing Cloud cron tasks (`auth: secret account-sync`, `hermes: status`, `system-monitor: capacity-refresh`, `google-accounts: job-mail-check`, `openwiki: auto-refresh`, `skill-manager: optimize`, `meta-harness: maintenance*`, `income-private-check` stale digest, `global package maintenance`).
+
 ## SAFE-RESUME-01 — missed-slot skip and resume preview (2026-12-18)
 
 Add `isMissedSlot`, `missedSlotPolicy`, the scheduler skip branch with a recorded skip event, `resumeScheduler`, the `automations resume` CLI subcommand and manifest entry, the inventory `skipped` state, owner README/skill text and scheduler/CLI specs. Verify `npm test` and `code-quality plugin-check`, then run a read-only `resume` preview against this node's plugin records.

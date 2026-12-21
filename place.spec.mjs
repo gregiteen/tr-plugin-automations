@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { parseArgs } from './cli.mjs';
-import { placeTasks } from './place.mjs';
+import { DEFAULT_AUTOMATIONS_NODE, placeTasks } from './place.mjs';
 
 function fakeCore({ record = null } = {}) {
   const state = { record, patches: [] };
@@ -17,7 +17,7 @@ function fakeCore({ record = null } = {}) {
       patchPluginRecord: async (p, patch) => { state.patches.push(patch); state.record = { ...state.record, ...patch }; },
     },
     mesh: {
-      findMeshNode: host => (host === 'macmini.mesh.test' ? { hostname: 'macmini.mesh.test' } : null),
+      findMeshNode: host => (host === 'macmini.mesh.test' || host === DEFAULT_AUTOMATIONS_NODE ? { hostname: host } : null),
       getMeshSelf: () => ({ hostname: 'self.mesh.test' }),
     },
   })[name];
@@ -54,10 +54,20 @@ it('refuses unknown plugins, tasks and nodes without writing', async () => {
   expect(state.patches).toEqual([]);
 });
 
-it('parses place and requires exactly one of --node or --off', () => {
+it('defaults placement to cloud when no node or --off is given', async () => {
+  const { state, load } = fakeCore();
+  const result = await placeTasks('/core', { plugin: 'meta-harness' }, { load });
+  expect(result.node).toBe(DEFAULT_AUTOMATIONS_NODE);
+  expect(state.record.task_nodes).toEqual({
+    maintenance: DEFAULT_AUTOMATIONS_NODE,
+    'alerts check': DEFAULT_AUTOMATIONS_NODE,
+  });
+});
+
+it('parses place, defaults to no explicit node, and rejects --node with --off', () => {
   expect(parseArgs(['place', 'hermes', '--node', 'self', '--json'])).toEqual({ command: 'place', plugin: 'hermes', task: null, node: 'self', off: false });
   expect(parseArgs(['place', 'meta-harness', '--task', 'alerts check', '--off'])).toMatchObject({ task: 'alerts check', off: true });
-  expect(() => parseArgs(['place', 'hermes'])).toThrow('exactly one');
-  expect(() => parseArgs(['place', 'hermes', '--node', 'a', '--off'])).toThrow('exactly one');
+  expect(parseArgs(['place', 'hermes'])).toEqual({ command: 'place', plugin: 'hermes', task: null, node: null, off: false });
+  expect(() => parseArgs(['place', 'hermes', '--node', 'a', '--off'])).toThrow('not both');
   expect(() => parseArgs(['place', '../x', '--off'])).toThrow('plugin id');
 });
