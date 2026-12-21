@@ -44,9 +44,11 @@ const date = value => typeof value === 'string' && Number.isFinite(Date.parse(va
 
 export function managedJobRecord(ctx, id, row, { lifecycle, role } = {}) {
   if (typeof id !== 'string' || !id) return;
-  const state = processStates.has(row.status) ? row.status : 'unknown';
-  const harness = /^[a-z][a-z0-9-]{0,63}$/.test(row.harness) ? row.harness : null;
   const ended = date(row.finishedAt || row.endedAt);
+  let state = processStates.has(row.status) ? row.status : 'unknown';
+  // A finished lifecycle record with a stale `queued` status is no longer waiting to run.
+  if (state === 'queued' && ended) state = 'failed';
+  const harness = /^[a-z][a-z0-9-]{0,63}$/.test(row.harness) ? row.harness : null;
   return automation(ctx, 'agent-platforms', id, {
     name: lifecycle ? text(row.title) || 'Managed job' : `Managed ${harness || 'agent'} process`,
     origin: lifecycle ? 'meta-harness:lifecycle' : 'meta-harness:process-manager',
