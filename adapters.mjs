@@ -87,9 +87,11 @@ async function managedAgentProcesses(ctx, load) {
     for (const record of await listAgents()) if (!record.remote) put(record.id, record, false);
     covered.push('managed processes');
   } catch { missing.push('Process Manager'); }
+  let exactJobFn = null;
   try {
     if (!modules['background-dispatch']) throw new Error();
     const { activeSessions, exactJob, recentJobs, redactSecrets } = await ownerModule('background-dispatch');
+    exactJobFn = exactJob;
     const snapshot = activeSessions({ recentLimit: 0 });
     if (!snapshot?.ok || !Array.isArray(snapshot.sessions)) throw new Error();
     const activeIds = new Set();
@@ -114,12 +116,24 @@ async function managedAgentProcesses(ctx, load) {
         cwd: ctx.projectRoot, projectRoot: ctx.projectRoot, timeoutMs: 3000, maxOutputBytes: 4 * 1024 * 1024 });
       const report = response.ok && !response.truncated && JSON.parse(response.stdout ?? response.output);
       if (!report?.ok || !Array.isArray(report.jobs)) throw new Error();
+      const terminalStates = new Set(['completed', 'failed', 'cancelled', 'stopped']);
       for (const job of report.jobs) {
         const existing = records.get(job.id);
-        // The queue's running state records a claim. Only the lifecycle source
+        // The queue's running/waiting state records a claim. Only the lifecycle source
         // can identify a live worker or confirm that a claimed orchestration ran.
         if (!existing && !['waiting', 'running'].includes(job.status)) continue;
-        if (existing && job.status === 'running') continue;
+        if (existing && (job.status === 'running' || (job.status === 'waiting' && terminalStates.has(existing.state)))) continue;
+        if (!existing && ['waiting', 'running'].includes(job.status)) {
+          const receipt = exactJobFn?.(job.id);
+          if (receipt?.result && !receipt.result.queued) {
+            const state = receipt.result.cancelled ? 'cancelled' : receipt.result.ok ? 'completed' : 'failed';
+            put(job.id, { title: job.role === 'Orchestrator' ? 'Orchestration retry' : 'Usage retry',
+              operation: job.role === 'Orchestrator' ? 'orchestrate' : 'usage-queue', status: state,
+              startedAt: job.startedAt, finishedAt: job.finishedAt, harness: job.agent }, true, 'retry-parent');
+            continue;
+          }
+          if (job.finishedAt) continue;
+        }
         const state = { waiting: 'queued', running: 'queued' }[job.status] || job.status;
         put(job.id, { title: existing?.name || (job.role === 'Orchestrator' ? 'Orchestration retry' : 'Usage retry'),
           operation: job.role === 'Orchestrator' ? 'orchestrate' : 'usage-queue', status: state,
