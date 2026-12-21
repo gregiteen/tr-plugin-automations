@@ -28,7 +28,7 @@ Commands:
   unschedule <command|binding-id>             Remove a schedule and keep its command
   place <plugin> [--node <hostname|self> | --off] [--task "<command>"]
                        Choose the mesh node that runs a plugin's selected-node tasks
-                       Defaults to cloud.mesh.ultrachat.app; --off leaves them unplaced
+                       Defaults to the cloud mesh node; --off leaves them unplaced
 
 Options:
   --local              Inspect this node only (also used by authenticated peers)

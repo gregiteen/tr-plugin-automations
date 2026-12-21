@@ -7,7 +7,7 @@
  */
 import { coreModule } from './adapters.mjs';
 
-export const DEFAULT_AUTOMATIONS_NODE = 'cloud.mesh.ultrachat.app';
+export const DEFAULT_AUTOMATIONS_NODE = 'cloud';
 
 export async function placeTasks(root, { plugin: pluginId, task = null, node = null, off = false }, { load = name => coreModule(root, name), cwd = process.cwd() } = {}) {
   const [loader, store, mesh] = await Promise.all([load('plugin-loader'), load('plugin-store'), load('mesh')]);

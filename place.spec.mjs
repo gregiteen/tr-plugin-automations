@@ -17,7 +17,7 @@ function fakeCore({ record = null } = {}) {
       patchPluginRecord: async (p, patch) => { state.patches.push(patch); state.record = { ...state.record, ...patch }; },
     },
     mesh: {
-      findMeshNode: host => (host === 'macmini.mesh.test' || host === DEFAULT_AUTOMATIONS_NODE ? { hostname: host } : null),
+      findMeshNode: host => (host === 'macmini.mesh.test' ? { hostname: host } : host === DEFAULT_AUTOMATIONS_NODE ? { hostname: 'cloud.mesh.test' } : null),
       getMeshSelf: () => ({ hostname: 'self.mesh.test' }),
     },
   })[name];
@@ -57,10 +57,10 @@ it('refuses unknown plugins, tasks and nodes without writing', async () => {
 it('defaults placement to cloud when no node or --off is given', async () => {
   const { state, load } = fakeCore();
   const result = await placeTasks('/core', { plugin: 'meta-harness' }, { load });
-  expect(result.node).toBe(DEFAULT_AUTOMATIONS_NODE);
+  expect(result.node).toBe('cloud.mesh.test');
   expect(state.record.task_nodes).toEqual({
-    maintenance: DEFAULT_AUTOMATIONS_NODE,
-    'alerts check': DEFAULT_AUTOMATIONS_NODE,
+    maintenance: 'cloud.mesh.test',
+    'alerts check': 'cloud.mesh.test',
   });
 });
 
